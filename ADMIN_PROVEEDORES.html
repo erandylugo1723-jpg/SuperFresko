@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proveedores - SúperFresko Admin</title>
+    <link rel="stylesheet" href="css/admin.css?v=19">    <link rel="stylesheet" href="css/accessibility.css?v=18">
+</head>
+<body>
+
+    <!-- Barra de Navegación Superior -->
+    <header class="admin-navbar">
+        <div class="admin-nav-container">
+            <a href="ADMIN_DASHBOARD.html" class="admin-logo">
+                <svg viewBox="0 0 24 24"><circle cx="9" cy="21" r="1.5"></circle><circle cx="19" cy="21" r="1.5"></circle><path d="M2.5 2.5h3l2.4 12a2 2 0 0 0 2 1.6h9.6a2 2 0 0 0 2-1.6l1.8-8.5H6.2"></path></svg>
+                <span>SúperFresko Admin</span>
+            </a>
+
+            <nav class="admin-nav-links">
+                <a href="ADMIN_DASHBOARD.html" class="admin-nav-link">Dashboard</a>
+                <a href="ADMIN_INVENTARIO.html" class="admin-nav-link">Inventario</a>
+                <a href="ADMIN_PEDIDOS.html" class="admin-nav-link">Pedidos</a>
+                <a href="ADMIN_PROVEEDORES.html" class="admin-nav-link active">Proveedores</a>
+                <a href="ADMIN_VENTAS_REPORTES.html" class="admin-nav-link">Ventas y Reportes</a>
+                <a href="ADMIN_QUEJAS.html" class="admin-nav-link">Quejas y Soporte</a>
+                <a href="PRINCIPAL.html" target="_blank" class="admin-nav-link">Ver Tienda</a>
+            </nav>
+
+            <div class="admin-nav-user">
+                <span class="admin-user-tag" id="adminUserTag">Administrador</span>
+                <button type="button" class="btn-nav-logout" onclick="cerrarSesionAdmin()">Cerrar Sesión</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="admin-main-container">
+        
+        <div class="admin-header-row">
+            <div class="admin-page-title">
+                <h1>Directorio de Proveedores</h1>
+                <p>Gestión de productores, suministros y órdenes de reabastecimiento</p>
+            </div>
+            <div style="display:flex; gap:8px;">
+                <button type="button" class="btn-sencillo btn-blanco" onclick="abrirModalOrden()">+ Orden de Suministro</button>
+                <button type="button" class="btn-sencillo btn-verde" onclick="abrirModalProveedor()">+ Registrar Proveedor</button>
+            </div>
+        </div>
+
+        <div class="toolbar-simple">
+            <input type="search" id="busquedaProveedor" class="input-buscar" placeholder="Buscar por empresa, contacto o rubro...">
+        </div>
+
+        <!-- Tabla Simple de Proveedores -->
+        <div class="card-simple">
+            <div class="table-wrap">
+                <table class="table-simple">
+                    <thead>
+                        <tr>
+                            <th>Empresa / Productor</th>
+                            <th>Rubro</th>
+                            <th>Contacto</th>
+                            <th>Teléfono</th>
+                            <th>Correo</th>
+                            <th>Condición de Pago</th>
+                            <th>Estado</th>
+                            <th style="text-align: right;">Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tablaProveedoresBody">
+                        <!-- Filas dinámicas -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <section class="card-simple" style="margin-top: 1.25rem;">
+            <div class="card-simple-header">
+                <div>
+                    <h2>Solicitudes de abastecimiento</h2>
+                    <p>Registra pedidos al proveedor y suma al inventario al confirmar su recepción.</p>
+                </div>
+            </div>
+            <div class="table-wrap">
+                <table class="table-simple">
+                    <thead>
+                        <tr>
+                            <th>Solicitud</th>
+                            <th>Proveedor</th>
+                            <th>Productos solicitados</th>
+                            <th>Entrega esperada</th>
+                            <th>Estado</th>
+                            <th style="text-align: right;">Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tablaSolicitudesBody">
+                        <tr><td colspan="6" style="text-align: center; color: var(--texto-secundario); padding: 1.5rem;">Cargando solicitudes...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Modal Simple: Nuevo Proveedor -->
+    <div class="modal-overlay" id="modalProveedor">
+        <div class="modal-box">
+            <div class="modal-header">
+                <span class="modal-title" id="modalProveedorTitulo">Registrar Nuevo Proveedor</span>
+                <button type="button" class="modal-close-btn" onclick="cerrarModalAdmin('modalProveedor')" title="Cerrar">
+                    <svg viewBox="0 0 24 24" style="width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2.5;"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                </button>
+            </div>
+
+            <form id="formProveedor" onsubmit="guardarProveedor(event)">
+                <div class="modal-body">
+                    <div class="form-field">
+                        <label for="provNombre">Empresa / Razón Social</label>
+                        <input type="text" id="provNombre" placeholder="Ej. Distribuidora del Valle S.A." required>
+                    </div>
+
+                    <div class="form-grid-2">
+                        <div class="form-field">
+                            <label for="provContacto">Contacto</label>
+                            <input type="text" id="provContacto" placeholder="Nombre de contacto" required>
+                        </div>
+                        <div class="form-field">
+                            <label for="provCategoria">Rubro</label>
+                            <input type="text" id="provCategoria" placeholder="Ej. Lácteos y Quesos" required>
+                        </div>
+                    </div>
+
+                    <div class="form-grid-2">
+                        <div class="form-field">
+                            <label for="provTelefono">Teléfono</label>
+                            <input type="tel" id="provTelefono" placeholder="722 000 0000" required>
+                        </div>
+                        <div class="form-field">
+                            <label for="provEmail">Correo</label>
+                            <input type="email" id="provEmail" placeholder="ventas@proveedor.com" required>
+                        </div>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="provTerminos">Términos de Pago</label>
+                        <select id="provTerminos">
+                            <option value="Contado">Contado contra entrega</option>
+                            <option value="Crédito 8 días">Crédito 8 días</option>
+                            <option value="Crédito 15 días">Crédito 15 días</option>
+                            <option value="Semanal">Semanal</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn-sencillo btn-blanco" onclick="cerrarModalAdmin('modalProveedor')">Cancelar</button>
+                    <button type="submit" class="btn-sencillo btn-verde">Guardar Proveedor</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Simple: Orden de Suministro -->
+    <div class="modal-overlay" id="modalOrden">
+        <div class="modal-box">
+            <div class="modal-header">
+                <span class="modal-title">Generar Orden de Suministro</span>
+                <button type="button" class="modal-close-btn" onclick="cerrarModalAdmin('modalOrden')" title="Cerrar">
+                    <svg viewBox="0 0 24 24" style="width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2.5;"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                </button>
+            </div>
+
+            <form id="formOrden" onsubmit="enviarOrden(event)">
+                <div class="modal-body">
+                    <div class="form-field">
+                        <label for="ordenProvSelect">Proveedor Destino</label>
+                        <select id="ordenProvSelect" required></select>
+                    </div>
+
+                    <div class="form-field">
+                        <label>Productos y cantidades</label>
+                        <div id="ordenItemsContainer"></div>
+                        <button type="button" class="btn-sencillo btn-blanco btn-sm" id="btnAgregarProductoOrden">+ Agregar producto</button>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="ordenFecha">Fecha de entrega esperada</label>
+                        <input type="date" id="ordenFecha" required>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="ordenNotas">Notas para el proveedor (opcional)</label>
+                        <textarea id="ordenNotas" rows="3" maxlength="500" placeholder="Instrucciones adicionales para la entrega"></textarea>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn-sencillo btn-blanco" onclick="cerrarModalAdmin('modalOrden')">Cancelar</button>
+                    <button type="submit" class="btn-sencillo btn-verde" id="btnEmitirOrden">Guardar solicitud</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/admin.js?v=7"></script>
+    <script src="js/api.js?v=14"></script>
+    <script>
+        let listaProveedores = [];
+        let listaProductos = [];
+        let solicitudesProveedor = [];
+        let proveedorEditandoId = null;
+        let catalogoLocalActivo = false;
+
+        document.addEventListener("DOMContentLoaded", () => {
+            document.getElementById("busquedaProveedor").addEventListener("input", filtrarProveedores);
+            document.getElementById("ordenProvSelect").addEventListener("change", actualizarOpcionesProductos);
+            document.getElementById("btnAgregarProductoOrden").addEventListener("click", agregarLineaProducto);
+            document.getElementById("tablaProveedoresBody").addEventListener("click", manejarAccionProveedor);
+            document.getElementById("tablaSolicitudesBody").addEventListener("click", manejarAccionSolicitud);
+            Promise.all([cargarProveedores(), cargarProductos(), cargarSolicitudes()]).then(() => {
+                if (catalogoLocalActivo) {
+                    mostrarToast("Se muestran datos locales de demostración; el proveedor y los productos deben existir en el servidor para guardar la orden.");
+                }
+            });
+        });
+
+        function escaparHTML(valor) {
+            return String(valor ?? "").replace(/[&<>"']/g, caracter => ({
+                "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+            })[caracter]);
+        }
+
+        async function cargarProveedores() {
+            let errorCarga = null;
+            let proveedoresServidor = [];
+            try {
+                proveedoresServidor = await SF_API.obtenerProveedoresMySQL();
+                if (!Array.isArray(proveedoresServidor)) proveedoresServidor = [];
+            } catch (e) {
+                errorCarga = e;
+            }
+
+            let proveedoresLocales = [];
+            try {
+                const rawLocales = JSON.parse(localStorage.getItem("sf_proveedores") || "[]");
+                proveedoresLocales = Array.isArray(rawLocales) ? rawLocales : [];
+            } catch (errorLocal) {
+                console.warn("No se pudieron leer los proveedores locales:", errorLocal);
+            }
+
+            const mapaProveedores = new Map();
+            // Cargar locales primero
+            proveedoresLocales.forEach(prov => {
+                const key = String(prov.id || prov.nombre);
+                mapaProveedores.set(key, { ...prov });
+            });
+            // Fusionar con datos del servidor
+            proveedoresServidor.forEach(prov => {
+                const key = String(prov.id || prov.nombre);
+                mapaProveedores.set(key, { ...(mapaProveedores.get(key) || {}), ...prov });
+            });
+
+            listaProveedores = Array.from(mapaProveedores.values());
+            try {
+                localStorage.setItem("sf_proveedores", JSON.stringify(listaProveedores));
+            } catch(e) {}
+
+            catalogoLocalActivo = catalogoLocalActivo || listaProveedores.length > 0;
+            filtrarProveedores();
+            actualizarSelect();
+            if (listaProveedores.length === 0 && errorCarga) {
+                mostrarToast(`No se pudieron cargar proveedores de MySQL (${errorCarga.message})`, false);
+            }
+        }
+
+        async function cargarProductos() {
+            let errorCarga = null;
+            try {
+                const productosServidor = await SF_API.obtenerProductosMySQL({ noCache: true });
+                if (Array.isArray(productosServidor) && productosServidor.length > 0) {
+                    listaProductos = productosServidor;
+                    actualizarOpcionesProductos();
+                    return;
+                }
+            } catch (e) {
+                errorCarga = e;
+            }
+
+            try {
+                const productosLocales = JSON.parse(localStorage.getItem("sf_productos_catalogo") || "[]");
+                listaProductos = Array.isArray(productosLocales) ? productosLocales : [];
+            } catch (errorLocal) {
+                console.warn("No se pudo leer el catálogo local:", errorLocal);
+                listaProductos = [];
+            }
+            catalogoLocalActivo = catalogoLocalActivo || listaProductos.length > 0;
+            actualizarOpcionesProductos();
+            if (listaProductos.length === 0) {
+                mostrarToast(errorCarga
+                    ? `No se pudieron cargar los productos: ${errorCarga.message}`
+                    : "No hay productos activos registrados.", true);
+            }
+        }
+
+        async function cargarSolicitudes() {
+            const tbody = document.getElementById("tablaSolicitudesBody");
+            try {
+                solicitudesProveedor = await SF_API.obtenerSolicitudesProveedorMySQL();
+                renderizarSolicitudes();
+            } catch (e) {
+                solicitudesProveedor = [];
+                const migrationHint = /supplier_orders|supplier_order_items|doesn't exist|no such table/i.test(e.message)
+                    ? " Verifica que se haya ejecutado database/supplier_orders.sql."
+                    : "";
+                tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; color:var(--rojo-error); padding:1.5rem;">No se pudieron cargar las solicitudes: ${escaparHTML(e.message)}.${migrationHint}</td></tr>`;
+            }
+        }
+
+        function filtrarProveedores() {
+            const termino = document.getElementById("busquedaProveedor").value.trim().toLowerCase();
+            const tbody = document.getElementById("tablaProveedoresBody");
+
+            const filtrados = listaProveedores.filter(p => {
+                return [p.nombre, p.contacto, p.categoria].some(valor => String(valor || "").toLowerCase().includes(termino));
+            });
+
+            if (filtrados.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="8" style="text-align: center; color: var(--texto-secundario); padding: 1.5rem;">No se encontraron proveedores.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = filtrados.map(p => `
+                <tr>
+                    <td><strong>${escaparHTML(p.nombre)}</strong></td>
+                    <td>${escaparHTML(p.categoria)}</td>
+                    <td>${escaparHTML(p.contacto)}</td>
+                    <td><a href="tel:${escaparHTML(p.telefono)}" style="color:var(--verde-primario); text-decoration:none;">${escaparHTML(p.telefono)}</a></td>
+                    <td>${escaparHTML(p.email)}</td>
+                    <td>${escaparHTML(p.terminoPago)}</td>
+                    <td><span class="badge-simple badge-verde">${escaparHTML((p.estado || "activo").toUpperCase())}</span></td>
+                    <td style="text-align: right; white-space: nowrap;">
+                        <button type="button" class="btn-sencillo btn-blanco btn-sm" data-action="order" data-id="${escaparHTML(p.id)}">Surtir</button>
+                        <button type="button" class="btn-sencillo btn-blanco btn-sm" data-action="edit" data-id="${escaparHTML(p.id)}">Editar</button>
+                        <button type="button" class="btn-sencillo btn-sm" style="background:#fee2e2; color:#b91c1c; border-color:#fca5a5; margin-left:4px;" data-action="delete" data-id="${escaparHTML(p.id)}">Eliminar</button>
+                    </td>
+                </tr>
+            `).join("");
+        }
+
+        function actualizarSelect() {
+            const select = document.getElementById("ordenProvSelect");
+            if (!select) return;
+            select.innerHTML = `<option value="">Selecciona un proveedor</option>` +
+                listaProveedores.map(p => `<option value="${escaparHTML(p.id)}">${escaparHTML(p.nombre)}</option>`).join("");
+            actualizarOpcionesProductos();
+        }
+
+        function manejarAccionProveedor(event) {
+            const button = event.target.closest("button[data-action]");
+            if (!button) return;
+            const { action, id } = button.dataset;
+            const proveedor = listaProveedores.find(item => String(item.id) === id);
+            if (!proveedor) return;
+            if (action === "order") solicitarA(id);
+            if (action === "edit") editarProveedor(id);
+            if (action === "delete") eliminarProveedor(id);
+        }
+
+        function abrirModalProveedor() {
+            proveedorEditandoId = null;
+            const t = document.getElementById("modalProveedorTitulo");
+            if (t) t.textContent = "Registrar Nuevo Proveedor";
+            document.getElementById("formProveedor").reset();
+            abrirModalAdmin("modalProveedor");
+        }
+
+        function editarProveedor(id) {
+            const p = listaProveedores.find(item => String(item.id) === String(id));
+            if (!p) return;
+            proveedorEditandoId = id;
+            const t = document.getElementById("modalProveedorTitulo");
+            if (t) t.textContent = `Editar Proveedor: ${p.nombre}`;
+            document.getElementById("provNombre").value = p.nombre || "";
+            document.getElementById("provContacto").value = p.contacto || "";
+            document.getElementById("provCategoria").value = p.categoria || "";
+            document.getElementById("provTelefono").value = p.telefono || "";
+            document.getElementById("provEmail").value = p.email || "";
+            document.getElementById("provTerminos").value = p.terminoPago || "Crédito 15 días";
+            abrirModalAdmin("modalProveedor");
+        }
+
+        function abrirModalOrden(proveedorId = "") {
+            document.getElementById("formOrden").reset();
+            const hoy = new Date().toISOString().split("T")[0];
+            document.getElementById("ordenFecha").value = hoy;
+            document.getElementById("ordenFecha").min = hoy;
+            actualizarSelect();
+            document.getElementById("ordenProvSelect").value = String(proveedorId);
+            document.getElementById("ordenItemsContainer").replaceChildren();
+            agregarLineaProducto();
+            abrirModalAdmin("modalOrden");
+        }
+
+        function solicitarA(proveedorId) {
+            abrirModalOrden(proveedorId);
+        }
+
+        function agregarLineaProducto() {
+            const container = document.getElementById("ordenItemsContainer");
+            const row = document.createElement("div");
+            row.className = "supplier-order-item-row";
+
+            const select = document.createElement("select");
+            select.className = "supplier-order-product";
+            select.setAttribute("aria-label", "Producto");
+            select.required = true;
+            select.addEventListener("change", actualizarOpcionesProductos);
+
+            const quantity = document.createElement("input");
+            quantity.type = "number";
+            quantity.className = "supplier-order-quantity";
+            quantity.min = "1";
+            quantity.step = "1";
+            quantity.value = "1";
+            quantity.required = true;
+            quantity.setAttribute("aria-label", "Cantidad");
+
+            const remove = document.createElement("button");
+            remove.type = "button";
+            remove.className = "btn-sencillo btn-sm supplier-order-remove";
+            remove.textContent = "Quitar";
+            remove.setAttribute("aria-label", "Quitar producto de la solicitud");
+            remove.addEventListener("click", () => {
+                if (container.children.length === 1) {
+                    mostrarToast("La solicitud debe incluir al menos un producto.", true);
+                    return;
+                }
+                row.remove();
+                actualizarOpcionesProductos();
+            });
+
+            row.append(select, quantity, remove);
+            container.appendChild(row);
+            actualizarOpcionesProductos();
+        }
+
+        function actualizarOpcionesProductos() {
+            const proveedorId = document.getElementById("ordenProvSelect").value;
+            const proveedor = listaProveedores.find(item => String(item.id) === proveedorId);
+            const normalizar = valor => String(valor || "")
+                .toLowerCase()
+                .normalize("NFD")
+                .replace(/[\u0300-\u036f]/g, "")
+                .trim();
+            const products = listaProductos.filter(producto =>
+                Boolean(proveedorId) &&
+                producto.estado !== "inactive" &&
+                (
+                    String(producto.proveedorId || "") === proveedorId ||
+                    (
+                        proveedor &&
+                        normalizar(producto.proveedor) === normalizar(proveedor.nombre) &&
+                        (!producto.proveedorId || catalogoLocalActivo)
+                    )
+                )
+            );
+            const selects = [...document.querySelectorAll(".supplier-order-product")];
+            const selectedCodes = selects.map(select => select.value).filter(Boolean);
+
+            selects.forEach(select => {
+                const current = select.value;
+                const usedByOtherRows = selectedCodes.filter(code => code !== current);
+                const placeholder = !proveedorId
+                    ? "Selecciona primero un proveedor"
+                    : products.length === 0
+                        ? "No hay productos asociados a este proveedor"
+                        : "Selecciona un producto";
+                select.innerHTML = `<option value="">${placeholder}</option>` +
+                    products
+                        .filter(producto => !usedByOtherRows.includes(String(producto.id)) || String(producto.id) === current)
+                        .map(producto => `<option value="${escaparHTML(producto.id)}">${escaparHTML(producto.nombre)} (${escaparHTML(producto.id)})</option>`)
+                        .join("");
+                if (products.some(producto => String(producto.id) === current) && !usedByOtherRows.includes(current)) {
+                    select.value = current;
+                }
+                select.disabled = !proveedorId || products.length === 0;
+            });
+        }
+
+        async function eliminarProveedor(id) {
+            const proveedor = listaProveedores.find(item => String(item.id) === String(id));
+            if (!proveedor || !confirm(`¿Dar de baja al proveedor "${proveedor.nombre}" en la base de datos MySQL?`)) return;
+            try {
+                await SF_API.eliminarProveedorMySQL(id);
+                mostrarToast(`Proveedor dado de baja: ${proveedor.nombre}`);
+                await cargarProveedores();
+            } catch (err) {
+                mostrarToast(`No se pudo dar de baja al proveedor: ${err.message}`, true);
+            }
+        }
+
+        async function guardarProveedor(e) {
+            e.preventDefault();
+            const nombre = document.getElementById("provNombre").value.trim();
+            const contacto = document.getElementById("provContacto").value.trim();
+            const categoria = document.getElementById("provCategoria").value.trim();
+            const telefono = document.getElementById("provTelefono").value.trim();
+            const email = document.getElementById("provEmail").value.trim();
+            const terminoPago = document.getElementById("provTerminos").value;
+
+            const datosProv = {
+                id: proveedorEditandoId || `prov-${Date.now()}`,
+                nombre, contacto, categoria, telefono, email, terminoPago,
+                estado: "activo", ordenesActivas: 0
+            };
+
+            // Respaldo local prioritario
+            const localKey = "sf_proveedores";
+            let proveedoresLocales = [];
+            try {
+                proveedoresLocales = JSON.parse(localStorage.getItem(localKey) || "[]");
+                if (!Array.isArray(proveedoresLocales)) proveedoresLocales = [];
+            } catch(err) { proveedoresLocales = []; }
+
+            if (proveedorEditandoId) {
+                const idx = proveedoresLocales.findIndex(p => String(p.id) === String(proveedorEditandoId));
+                if (idx !== -1) proveedoresLocales[idx] = { ...proveedoresLocales[idx], ...datosProv };
+                else proveedoresLocales.push(datosProv);
+            } else {
+                proveedoresLocales.unshift(datosProv);
+            }
+            try {
+                localStorage.setItem(localKey, JSON.stringify(proveedoresLocales));
+            } catch(e) {}
+
+            try {
+                if (proveedorEditandoId) {
+                    await SF_API.actualizarProveedorMySQL(proveedorEditandoId, datosProv);
+                    mostrarToast(`Proveedor actualizado en MySQL: ${nombre}`);
+                } else {
+                    const res = await SF_API.crearProveedorMySQL(datosProv);
+                    if (res && res.id) {
+                        datosProv.id = res.id;
+                        localStorage.setItem(localKey, JSON.stringify(proveedoresLocales));
+                    }
+                    mostrarToast(`Proveedor agregado en MySQL: ${nombre}`);
+                }
+            } catch (err) {
+                console.warn("Aviso al guardar proveedor en MySQL:", err);
+                mostrarToast(`Proveedor guardado localmente (${err.message || 'MySQL offline'})`, false);
+            }
+
+            cerrarModalAdmin("modalProveedor");
+            await cargarProveedores();
+        }
+
+        async function enviarOrden(e) {
+            e.preventDefault();
+            const button = document.getElementById("btnEmitirOrden");
+            const items = [...document.querySelectorAll(".supplier-order-item-row")].map(row => ({
+                productCode: row.querySelector(".supplier-order-product").value,
+                quantity: Number(row.querySelector(".supplier-order-quantity").value)
+            }));
+            if (!items.length || items.some(item => !item.productCode || !Number.isSafeInteger(item.quantity) || item.quantity < 1)) {
+                mostrarToast("Selecciona productos y cantidades enteras mayores que cero.", true);
+                return;
+            }
+            if (new Set(items.map(item => item.productCode)).size !== items.length) {
+                mostrarToast("No repitas productos en la solicitud.", true);
+                return;
+            }
+
+            button.disabled = true;
+            try {
+                const order = await SF_API.crearSolicitudProveedorMySQL({
+                    supplierId: document.getElementById("ordenProvSelect").value,
+                    expectedDeliveryDate: document.getElementById("ordenFecha").value,
+                    notes: document.getElementById("ordenNotas").value.trim(),
+                    items
+                });
+                cerrarModalAdmin("modalOrden");
+                mostrarToast(`Solicitud ${order.orderNumber} guardada. El inventario cambiará al confirmar la recepción.`);
+                await cargarSolicitudes();
+            } catch (err) {
+                mostrarToast(`No se pudo guardar la solicitud: ${err.message}`, true);
+            } finally {
+                button.disabled = false;
+            }
+        }
+
+        function renderizarSolicitudes() {
+            const tbody = document.getElementById("tablaSolicitudesBody");
+            if (!solicitudesProveedor.length) {
+                tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; color:var(--texto-secundario); padding:1.5rem;">Aún no hay solicitudes de abastecimiento.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = solicitudesProveedor.map(order => {
+                const items = order.items.map(item => `${escaparHTML(item.productName)} × ${Number(item.quantity)}`).join("<br>");
+                const status = {
+                    requested: ["Pendiente", "badge-amarillo"],
+                    received: ["Recibida", "badge-verde"],
+                    cancelled: ["Cancelada", "badge-rojo"]
+                }[order.status] || [escaparHTML(order.status), "badge-amarillo"];
+                const actions = order.status === "requested"
+                    ? `<button type="button" class="btn-sencillo btn-blanco btn-sm" data-action="email">Preparar correo</button>
+                       <button type="button" class="btn-sencillo btn-verde btn-sm" data-action="receive">Recibida</button>
+                       <button type="button" class="btn-sencillo btn-sm supplier-order-cancel" data-action="cancel">Cancelar</button>`
+                    : `<button type="button" class="btn-sencillo btn-blanco btn-sm" data-action="email">Preparar correo</button>`;
+                return `<tr>
+                    <td><strong>${escaparHTML(order.orderNumber)}</strong></td>
+                    <td>${escaparHTML(order.supplierName)}</td>
+                    <td>${items}</td>
+                    <td>${escaparHTML(formatearFecha(order.expectedDeliveryDate))}</td>
+                    <td><span class="badge-simple ${status[1]}">${status[0]}</span></td>
+                    <td style="text-align:right; white-space:nowrap;">
+                        <div class="supplier-order-actions" data-order="${escaparHTML(order.orderNumber)}">${actions}</div>
+                    </td>
+                </tr>`;
+            }).join("");
+        }
+
+        function formatearFecha(dateText) {
+            if (!dateText) return "Sin fecha";
+            const [year, month, day] = dateText.split("-").map(Number);
+            return new Date(year, month - 1, day).toLocaleDateString("es-MX");
+        }
+
+        function prepararCorreo(order) {
+            if (!order.supplierEmail) {
+                mostrarToast("El proveedor no tiene un correo registrado.", true);
+                return;
+            }
+            const body = [
+                `Hola ${order.supplierName}:`,
+                "",
+                `Solicitamos el abastecimiento ${order.orderNumber}:`,
+                ...order.items.map(item => `- ${item.productName} (${item.productCode}): ${item.quantity}`),
+                "",
+                `Fecha de entrega esperada: ${formatearFecha(order.expectedDeliveryDate)}`,
+                order.notes ? `Notas: ${order.notes}` : "",
+                "",
+                "Saludos,"
+            ].filter(Boolean).join("\r\n");
+            window.location.href = `mailto:${encodeURIComponent(order.supplierEmail)}?subject=${encodeURIComponent(`Solicitud de abastecimiento ${order.orderNumber}`)}&body=${encodeURIComponent(body)}`;
+        }
+
+        async function manejarAccionSolicitud(event) {
+            const button = event.target.closest("button[data-action]");
+            if (!button) return;
+            const row = button.closest("[data-order]");
+            const order = solicitudesProveedor.find(item => item.orderNumber === row?.dataset.order);
+            if (!order) return;
+
+            if (button.dataset.action === "email") {
+                prepararCorreo(order);
+                return;
+            }
+            const nextStatus = button.dataset.action === "receive" ? "received" : "cancelled";
+            const question = nextStatus === "received"
+                ? `¿Confirmas la recepción de ${order.orderNumber}? Las cantidades se sumarán al inventario.`
+                : `¿Cancelar la solicitud ${order.orderNumber}?`;
+            if (!confirm(question)) return;
+
+            button.disabled = true;
+            try {
+                await SF_API.actualizarEstadoSolicitudProveedorMySQL(order.orderNumber, nextStatus);
+                mostrarToast(nextStatus === "received" ? "Recepción confirmada e inventario actualizado." : "Solicitud cancelada.");
+                await Promise.all([cargarSolicitudes(), nextStatus === "received" ? cargarProductos() : Promise.resolve()]);
+            } catch (err) {
+                mostrarToast(`No se pudo actualizar la solicitud: ${err.message}`, true);
+                button.disabled = false;
+            }
+        }
+    </script>
+    <script src="js/accessibility.js?v=22"></script>
+</body>
+</html>

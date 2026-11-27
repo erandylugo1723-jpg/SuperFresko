@@ -1,0 +1,136 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#434C0F">
+    <title>Favoritos - SúperFresko Móvil</title>
+    <link rel="stylesheet" href="css/principal.css?v=25">
+    <link rel="stylesheet" href="css/secciones.css?v=4">
+    <link rel="stylesheet" href="css/accessibility.css?v=18">
+    <link rel="stylesheet" href="css/store-pages.css?v=1">
+</head>
+<body class="store-favorites-page">
+
+    <div class="app-viewport">
+        <!-- Encabezado con Botón Volver -->
+        <header class="mobile-header">
+            <div class="mobile-sub-header">
+                <a href="PRINCIPAL.html" class="back-btn" title="Volver al inicio">
+                    <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                </a>
+                <h1 class="header-title-center">Tus Favoritos</h1>
+                <div class="header-action-placeholder"></div>
+            </div>
+        </header>
+
+        <!-- Contenido: Lista Dinámica de Favoritos -->
+        <main class="app-content">
+            <div class="section-title-row">
+                <h2>
+                    <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                    Productos Guardados
+                </h2>
+                <span class="favorites-count-badge" id="favsCountLabel" aria-live="polite">0 artículos</span>
+            </div>
+
+            <div class="mobile-products-grid" id="favoritosGrid">
+                <!-- Se llena dinámicamente con renderizarVistaFavoritos() -->
+            </div>
+        </main>
+
+        <!-- Barra de Navegación Inferior -->
+        <nav class="bottom-nav-bar">
+            <a href="PRINCIPAL.html" class="bottom-nav-item">
+                <svg viewBox="0 0 24 24"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+                <span>Inicio</span>
+            </a>
+            <a href="SECCIONES.html" class="bottom-nav-item">
+                <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+                <span>Secciones</span>
+            </a>
+            <a href="FAVORITOS.html" class="bottom-nav-item active">
+                <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                <span>Favoritos</span>
+            </a>
+            <a href="CARRITO.html" class="bottom-nav-item">
+                <svg viewBox="0 0 24 24"><circle cx="9" cy="21" r="1.5"></circle><circle cx="19" cy="21" r="1.5"></circle><path d="M2.5 2.5h3l2.4 12a2 2 0 0 0 2 1.6h9.6a2 2 0 0 0 2-1.6l1.8-8.5H6.2"></path></svg>
+                <span class="bottom-cart-badge" id="bottomCartBadge">0</span>
+                <span id="bottomCartText">$0.00</span>
+            </a>
+            <a href="CUENTA.html" class="bottom-nav-item">
+                <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                <span>Mi Cuenta</span>
+            </a>
+        </nav>
+    </div>
+
+    <script src="js/api.js?v=14"></script>
+    <script src="js/principal.js?v=23"></script>
+    <script>
+        window.renderizarVistaFavoritos = function() {
+            const favIds = SF_Store.obtenerFavoritos();
+            const grid = document.getElementById("favoritosGrid");
+            const label = document.getElementById("favsCountLabel");
+            const catalogo = SF_Store.obtenerCatalogo();
+            const productosFavoritos = favIds.map(id => catalogo.find(producto => producto.id === id)).filter(Boolean);
+            const escaparHTML = value => String(value == null ? "" : value).replace(/[&<>"']/g, character => ({
+                "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+            })[character]);
+
+            if (label) label.textContent = `${productosFavoritos.length} artículo(s)`;
+
+            if (!grid) return;
+
+            if (productosFavoritos.length === 0) {
+                grid.innerHTML = `
+                    <div class="empty-state-box store-empty-state" style="grid-column: 1 / -1;">
+                        <div class="empty-state-icon">
+                            <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                        </div>
+                        <div class="empty-state-title">Aún no tienes favoritos</div>
+                        <p class="empty-state-sub">Toca el corazón en cualquier producto para guardarlo aquí y comprarlo con un solo toque.</p>
+                        <a href="PRINCIPAL.html" class="btn-empty-action">
+                            <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                            <span>Explorar Catálogo</span>
+                        </a>
+                    </div>
+                `;
+                return;
+            }
+
+            let html = "";
+            productosFavoritos.forEach(prod => {
+
+                html += `
+                    <article class="mobile-product-card" data-id="${prod.id}" data-cat="${prod.cat}">
+                        <button type="button" class="fav-badge-btn active" data-id="${prod.id}" onclick="SF_Store.toggleFavorito('${prod.id}')" title="Quitar de favoritos">
+                            <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                        </button>
+                        <div class="mobile-img-box">
+                            <img src="${escaparHTML(prod.imagen || prod.imagePath || (`img/productos/${prod.id}.jpg`))}" alt="${escaparHTML(prod.nombre)}" class="product-real-img" onerror="this.hidden = true;">
+                        </div>
+                        <span class="mobile-product-category">${escaparHTML(prod.categoriaTxt || "Fresco")}</span>
+                        <h3 class="mobile-product-name">${escaparHTML(prod.nombre)}</h3>
+                        <div class="mobile-price-row">
+                            <span class="mobile-current-price">${SF_Store.formatearPrecioUnidad(prod)}</span>
+                            ${prod.precioAnt ? `<span class="mobile-old-price">$${parseFloat(prod.precioAnt).toFixed(2)} / ${escaparHTML(prod.unidad || "pieza")}</span>` : ""}
+                        </div>
+                        <button type="button" class="btn-mobile-add" data-id="${prod.id}" data-name="${prod.nombreCorto}" data-price="${prod.precio}" onclick="SF_Store.agregarAlCarrito('${prod.id}', 1)" ${prod.stock <= 0 ? "disabled title=\"Producto agotado\"" : ""}>
+                            <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                            <span>${prod.stock <= 0 ? "Agotado" : "Pedir de nuevo"}</span>
+                        </button>
+                    </article>
+                `;
+            });
+
+            grid.innerHTML = html;
+        };
+
+        document.addEventListener("DOMContentLoaded", () => {
+            renderizarVistaFavoritos();
+        });
+    </script>
+    <script src="js/accessibility.js?v=22"></script>
+</body>
+</html>

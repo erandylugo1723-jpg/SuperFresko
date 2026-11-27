@@ -1,0 +1,242 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#434C0F">
+    <title>Club Ahorro+ - SúperFresko Móvil</title>
+    <link rel="stylesheet" href="css/principal.css?v=25">
+    <link rel="stylesheet" href="css/secciones.css?v=4">
+    <link rel="stylesheet" href="css/store-pages.css?v=5">
+    <link rel="stylesheet" href="css/accessibility.css?v=18">
+</head>
+<body class="store-club-page">
+
+    <div class="app-viewport">
+        <!-- Encabezado con Botón Volver -->
+        <header class="mobile-header">
+            <div class="mobile-sub-header">
+                <a href="PRINCIPAL.html" class="back-btn" title="Volver al inicio">
+                    <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                </a>
+                <h1 class="header-title-center">Club Ahorro+</h1>
+                <div class="header-action-placeholder"></div>
+            </div>
+        </header>
+
+        <main class="app-content">
+            <section class="benefits-card" id="clubJoinCard" style="display: none; text-align: center;">
+                <h2 class="benefits-card-title" style="justify-content: center;">Activa SúperFresko+ Club</h2>
+                <p id="clubMembershipIntro" style="margin: 0.75rem 0 1rem; color: var(--texto-secundario);">
+                    Disfruta promociones y beneficios exclusivos para socios.
+                </p>
+                <p id="clubTrialUsedMessage" style="display: none; margin: 0.75rem 0 1rem; color: var(--texto-secundario);">
+                    Tu prueba gratuita ya fue utilizada y terminó. Los beneficios Club están pausados.
+                </p>
+                <button type="button" class="btn-checkout-cta" id="btnActivarMembresia" onclick="activarMembresiaClub()">
+                    <span>Activar prueba gratis por 30 días</span>
+                    <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                </button>
+                <a href="index.html" class="btn-checkout-cta" id="btnIniciarSesionClub" style="display: none;">
+                    <span>Iniciar sesión o crear cuenta</span>
+                    <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                </a>
+                <p style="font-size: 0.72rem; color: var(--texto-secundario); margin-top: 0.75rem;">
+                    La prueba se activa una sola vez por cuenta y vence en 30 días. Esta demostración no realiza cobros automáticos.
+                </p>
+            </section>
+
+            <div id="clubMemberContent" style="display: none;">
+            <!-- Tarjeta Digital de Membresía -->
+            <div class="membership-digital-card">
+                <div class="card-top-row">
+                    <div>
+                        <span style="font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.5px; opacity: 0.85;">Membresía Digital</span>
+                        <h2 style="font-size: 1.35rem; font-weight: 800; margin-top: 2px;">SúperFresko+</h2>
+                    </div>
+                    <div class="membership-tag-gold">SOCIO ACTIVO</div>
+                </div>
+
+                <div style="font-size: 0.92rem; font-weight: 800; margin-bottom: 0.2rem;" id="clubCardUserName">Cliente SúperFresko</div>
+                <div style="font-size: 0.75rem; opacity: 0.85;">ID Socio: <span id="clubCardMemberId"></span></div>
+                <div style="font-size: 0.72rem; opacity: 0.85; margin-top: 3px;" id="clubMembershipExpiration"></div>
+
+                <!-- Código de Barras Digital para Caja -->
+                <div class="card-barcode-box club-barcode-box">
+                    <svg id="clubBarcodeSvg" class="club-barcode" role="img" aria-label="Código de barras de tu membresía"></svg>
+                    <p class="club-barcode-error" id="clubBarcodeError" role="status" hidden>No se pudo generar el código de barras. Muestra tu identificador de socio en caja.</p>
+                    <div class="barcode-number" id="clubBarcodeNumber"></div>
+                    <span class="club-barcode-caption">Escanea este código en caja para identificar tu membresía.</span>
+                </div>
+            </div>
+
+            <!-- Estadísticas de Puntos y Ahorro -->
+            <div class="stats-grid">
+                <div class="stat-box">
+                    <div class="stat-value primary" id="clubPuntosVal">0 pts</div>
+                    <div class="stat-label" id="clubEquivalenteVal">Equivale a $0.00 MXN</div>
+                </div>
+
+                <div class="stat-box">
+                    <div class="stat-value accent" id="clubAhorroVal">$0.00</div>
+                    <div class="stat-label">Ahorrado este mes</div>
+                </div>
+            </div>
+
+            <!-- Lista de Beneficios Activos -->
+            <div class="benefits-card">
+                <h3 class="benefits-card-title">
+                    <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                    Tus Beneficios Activos
+                </h3>
+
+                <div class="benefits-list">
+                    <div class="benefit-item">
+                        <div class="benefit-check"></div>
+                        <div><strong>Envío sin costo:</strong> En pedidos a domicilio desde $299 MXN (el mínimo general es $499).</div>
+                    </div>
+                    <div class="benefit-item">
+                        <div class="benefit-check"></div>
+                        <div><strong>Martes de Frescura:</strong> 15% de descuento en frutas y verduras.</div>
+                    </div>
+                    <div class="benefit-item">
+                        <div class="benefit-check"></div>
+                        <div><strong>Doble acumulación de puntos:</strong> 2 puntos por cada $10 de compra en toda la tienda.</div>
+                    </div>
+                </div>
+            </div>
+
+            <a href="PRINCIPAL.html" class="btn-checkout-cta" style="background: var(--verde-principal);">
+                <span>Comprar con Beneficios Club</span>
+                <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+            </a>
+            </div>
+        </main>
+
+        <!-- Barra de Navegación Inferior -->
+        <nav class="bottom-nav-bar">
+            <a href="PRINCIPAL.html" class="bottom-nav-item">
+                <svg viewBox="0 0 24 24"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+                <span>Inicio</span>
+            </a>
+            <a href="SECCIONES.html" class="bottom-nav-item">
+                <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+                <span>Secciones</span>
+            </a>
+            <a href="FAVORITOS.html" class="bottom-nav-item">
+                <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                <span>Favoritos</span>
+            </a>
+            <a href="CARRITO.html" class="bottom-nav-item">
+                <svg viewBox="0 0 24 24"><circle cx="9" cy="21" r="1.5"></circle><circle cx="19" cy="21" r="1.5"></circle><path d="M2.5 2.5h3l2.4 12a2 2 0 0 0 2 1.6h9.6a2 2 0 0 0 2-1.6l1.8-8.5H6.2"></path></svg>
+                <span class="bottom-cart-badge" id="bottomCartBadge">0</span>
+                <span id="bottomCartText">$0.00</span>
+            </a>
+            <a href="CUENTA.html" class="bottom-nav-item">
+                <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                <span>Mi Cuenta</span>
+            </a>
+        </nav>
+    </div>
+
+    <script src="js/vendor/jsbarcode.min.js?v=1"></script>
+    <script src="js/api.js?v=14"></script>
+    <script src="js/principal.js?v=18"></script>
+    <script>
+        function renderizarEstadoMembresiaClub() {
+            const usuario = SF_Store.obtenerUsuarioAutenticado();
+            const membresia = SF_Store.obtenerMembresiaActiva();
+            const joinCard = document.getElementById("clubJoinCard");
+            const memberContent = document.getElementById("clubMemberContent");
+            const btnActivar = document.getElementById("btnActivarMembresia");
+            const btnLogin = document.getElementById("btnIniciarSesionClub");
+            const pruebaTerminada = document.getElementById("clubTrialUsedMessage");
+
+            joinCard.style.display = membresia ? "none" : "block";
+            memberContent.style.display = membresia ? "block" : "none";
+            if (membresia) {
+                document.getElementById("clubCardUserName").textContent = usuario.nombre || "Socio SúperFresko";
+                document.getElementById("clubCardMemberId").textContent = membresia.id;
+                document.getElementById("clubBarcodeNumber").textContent = membresia.id;
+                const barcodeSvg = document.getElementById("clubBarcodeSvg");
+                const barcodeError = document.getElementById("clubBarcodeError");
+                barcodeError.hidden = true;
+                barcodeSvg.hidden = false;
+                try {
+                    if (typeof window.JsBarcode !== "function") {
+                        throw new Error("No se cargó el generador de códigos de barras.");
+                    }
+                    window.JsBarcode(barcodeSvg, membresia.id, {
+                        format: "CODE128",
+                        displayValue: false,
+                        height: 54,
+                        margin: 8,
+                        width: 1.6,
+                        lineColor: "#303708",
+                        background: "#FFFFFF"
+                    });
+                } catch (error) {
+                    console.error("No se pudo generar el código de barras de la membresía:", error);
+                    barcodeSvg.hidden = true;
+                    barcodeError.hidden = false;
+                }
+                document.getElementById("clubMembershipExpiration").textContent =
+                    `Prueba activa hasta ${new Date(membresia.vence).toLocaleDateString("es-MX")}`;
+                const puntos = SF_Store.obtenerPuntosClub();
+                document.getElementById("clubPuntosVal").textContent = `${puntos} pts`;
+                document.getElementById("clubEquivalenteVal").textContent = `Equivale a $${(puntos * 0.10).toFixed(2)} MXN`;
+                document.getElementById("clubAhorroVal").textContent = `$${SF_Store.obtenerAhorroClubMes().toFixed(2)}`;
+                return;
+            }
+
+            const sinSesion = !usuario;
+            document.getElementById("clubMembershipIntro").textContent = sinSesion
+                ? "Inicia sesión o crea una cuenta para activar tu membresía y disfrutar los beneficios exclusivos."
+                : "Activa la prueba gratuita para obtener descuentos, promociones y puntos Club.";
+            btnLogin.style.display = sinSesion ? "inline-flex" : "none";
+            const yaUsoPrueba = Boolean(SF_Store.obtenerRegistrosMembresia()[usuario ? usuario.email.trim().toLowerCase() : ""]?.pruebaUtilizada);
+            btnActivar.style.display = !sinSesion && !yaUsoPrueba ? "inline-flex" : "none";
+            pruebaTerminada.style.display = !sinSesion && yaUsoPrueba ? "block" : "none";
+        }
+
+        window.activarMembresiaClub = async function() {
+            const btnActivar = document.getElementById("btnActivarMembresia");
+            btnActivar.disabled = true;
+            try {
+                const resultado = await SF_Store.activarPruebaClub();
+                if (!resultado.ok) {
+                    const mensajes = {
+                        iniciar_sesion: "Inicia sesión o crea una cuenta para activar Club.",
+                        ya_activa: "Tu membresía Club ya está activa.",
+                        prueba_utilizada: "La prueba gratuita de esta cuenta ya fue utilizada."
+                    };
+                    SF_Store.mostrarToast(mensajes[resultado.motivo] || "No se pudo activar la membresía.");
+                    renderizarEstadoMembresiaClub();
+                    return;
+                }
+                SF_Store.mostrarToast("¡Membresía Club activa por 30 días!");
+                renderizarEstadoMembresiaClub();
+            } catch (error) {
+                console.error("No se pudo activar la membresía en MySQL:", error);
+                SF_Store.mostrarToast(error.message || "No se pudo activar la membresía.");
+                await SF_Store.sincronizarMembresiaClub().catch(syncError => {
+                    console.error("No se pudo actualizar la membresía desde MySQL:", syncError);
+                });
+                renderizarEstadoMembresiaClub();
+            } finally {
+                btnActivar.disabled = false;
+            }
+        };
+
+        document.addEventListener("DOMContentLoaded", () => {
+            SF_Store.sincronizarMembresiaClub().catch(error => {
+                console.error("No se pudo cargar la membresía desde MySQL:", error);
+            }).finally(() => {
+                renderizarEstadoMembresiaClub();
+                window.addEventListener("sf:membresia-cambio", renderizarEstadoMembresiaClub);
+            });
+        });
+    </script>
+    <script src="js/accessibility.js?v=22"></script>
+</body>
+</html>

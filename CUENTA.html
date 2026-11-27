@@ -1,0 +1,573 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#434C0F">
+    <title>Mi Cuenta - SúperFresko Móvil</title>
+    <link rel="stylesheet" href="css/principal.css?v=25">
+    <link rel="stylesheet" href="css/secciones.css?v=4">
+    <link rel="stylesheet" href="css/store-pages.css?v=3">
+    <link rel="stylesheet" href="css/accessibility.css?v=18">
+</head>
+<body class="store-account-page">
+    <!-- Skip-link: accesibilidad teclado (WCAG 2.4.1) -->
+    <a href="#main-content" class="skip-link">Ir al contenido principal</a>
+
+    <div class="app-viewport">
+        <!-- Encabezado con Botón Volver -->
+        <header class="mobile-header">
+            <div class="mobile-sub-header">
+                <a href="PRINCIPAL.html" class="back-btn" title="Volver al inicio">
+                    <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                </a>
+                <h1 class="header-title-center">Mi Cuenta</h1>
+                <div class="header-action-placeholder"></div>
+            </div>
+        </header>
+
+        <main class="app-content" id="main-content" role="main" aria-label="Mi cuenta">
+            <section class="empty-state-box" id="accountSessionNotice" role="status" aria-live="polite" hidden>
+                <div class="empty-state-icon">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                </div>
+                <h2 class="empty-state-title" id="accountSessionTitle">Inicia sesión para ver tu cuenta</h2>
+                <p class="empty-state-sub" id="accountSessionMessage">Tu sesión no está disponible en este navegador.</p>
+                <a href="index.html?logout=1" class="btn-empty-action">Ir a iniciar sesión</a>
+            </section>
+            <div id="accountProtectedContent">
+            <!-- Tarjeta de Perfil -->
+            <div class="profile-card-header" style="position: relative;">
+                <div class="profile-avatar-big" id="pageAvatar" style="overflow: hidden; cursor: pointer;" onclick="abrirModal('modalEditarPerfil')" title="Clic para cambiar foto">C</div>
+                <div class="profile-info">
+                    <h3 id="pageUserName">Cliente SúperFresko</h3>
+                    <p id="pageUserEmail">cliente@supermercado.com</p>
+                    <p id="pageUserPhone" style="font-size: 0.82rem; color: var(--texto-secundario); margin: 2px 0 6px;">Tel: 722 555 0192</p>
+                    <button type="button" class="btn-sencillo btn-verde btn-sm" onclick="abrirModal('modalEditarPerfil')" style="display: inline-flex; align-items: center; gap: 5px; padding: 4px 12px; font-size: 0.8rem; border-radius: 12px; margin-bottom: 6px;">
+                        <svg viewBox="0 0 24 24" style="width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 2.2;"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
+                        <span>Editar Mis Datos</span>
+                    </button>
+                    <div class="profile-club-badge">
+                        <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                        <span id="cuentaClubBadgeText">Sin membresía Club activa</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Grupo 1: Membresia y Compras -->
+            <div class="profile-links-group" role="list" aria-label="Mis compras y cuenta">
+                <a href="CLUB.html" class="profile-nav-link" role="listitem" aria-label="Membresia Club Ahorro+">
+                    <div class="profile-link-left">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                        <span>Membresia Club Ahorro+</span>
+                    </div>
+                    <svg class="arrow-right" viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                </a>
+
+                <a href="PEDIDOS.html" class="profile-nav-link" role="listitem" aria-label="Ver mis pedidos y facturas">
+                    <div class="profile-link-left">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path><path d="M3 6h18"></path><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+                        <span>Mis Pedidos y Facturas</span>
+                    </div>
+                    <svg class="arrow-right" viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                </a>
+
+                <a href="FAVORITOS.html" class="profile-nav-link" role="listitem" aria-label="Ver lista de favoritos">
+                    <div class="profile-link-left">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                        <span>Lista de Favoritos</span>
+                    </div>
+                    <svg class="arrow-right" viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                </a>
+
+                <a href="QUEJAS.html" class="profile-nav-link" role="listitem" aria-label="Quejas y soporte al cliente">
+                    <div class="profile-link-left">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+                        <span>Quejas y Soporte</span>
+                    </div>
+                    <svg class="arrow-right" viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                </a>
+            </div>
+
+            <!-- Grupo 2: Configuracion y Pagos -->
+            <div class="profile-links-group" role="list" aria-label="Configuracion y pagos">
+                <button type="button" class="profile-nav-link" onclick="abrirModal('modalEditarPerfil')" aria-label="Editar mis datos personales">
+                    <div class="profile-link-left">
+                        <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                        <span>Editar Mis Datos Personales</span>
+                    </div>
+                    <svg class="arrow-right" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                </button>
+                <a href="CHECKOUT.html" class="profile-nav-link" role="listitem" aria-label="Metodos de pago guardados">
+                    <div class="profile-link-left">
+                        <svg viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect><line x1="1" y1="10" x2="23" y2="10"></line></svg>
+                        <span>Métodos de Pago Guardados</span>
+                    </div>
+                    <svg class="arrow-right" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                </a>
+
+                <button type="button" class="profile-nav-link" onclick="abrirModal('modalDirecciones')">
+                    <div class="profile-link-left">
+                        <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                        <span>Direcciones de Entrega</span>
+                    </div>
+                    <svg class="arrow-right" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                </button>
+            </div>
+
+            <!-- Botón Cerrar Sesión (Abre Modal de Confirmación) -->
+            <button type="button" class="sheet-btn logout" onclick="abrirModal('modalCerrarSesion')" style="justify-content: center; font-size: 0.95rem; padding: 1rem;">
+                <svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+                <span>Cerrar Sesión</span>
+            </button>
+            </div>
+        </main>
+
+        <!-- Barra de Navegación Inferior -->
+        <nav class="bottom-nav-bar">
+            <a href="PRINCIPAL.html" class="bottom-nav-item">
+                <svg viewBox="0 0 24 24"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+                <span>Inicio</span>
+            </a>
+            <a href="SECCIONES.html" class="bottom-nav-item">
+                <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+                <span>Secciones</span>
+            </a>
+            <a href="FAVORITOS.html" class="bottom-nav-item">
+                <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                <span>Favoritos</span>
+            </a>
+            <a href="CARRITO.html" class="bottom-nav-item">
+                <svg viewBox="0 0 24 24"><circle cx="9" cy="21" r="1.5"></circle><circle cx="19" cy="21" r="1.5"></circle><path d="M2.5 2.5h3l2.4 12a2 2 0 0 0 2 1.6h9.6a2 2 0 0 0 2-1.6l1.8-8.5H6.2"></path></svg>
+                <span class="bottom-cart-badge" id="bottomCartBadge">0</span>
+                <span id="bottomCartText">$0.00</span>
+            </a>
+            <a href="CUENTA.html" class="bottom-nav-item active">
+                <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                <span>Mi Cuenta</span>
+            </a>
+        </nav>
+
+        
+        <!-- ================= PANTALLA EMERGENTE: EDITAR INFORMACIÓN DE USUARIO (3FN) ================= -->
+        <div class="modal-backdrop" id="modalEditarPerfil">
+            <div class="modal-popup-sheet">
+                <button type="button" class="modal-close-corner" onclick="cerrarModal('modalEditarPerfil')" aria-label="Cerrar modal de edición">
+                    <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                </button>
+                <div class="modal-handle"></div>
+                <div class="modal-header-icon success">
+                    <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                </div>
+                <h2 class="modal-title">Editar Mis Datos</h2>
+                <p class="modal-subtitle">Actualiza tu nombre, teléfono y foto de perfil guardados en la base de datos.</p>
+
+                <!-- Vista previa interactiva de foto de perfil -->
+                <div style="display: flex; flex-direction: column; align-items: center; margin: 0.5rem 0 1.25rem;">
+                    <div id="perfilAvatarPreview" class="account-avatar-preview">
+                        <span id="perfilAvatarLetter">C</span>
+                        <img id="perfilAvatarImg" src="" alt="Foto de perfil" style="width: 100%; height: 100%; object-fit: cover; display: none;">
+                    </div>
+                    <label for="inputAvatarFile" class="account-avatar-upload">
+                        <svg viewBox="0 0 24 24" style="width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 2.2;"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>
+                        <span>Subir Foto / Imagen</span>
+                        <input type="file" id="inputAvatarFile" accept="image/*" style="display: none;" onchange="manejarSubidaAvatar(event)">
+                    </label>
+                </div>
+
+                <form id="formEditarPerfilUsuario" onsubmit="guardarDatosPerfilUsuario(event)">
+                    <div class="modal-form-group">
+                        <label class="modal-label" for="perfilNombre">Nombre Completo</label>
+                        <input type="text" id="perfilNombre" class="modal-input" placeholder="Tu nombre completo" required>
+                    </div>
+
+                    <div class="modal-form-group">
+                        <label class="modal-label" for="perfilEmail">Correo Electrónico (Registrado)</label>
+                        <input type="email" id="perfilEmail" class="modal-input" readonly style="background: #f1f5f9; cursor: not-allowed; color: #64748b;">
+                    </div>
+
+                    <div class="modal-form-group">
+                        <label class="modal-label" for="perfilTelefono">Teléfono de Contacto</label>
+                        <input type="tel" id="perfilTelefono" class="modal-input" placeholder="722 555 0192" required>
+                    </div>
+
+                    <div class="modal-form-group">
+                        <label class="modal-label" for="perfilAvatarUrl">O pega enlace de foto (URL)</label>
+                        <input type="url" id="perfilAvatarUrl" class="modal-input" placeholder="https://ejemplo.com/mifoto.jpg" oninput="actualizarPreviewUrlAvatar(this.value)">
+                    </div>
+
+                    <div class="modal-actions">
+                        <button type="submit" class="btn-modal-primary">
+                            <svg viewBox="0 0 24 24" style="width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 2.2;"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path><polyline points="17 21 17 13 7 13 7 21"></polyline></svg>
+                            <span>Guardar Información</span>
+                        </button>
+                        <button type="button" class="btn-modal-outline" onclick="cerrarModal('modalEditarPerfil')">
+                            Cancelar
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- ================= PANTALLA EMERGENTE 1: DIRECCIONES GUARDADAS ================= -->
+        <div class="modal-backdrop" id="modalDirecciones">
+            <div class="modal-popup-sheet">
+                <button type="button" class="modal-close-corner" onclick="cerrarModal('modalDirecciones')" aria-label="Cerrar modal de direcciones">
+                    <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                </button>
+                <div class="modal-handle"></div>
+                <div class="modal-header-icon success">
+                    <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                </div>
+                <h2 class="modal-title">Direcciones de Entrega</h2>
+                <p class="modal-subtitle">Administra y edita tus datos para envíos a domicilio.</p>
+
+                <div class="delivery-radio-option selected" style="margin-bottom: 1rem;">
+                    <div class="option-icon">
+                        <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg>
+                    </div>
+                    <div class="option-info">
+                        <div class="option-title" id="cuentaDirTitulo">Casa (Principal)</div>
+                        <div class="option-subtitle" id="cuentaDirTexto">Av. Paseo Tollocan 402, Col. Universidad, 50170</div>
+                        <div class="option-subtitle" id="cuentaDirTel" style="color: var(--verde-principal); font-weight: 700; margin-top: 2px;">Tel: 722 555 0192</div>
+                    </div>
+                    <div style="color: var(--verde-principal); font-weight: 800;"></div>
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" class="btn-modal-primary" onclick="cerrarModal('modalDirecciones'); abrirModal('modalEditarDireccionCuenta');">
+                        <svg viewBox="0 0 24 24" style="width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 2.2;"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
+                        <span>Editar esta Dirección</span>
+                    </button>
+                    <button type="button" class="btn-modal-outline" onclick="cerrarModal('modalDirecciones')">
+                        Cerrar
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= PANTALLA EMERGENTE 1.2: FORMULARIO EDICIÓN EN CUENTA ================= -->
+        <div class="modal-backdrop" id="modalEditarDireccionCuenta">
+            <div class="modal-popup-sheet">
+                <button type="button" class="modal-close-corner" onclick="cerrarModal('modalEditarDireccionCuenta')" aria-label="Cerrar modal de edición">
+                    <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                </button>
+                <div class="modal-handle"></div>
+                <div class="modal-header-icon success">
+                    <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                </div>
+                <h2 class="modal-title">Actualizar Domicilio</h2>
+                <p class="modal-subtitle">Tus datos se actualizarán para todos tus futuros pedidos.</p>
+
+                <form id="formCuentaDireccion" onsubmit="guardarDireccionCuenta(event)">
+                    <div class="modal-form-group">
+                        <label class="modal-label" for="cuentaCalle">Calle y Número</label>
+                        <input type="text" id="cuentaCalle" class="modal-input" placeholder="Av. Paseo Tollocan 402" required>
+                    </div>
+
+                    <div class="modal-row-2">
+                        <div class="modal-form-group">
+                            <label class="modal-label" for="cuentaColonia">Colonia</label>
+                            <input type="text" id="cuentaColonia" class="modal-input" placeholder="Universidad" required>
+                        </div>
+                        <div class="modal-form-group">
+                            <label class="modal-label" for="cuentaCP">Código Postal</label>
+                            <input type="text" id="cuentaCP" class="modal-input" placeholder="50170" maxlength="5" required>
+                        </div>
+                    </div>
+
+                    <div class="modal-row-2">
+                        <div class="modal-form-group">
+                            <label class="modal-label" for="cuentaCiudad">Ciudad</label>
+                            <input type="text" id="cuentaCiudad" class="modal-input" value="Toluca" required>
+                        </div>
+                        <div class="modal-form-group">
+                            <label class="modal-label" for="cuentaTelefono">Teléfono</label>
+                            <input type="tel" id="cuentaTelefono" class="modal-input" placeholder="722 555 0192" required>
+                        </div>
+                    </div>
+
+                    <div class="modal-form-group">
+                        <label class="modal-label" for="cuentaReferencias">Referencias</label>
+                        <input type="text" id="cuentaReferencias" class="modal-input" placeholder="Portón blanco, junto a tienda">
+                    </div>
+
+                    <div class="modal-actions" style="margin-top: 1rem;">
+                        <button type="submit" class="btn-modal-primary">
+                            <span>Guardar Cambios</span>
+                        </button>
+                        <button type="button" class="btn-modal-outline" onclick="cerrarModal('modalEditarDireccionCuenta')">
+                            Cancelar
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- ================= PANTALLA EMERGENTE 2: CONFIRMACIÓN CERRAR SESIÓN ================= -->
+        <div class="modal-backdrop" id="modalCerrarSesion">
+            <div class="modal-popup-sheet">
+                <button type="button" class="modal-close-corner" onclick="cerrarModal('modalCerrarSesion')" aria-label="Cerrar modal de confirmación">
+                    <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                </button>
+                <div class="modal-handle"></div>
+                <div class="modal-header-icon danger">
+                    <svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+                </div>
+                <h2 class="modal-title">¿Cerrar Sesión?</h2>
+                <p class="modal-subtitle">Deberás ingresar nuevamente tu correo y contraseña para volver a tu cuenta.</p>
+
+                <div class="modal-actions">
+                    <button type="button" class="btn-modal-danger" onclick="confirmarCerrarSesion()">
+                        <span>Sí, Cerrar Sesión</span>
+                    </button>
+                    <button type="button" class="btn-modal-outline" onclick="cerrarModal('modalCerrarSesion')">
+                        Cancelar
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/api.js?v=15"></script>
+    <script src="js/principal.js?v=18"></script>
+    <script>
+        let avatarBase64 = "";
+        SF_API.redirectOnUnauthorized = false;
+
+        document.addEventListener("DOMContentLoaded", async () => {
+            await cargarDatosUsuarioYDireccion();
+        });
+
+                window.confirmarCerrarSesion = function() {
+            localStorage.removeItem("usuario_activo");
+            sessionStorage.removeItem("usuario_activo");
+            localStorage.removeItem("datos_entrega");
+            window.location.href = "index.html?logout=1";
+        };
+
+        function obtenerUsuarioActivoCuenta() {
+            try {
+                return JSON.parse(
+                    localStorage.getItem("usuario_activo") ||
+                    sessionStorage.getItem("usuario_activo") ||
+                    "{}"
+                ) || {};
+            } catch (error) {
+                console.error("No se pudo leer la sesión de la cuenta.", error);
+                return {};
+            }
+        }
+
+        function mostrarAvisoSesionCuenta(sesionExpirada) {
+            const notice = document.getElementById("accountSessionNotice");
+            const title = document.getElementById("accountSessionTitle");
+            const message = document.getElementById("accountSessionMessage");
+            if (!notice || !title || !message) return;
+
+            title.textContent = sesionExpirada
+                ? "Tu sesión necesita renovarse"
+                : "Inicia sesión para ver tu cuenta";
+            message.textContent = sesionExpirada
+                ? "Mostramos los datos guardados en este dispositivo. Inicia sesión nuevamente para consultar o actualizar tu información."
+                : "Para consultar tus pedidos, direcciones y datos personales, primero inicia sesión.";
+            notice.hidden = false;
+        }
+
+        function aplicarPerfilEnPantalla(usuario) {
+            if (!usuario) return;
+            if (document.getElementById("pageUserName")) {
+                document.getElementById("pageUserName").textContent = usuario.nombre || "Cliente";
+            }
+            if (document.getElementById("pageUserEmail")) {
+                document.getElementById("pageUserEmail").textContent = usuario.email || "";
+            }
+            if (document.getElementById("pageUserPhone")) {
+                document.getElementById("pageUserPhone").textContent = usuario.telefono
+                    ? `Tel: ${usuario.telefono}`
+                    : "Sin teléfono registrado";
+            }
+
+            const avatarEl = document.getElementById("pageAvatar");
+            if (avatarEl) {
+                if (usuario.avatar_url) {
+                    avatarEl.innerHTML = `<img src="${usuario.avatar_url}" style="width:100%;height:100%;border-radius:50%;object-fit:cover;" alt="Avatar">`;
+                } else {
+                    avatarEl.textContent = (usuario.nombre || "C").charAt(0).toUpperCase();
+                }
+            }
+            actualizarPreviewAvatar(usuario.avatar_url || "");
+
+            if (document.getElementById("perfilNombre")) document.getElementById("perfilNombre").value = usuario.nombre || "";
+            if (document.getElementById("perfilEmail")) document.getElementById("perfilEmail").value = usuario.email || "";
+            if (document.getElementById("perfilTelefono")) document.getElementById("perfilTelefono").value = usuario.telefono || "";
+        }
+
+        async function cargarDatosUsuarioYDireccion() {
+            const uActivo = obtenerUsuarioActivoCuenta();
+            const protectedContent = document.getElementById("accountProtectedContent");
+            if (!uActivo.email) {
+                if (protectedContent) protectedContent.hidden = true;
+                mostrarAvisoSesionCuenta(false);
+                return;
+            }
+            if (protectedContent) protectedContent.hidden = false;
+            aplicarPerfilEnPantalla(uActivo);
+
+            const email = uActivo.email;
+            const pts = SF_Store.obtenerPuntosClub();
+            const esSocio = SF_Store.tieneMembresia();
+
+            if (document.getElementById("cuentaClubBadgeText")) {
+                document.getElementById("cuentaClubBadgeText").textContent = esSocio
+                    ? `Socio Club Ahorro • ${pts} pts`
+                    : "Sin membresía Club activa";
+            }
+
+            try {
+                const res = await SF_API.obtenerPerfilUsuario(email);
+                if (res && res.usuario) {
+                    const u = { ...uActivo, ...res.usuario };
+                    localStorage.setItem("usuario_activo", JSON.stringify({ ...uActivo, ...u }));
+                    sessionStorage.setItem("usuario_activo", JSON.stringify({ ...uActivo, ...u }));
+                    aplicarPerfilEnPantalla(u);
+
+                    // Direcciones exactas guardadas en la BD
+                    if (u.direcciones && u.direcciones.length) {
+                        const dir = u.direcciones[0];
+                        const dirDatos = {
+                            calle: dir.calle,
+                            colonia: dir.colonia,
+                            cp: dir.cp,
+                            ciudad: dir.ciudad || "Toluca",
+                            telefono: dir.telefono || u.telefono || "722 555 0192",
+                            referencias: dir.referencias || ""
+                        };
+                        localStorage.setItem("datos_entrega", JSON.stringify(dirDatos));
+                        aplicarDireccionEnPantalla(dirDatos);
+                        return;
+                    }
+                }
+            } catch(e) {
+                console.warn("Aviso al consultar datos desde MySQL:", e.message);
+                if (e.status === 401) mostrarAvisoSesionCuenta(true);
+            }
+
+            // Fallback a localStorage
+            cargarDireccionDesdeLocal();
+        }
+
+        function aplicarDireccionEnPantalla(datos) {
+            if (document.getElementById("cuentaDirTitulo")) document.getElementById("cuentaDirTitulo").textContent = `${datos.colonia || datos.ciudad} (Predeterminada)`;
+            if (document.getElementById("cuentaDirTexto")) document.getElementById("cuentaDirTexto").textContent = `${datos.calle}, Col. ${datos.colonia}, C.P. ${datos.cp}`;
+            if (document.getElementById("cuentaDirTel")) document.getElementById("cuentaDirTel").textContent = `Tel: ${datos.telefono}`;
+
+            if (document.getElementById("cuentaCalle")) document.getElementById("cuentaCalle").value = datos.calle || "";
+            if (document.getElementById("cuentaColonia")) document.getElementById("cuentaColonia").value = datos.colonia || "";
+            if (document.getElementById("cuentaCP")) document.getElementById("cuentaCP").value = datos.cp || "";
+            if (document.getElementById("cuentaCiudad")) document.getElementById("cuentaCiudad").value = datos.ciudad || "Toluca";
+            if (document.getElementById("cuentaTelefono")) document.getElementById("cuentaTelefono").value = datos.telefono || "";
+            if (document.getElementById("cuentaReferencias")) document.getElementById("cuentaReferencias").value = datos.referencias || "";
+        }
+
+        function cargarDireccionDesdeLocal() {
+            const saved = localStorage.getItem("datos_entrega");
+            let datos = { calle: "Av. Benito Juárez 405", colonia: "San Sebastián", cp: "50170", ciudad: "Toluca", telefono: "722 555 0192", referencias: "" };
+            if (saved) { try { datos = Object.assign(datos, JSON.parse(saved)); } catch(e){} }
+            aplicarDireccionEnPantalla(datos);
+        }
+
+        function actualizarPreviewAvatar(src) {
+            const letter = document.getElementById("perfilAvatarLetter");
+            const img = document.getElementById("perfilAvatarImg");
+            if (!letter || !img) return;
+            if (src) {
+                img.src = src;
+                img.style.display = "block";
+                letter.style.display = "none";
+            } else {
+                img.style.display = "none";
+                letter.style.display = "inline";
+            }
+        }
+
+        window.actualizarPreviewUrlAvatar = function(url) {
+            avatarBase64 = "";
+            actualizarPreviewAvatar(url);
+        };
+
+        window.manejarSubidaAvatar = function(event) {
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                avatarBase64 = e.target.result;
+                actualizarPreviewAvatar(avatarBase64);
+            };
+            reader.readAsDataURL(file);
+        };
+
+        window.guardarDatosPerfilUsuario = async function(e) {
+            e.preventDefault();
+            const nombre = document.getElementById("perfilNombre").value.trim();
+            const telefono = document.getElementById("perfilTelefono").value.trim();
+            const email = document.getElementById("perfilEmail").value.trim();
+            const avatar = avatarBase64 || document.getElementById("perfilAvatarUrl").value.trim() || null;
+
+            try {
+                const res = await SF_API.actualizarPerfilUsuario({
+                    email,
+                    nombre,
+                    telefono,
+                    avatar_url: avatar
+                });
+                if (!res || !res.usuario) throw new Error("La API no confirmó la actualización del perfil.");
+                const u = obtenerUsuarioActivoCuenta();
+                const usuarioActualizado = { ...u, ...res.usuario };
+                localStorage.setItem("usuario_activo", JSON.stringify(usuarioActualizado));
+                sessionStorage.setItem("usuario_activo", JSON.stringify(usuarioActualizado));
+                aplicarPerfilEnPantalla(usuarioActualizado);
+            } catch(err) {
+                console.warn("Aviso al guardar perfil en BD:", err.message);
+                if (err.status === 401) mostrarAvisoSesionCuenta(true);
+                alert(`No se pudo guardar tu perfil. ${err.message}`);
+                return;
+            }
+
+            cerrarModal("modalEditarPerfil");
+            await cargarDatosUsuarioYDireccion();
+            alert("¡Tus datos personales fueron actualizados y guardados correctamente en MySQL!");
+        };
+
+        window.guardarDireccionCuenta = async function(e) {
+            e.preventDefault();
+            const calle = document.getElementById("cuentaCalle").value.trim();
+            const colonia = document.getElementById("cuentaColonia").value.trim();
+            const cp = document.getElementById("cuentaCP").value.trim();
+            const ciudad = document.getElementById("cuentaCiudad").value.trim() || "Toluca";
+            const telefono = document.getElementById("cuentaTelefono").value.trim();
+            const referencias = document.getElementById("cuentaReferencias").value.trim();
+
+            const nuevosDatos = { calle, colonia, cp, ciudad, telefono, referencias };
+            const uActivo = obtenerUsuarioActivoCuenta();
+            if (uActivo.email) {
+                try {
+                    await SF_API.guardarDireccionUsuario({ email: uActivo.email, ...nuevosDatos });
+                } catch(err) {
+                    console.warn("Aviso al guardar direccion en BD:", err.message);
+                    if (err.status === 401) {
+                        mostrarAvisoSesionCuenta(true);
+                        alert("Tu sesión necesita renovarse. Inicia sesión nuevamente antes de guardar la dirección.");
+                        return;
+                    }
+                }
+            }
+            localStorage.setItem("datos_entrega", JSON.stringify(nuevosDatos));
+
+            cargarDireccionCuenta();
+            cerrarModal("modalEditarDireccionCuenta");
+        };
+    </script>
+    <script src="js/accessibility.js?v=22"></script>
+</body>
+</html>

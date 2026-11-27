@@ -1,0 +1,943 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#434C0F">
+    <title>Quejas y Soporte - SúperFresko Móvil</title>
+    <link rel="stylesheet" href="css/principal.css?v=23">
+    <link rel="stylesheet" href="css/secciones.css?v=2">
+    <link rel="stylesheet" href="css/accessibility.css?v=18">
+    <style>
+        /* Ajustes específicos que armonizan con principal.css */
+        .quejas-tabs {
+            display: flex;
+            background: #F1F5F2;
+            padding: 4px;
+            border-radius: 14px;
+            margin: 0 0 0.85rem 0;
+            width: 100%;
+            box-sizing: border-box;
+            gap: 6px;
+            border: 1px solid var(--gris-borde);
+        }
+        .quejas-tab-btn {
+            flex: 1;
+            padding: 9px 12px;
+            border-radius: 10px;
+            border: none;
+            background: transparent;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--texto-secundario);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            font-family: inherit;
+            transition: all 0.2s ease;
+        }
+        .quejas-tab-btn svg {
+            width: 17px;
+            height: 17px;
+            stroke: currentColor;
+            fill: none;
+            stroke-width: 2.2;
+        }
+        .quejas-tab-btn.active {
+            background: var(--verde-principal);
+            color: var(--blanco);
+            box-shadow: 0 2px 8px rgba(23, 107, 69, 0.25);
+        }
+        .quejas-tab-badge {
+            background: var(--naranja);
+            color: #FFFFFF;
+            font-size: 0.68rem;
+            padding: 2px 6px;
+            border-radius: 20px;
+            font-weight: 800;
+        }
+        .quejas-tab-btn.active .quejas-tab-badge {
+            background: #FFFFFF;
+            color: var(--verde-principal);
+        }
+
+        /* Asistente de voz accesible dentro de la vista */
+        .a11y-voice-help-card {
+            background: var(--verde-claro);
+            border: 1.5px solid var(--verde-borde);
+            border-radius: 16px;
+            padding: 0.85rem 1rem;
+            margin: 0 0 1rem 0;
+            width: 100%;
+            box-sizing: border-box;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+        .voice-help-text {
+            font-size: 0.8rem;
+            color: var(--verde-oscuro);
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .voice-help-text svg {
+            width: 20px;
+            height: 20px;
+            stroke: var(--verde-principal);
+            fill: none;
+            stroke-width: 2.2;
+            flex-shrink: 0;
+        }
+        .btn-voice-speak {
+            background: var(--verde-principal);
+            color: #FFFFFF;
+            border: none;
+            border-radius: 20px;
+            padding: 6px 12px;
+            font-size: 0.74rem;
+            font-weight: 800;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            font-family: inherit;
+        }
+
+        /* Grupos de campos armonizados con principal.css */
+        .sf-form-group {
+            margin-bottom: 1rem;
+        }
+        .sf-form-label {
+            display: block;
+            font-size: 0.82rem;
+            font-weight: 800;
+            color: var(--texto-oscuro);
+            margin-bottom: 0.4rem;
+        }
+        .sf-form-label.required::after {
+            content: " *";
+            color: var(--rojo-error);
+            font-weight: 900;
+        }
+        .sf-form-input {
+            width: 100%;
+            min-height: 48px;
+            border: 1.5px solid var(--gris-borde);
+            border-radius: 14px;
+            padding: 0.75rem 1rem;
+            font-size: 16px; /* Evita auto-zoom en iOS Safari */
+            color: var(--texto-oscuro);
+            background: #FAFCFA;
+            font-family: inherit;
+            box-sizing: border-box;
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+        .sf-form-input:focus {
+            border-color: var(--verde-principal);
+            background: #FFFFFF;
+            box-shadow: 0 0 0 3px rgba(23, 107, 69, 0.12);
+        }
+        .sf-form-input.error {
+            border-color: var(--rojo-error);
+            background: #FFF8F8;
+        }
+        textarea.sf-form-input {
+            resize: vertical;
+            min-height: 105px;
+            line-height: 1.5;
+        }
+        .sf-form-hint {
+            font-size: 0.73rem;
+            color: var(--texto-secundario);
+            margin-top: 0.35rem;
+            line-height: 1.35;
+        }
+        .sf-form-error {
+            font-size: 0.73rem;
+            color: var(--rojo-error);
+            font-weight: 700;
+            margin-top: 0.35rem;
+            display: none;
+        }
+        .sf-form-error.visible {
+            display: block;
+        }
+        .char-counter-text {
+            text-align: right;
+            font-size: 0.72rem;
+            color: var(--texto-terciario);
+            margin-top: 0.25rem;
+        }
+
+        /* Respuesta de Soporte oficial dentro del card */
+        .queja-respuesta-oficial {
+            background: #F4FAF6;
+            border: 1.5px solid var(--verde-borde);
+            border-left: 4px solid var(--verde-principal);
+            border-radius: 12px;
+            padding: 0.85rem;
+            margin-top: 0.8rem;
+        }
+        .respuesta-oficial-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 0.3rem;
+        }
+        .respuesta-tag {
+            font-size: 0.72rem;
+            font-weight: 800;
+            color: var(--verde-principal);
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .respuesta-fecha {
+            font-size: 0.68rem;
+            color: var(--texto-terciario);
+        }
+        .respuesta-cuerpo {
+            font-size: 0.82rem;
+            color: var(--texto-oscuro);
+            line-height: 1.45;
+        }
+
+        /* Confirmación de éxito */
+        .queja-confirmacion-card {
+            background: var(--verde-claro);
+            border: 1.5px solid var(--verde-borde);
+            border-radius: 18px;
+            padding: 1.5rem 1.2rem;
+            margin: 0 0 1.2rem 0;
+            width: 100%;
+            box-sizing: border-box;
+            text-align: center;
+            display: none;
+            box-shadow: var(--sombra-card);
+        }
+        .queja-confirmacion-card.visible {
+            display: block;
+        }
+        .confirmacion-icon-wrap {
+            width: 58px;
+            height: 58px;
+            background: var(--verde-principal);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 0.8rem;
+        }
+        .confirmacion-icon-wrap svg {
+            width: 30px;
+            height: 30px;
+            stroke: #FFFFFF;
+            fill: none;
+            stroke-width: 2.8;
+        }
+        .confirmacion-folio-badge {
+            background: #FFFFFF;
+            border: 1.5px dashed var(--verde-principal);
+            border-radius: 10px;
+            padding: 0.6rem 1rem;
+            display: inline-block;
+            font-size: 0.95rem;
+            font-weight: 900;
+            color: var(--verde-principal);
+            letter-spacing: 1px;
+            margin: 0.8rem 0;
+            font-family: monospace, sans-serif;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Skip-link para lectores de pantalla y navegación por teclado (WCAG 2.4.1) -->
+    <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+
+    <div class="app-viewport">
+        
+        <!-- Encabezado Móvil Estándar -->
+        <header class="mobile-header" role="banner">
+            <div class="mobile-sub-header">
+                <a href="CUENTA.html" class="back-btn" title="Volver a Mi Cuenta" aria-label="Volver a Mi Cuenta">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                </a>
+                <h1 class="header-title-center">Quejas y Soporte</h1>
+                <button type="button" class="back-btn" onclick="window.SuperFreskoA11y.abrirModal()" title="Accesibilidad y Adaptabilidad" aria-label="Abrir panel de accesibilidad">
+                    <svg viewBox="0 0 24 24" style="width:20px;height:20px;fill:currentColor;" aria-hidden="true">
+                        <circle cx="12" cy="4" r="2"></circle>
+                        <path d="M19 13v-2c-1.54.02-3.09-.75-4.07-1.83l-1.29-1.43c-.17-.19-.38-.34-.61-.45-.01 0-.01 0-.02-.01H11c-.35 0-.68.14-.92.39L6.5 11.23c-.38.39-.5 1-.27 1.48.24.49.77.79 1.3.79H10v7c0 .55.45 1 1 1s1-.45 1-1v-5h2v5c0 .55.45 1 1 1s1-.45 1-1v-7h1.54c.73 0 1.41.38 1.78.99l.68 1.12z"></path>
+                    </svg>
+                </button>
+            </div>
+        </header>
+
+        <main class="app-content" id="main-content" role="main" aria-label="Módulo de quejas y soporte al cliente">
+            
+            <!-- Selector de Pestañas (Tabs) -->
+            <div class="quejas-tabs" role="tablist" aria-label="Pestañas de atención al cliente">
+                <button type="button" class="quejas-tab-btn active" id="tabBtnNuevo" role="tab" aria-selected="true" aria-controls="viewNuevoReporte" onclick="cambiarPestana('nuevo')">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
+                    <span>Nuevo Reporte</span>
+                </button>
+                <button type="button" class="quejas-tab-btn" id="tabBtnHistorial" role="tab" aria-selected="false" aria-controls="viewMisReportes" onclick="cambiarPestana('historial')">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+                    <span>Mis Reportes</span>
+                    <span class="quejas-tab-badge" id="badgeTotalReportes" aria-label="Reportes registrados">0</span>
+                </button>
+            </div>
+
+            <!-- Asistencia Cognitiva / Lectura en Voz Alta -->
+            <section class="a11y-voice-help-card" aria-label="Asistente de audio">
+                <div class="voice-help-text">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
+                    <span>¿Necesitas ayuda para llenar el formulario?</span>
+                </div>
+                <button type="button" class="btn-voice-speak" id="btnAudioGuia" onclick="escucharInstruccionesGuia()">
+                    <span>Escuchar</span>
+                </button>
+            </section>
+
+            <!-- VISTA 1: NUEVO REPORTE -->
+            <section id="viewNuevoReporte" role="tabpanel" aria-labelledby="tabBtnNuevo">
+                
+                <!-- Tarjeta de Confirmación de Envío -->
+                <div class="queja-confirmacion-card" id="cardConfirmacion" role="alert" aria-live="assertive">
+                    <div class="confirmacion-icon-wrap" aria-hidden="true">
+                        <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                    </div>
+                    <h2 style="font-size:1.15rem; font-weight:900; color:var(--verde-oscuro); margin-bottom:0.3rem;">¡Reporte Registrado!</h2>
+                    <p style="font-size:0.83rem; color:var(--texto-secundario); line-height:1.4;">
+                        Hemos recibido tu solicitud y el equipo de soporte ya la está revisando.
+                    </p>
+                    <div class="confirmacion-folio-badge" id="confFolioTexto">QJ-000000</div>
+                    <p style="font-size:0.78rem; color:var(--texto-secundario); margin-bottom:1rem;">
+                        Tiempo de respuesta promedio: <strong>24 a 48 horas hábiles</strong>. Puedes consultar el estado en la pestaña <strong>"Mis Reportes"</strong>.
+                    </p>
+                    <div style="display:flex; flex-direction:column; gap:8px;">
+                        <button type="button" class="btn-modal-primary" onclick="cambiarPestana('historial')" style="width:100%;">
+                            Ver Mis Reportes
+                        </button>
+                        <button type="button" class="btn-modal-outline" onclick="reiniciarFormulario()" style="width:100%;">
+                            Registrar Otro Problema
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Formulario estructurado en Tarjeta Estándar -->
+                <form id="formQueja" class="checkout-step-card" onsubmit="enviarReporteCliente(event)" style="margin:0 0 1.5rem; width:100%; box-sizing:border-box;" novalidate>
+                    
+                    <div class="checkout-step-header" style="border-bottom: 1.5px solid var(--gris-borde); padding-bottom: 0.6rem; margin-bottom: 1rem;">
+                        <div style="display: flex; align-items: center; gap: 8px;">
+                            <span class="step-number">1</span>
+                            <span style="font-weight: 800; font-size: 0.95rem; color: var(--texto-oscuro);">Detalles de la Incidencia</span>
+                        </div>
+                    </div>
+
+                    <!-- Tipo de reporte -->
+                    <div class="sf-form-group">
+                        <label for="tipoReporte" class="sf-form-label required">¿Qué problema ocurrió?</label>
+                        <select id="tipoReporte" class="sf-form-input" required aria-required="true" aria-describedby="errTipoReporte hintTipo">
+                            <option value="">-- Selecciona el motivo --</option>
+                            <option value="Retraso en entrega">Retraso excesivo en la entrega</option>
+                            <option value="Producto dañado">Producto en mal estado o dañado</option>
+                            <option value="Producto incorrecto">Producto incorrecto o faltante</option>
+                            <option value="Problema con el pago">Cobro indebido o problema con el pago</option>
+                            <option value="Actitud del repartidor">Inconveniente con el repartidor</option>
+                            <option value="Otro">Otro motivo o sugerencia</option>
+                        </select>
+                        <div id="hintTipo" class="sf-form-hint">Indícanos la razón principal para dirigir tu queja al departamento correspondiente.</div>
+                        <div id="errTipoReporte" class="sf-form-error" role="alert">Por favor selecciona el motivo de tu reporte.</div>
+                    </div>
+
+                    <!-- Pedido asociado -->
+                    <div class="sf-form-group">
+                        <label for="pedidoAsociado" class="sf-form-label">¿A cuál pedido corresponde?</label>
+                        <select id="pedidoAsociado" class="sf-form-input" aria-describedby="hintPedido">
+                            <option value="">Sin pedido específico (problema general)</option>
+                        </select>
+                        <div id="hintPedido" class="sf-form-hint">Si tu queja no está relacionada con una compra reciente, elige "Sin pedido específico".</div>
+                    </div>
+
+                    <!-- Descripción detallada -->
+                    <div class="sf-form-group">
+                        <label for="descripcionQueja" class="sf-form-label required">Describe lo que sucedió</label>
+                        <textarea id="descripcionQueja" class="sf-form-input" maxlength="500" placeholder="Ejemplo: Pedí un paquete de manzanas y venían golpeadas. Además el pedido llegó 40 minutos tarde..." required aria-required="true" aria-describedby="counterDesc errDescripcion hintDesc"></textarea>
+                        <div style="display:flex; justify-content:space-between; align-items:center;">
+                            <span id="hintDesc" class="sf-form-hint">Mínimo 20 caracteres con información clara.</span>
+                            <span id="counterDesc" class="char-counter-text" aria-live="polite">0 / 500</span>
+                        </div>
+                        <div id="errDescripcion" class="sf-form-error" role="alert">Por favor ingresa al menos 20 caracteres describiendo lo sucedido.</div>
+                    </div>
+
+                    <div class="checkout-step-header" style="border-bottom: 1.5px solid var(--gris-borde); padding-bottom: 0.6rem; margin: 1.4rem 0 1rem;">
+                        <div style="display: flex; align-items: center; gap: 8px;">
+                            <span class="step-number">2</span>
+                            <span style="font-weight: 800; font-size: 0.95rem; color: var(--texto-oscuro);">Datos de Contacto para Respuesta</span>
+                        </div>
+                    </div>
+
+                    <!-- Nombre -->
+                    <div class="sf-form-group">
+                        <label for="nombreContacto" class="sf-form-label required">Tu Nombre Completo</label>
+                        <input type="text" id="nombreContacto" class="sf-form-input" placeholder="Nombre y Apellidos" required aria-required="true" autocomplete="name" aria-describedby="errNombre">
+                        <div id="errNombre" class="sf-form-error" role="alert">Por favor ingresa tu nombre completo.</div>
+                    </div>
+
+                    <!-- Correo -->
+                    <div class="sf-form-group">
+                        <label for="emailContacto" class="sf-form-label required">Correo Electrónico</label>
+                        <input type="email" id="emailContacto" class="sf-form-input" placeholder="correo@ejemplo.com" required aria-required="true" autocomplete="email" inputmode="email" aria-describedby="errEmail">
+                        <div id="errEmail" class="sf-form-error" role="alert">Por favor ingresa un correo electrónico válido.</div>
+                    </div>
+
+                    <!-- Botones de Acción -->
+                    <div style="margin-top: 1.5rem; display: flex; flex-direction: column; gap: 8px;">
+                        <button type="submit" class="btn-modal-primary" id="btnEnviarQueja" style="width: 100%; justify-content: center;">
+                            <svg viewBox="0 0 24 24" style="width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2.2;"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+                            <span>Enviar Reporte a Soporte</span>
+                        </button>
+                        <button type="button" class="btn-modal-outline" onclick="window.location.href='CUENTA.html'" style="width: 100%; justify-content: center;">
+                            Cancelar y Volver
+                        </button>
+                    </div>
+
+                </form>
+            </section>
+
+            <!-- VISTA 2: MIS REPORTES REGISTRADOS -->
+            <section id="viewMisReportes" role="tabpanel" aria-labelledby="tabBtnHistorial" style="display:none; padding:0; margin:0 0 1.5rem; width:100%; box-sizing:border-box;">
+                <div id="contenedorListaReportes">
+                    <!-- Se inyecta dinámicamente -->
+                </div>
+            </section>
+
+        </main>
+
+        <!-- Barra de Navegación Inferior Estándar -->
+        <nav class="bottom-nav-bar" role="navigation" aria-label="Navegación principal">
+            <a href="PRINCIPAL.html" class="bottom-nav-item">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+                <span>Inicio</span>
+            </a>
+            <a href="SECCIONES.html" class="bottom-nav-item">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+                <span>Secciones</span>
+            </a>
+            <a href="FAVORITOS.html" class="bottom-nav-item">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                <span>Favoritos</span>
+            </a>
+            <a href="CARRITO.html" class="bottom-nav-item">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="21" r="1.5"></circle><circle cx="19" cy="21" r="1.5"></circle><path d="M2.5 2.5h3l2.4 12a2 2 0 0 0 2 1.6h9.6a2 2 0 0 0 2-1.6l1.8-8.5H6.2"></path></svg>
+                <span class="bottom-cart-badge" id="bottomCartBadge">0</span>
+                <span id="bottomCartText">$0.00</span>
+            </a>
+            <a href="CUENTA.html" class="bottom-nav-item active">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                <span>Mi Cuenta</span>
+            </a>
+        </nav>
+
+    </div>
+
+    <!-- Toast global accesible -->
+    <div id="toastGlobal" class="sr-only" role="status" aria-live="polite"></div>
+
+    <!-- Scripts de la plataforma -->
+    <script src="js/api.js?v=14"></script>
+    <script src="js/accessibility.js?v=22"></script>
+    <script>
+    // ============================================================
+    // QUEJAS.html - Lógica cliente completa y accesible
+    // ============================================================
+
+    const STORAGE_KEY_QUEJAS = "sf_quejas";
+
+    // Generador de folio único e irrepetible
+    function generarFolioQuejaUnico() {
+        const timestamp = Date.now().toString(36).toUpperCase();
+        const rand = Math.random().toString(36).substring(2, 6).toUpperCase();
+        return `QJ-${timestamp}-${rand}`;
+    }
+
+    // Cambiar de pestaña (Nuevo Reporte <-> Mis Reportes)
+    async function cambiarPestana(tipo) {
+        const tabNuevo = document.getElementById('tabBtnNuevo');
+        const tabHistorial = document.getElementById('tabBtnHistorial');
+        const viewNuevo = document.getElementById('viewNuevoReporte');
+        const viewHistorial = document.getElementById('viewMisReportes');
+
+        if (tipo === 'nuevo') {
+            if (tabNuevo) {
+                tabNuevo.classList.add('active');
+                tabNuevo.setAttribute('aria-selected', 'true');
+            }
+            if (tabHistorial) {
+                tabHistorial.classList.remove('active');
+                tabHistorial.setAttribute('aria-selected', 'false');
+            }
+            if (viewNuevo) viewNuevo.style.display = 'block';
+            if (viewHistorial) viewHistorial.style.display = 'none';
+        } else {
+            if (tabHistorial) {
+                tabHistorial.classList.add('active');
+                tabHistorial.setAttribute('aria-selected', 'true');
+            }
+            if (tabNuevo) {
+                tabNuevo.classList.remove('active');
+                tabNuevo.setAttribute('aria-selected', 'false');
+            }
+            if (viewNuevo) viewNuevo.style.display = 'none';
+            if (viewHistorial) viewHistorial.style.display = 'block';
+            await cargarHistorialReportes();
+        }
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Cargar datos de la sesión activa
+    function inicializarDatosSesion() {
+        try {
+            const u = JSON.parse(localStorage.getItem('usuario_activo') || sessionStorage.getItem('usuario_activo') || 'null');
+            if (u) {
+                if (u.nombre && document.getElementById('nombreContacto')) {
+                    document.getElementById('nombreContacto').value = u.nombre;
+                }
+                if (u.email && document.getElementById('emailContacto')) {
+                    document.getElementById('emailContacto').value = u.email;
+                }
+            }
+        } catch(e) {}
+    }
+
+    // Cargar selector de pedidos de ESTE usuario exclusivamente (MySQL 3FN + Local)
+    async function cargarSelectorPedidos() {
+        const select = document.getElementById('pedidoAsociado');
+        if (!select) return;
+
+        const valorPrevio = select.value;
+        let pedidos = [];
+        const u = JSON.parse(localStorage.getItem('usuario_activo') || sessionStorage.getItem('usuario_activo') || '{}');
+        const email = (u && u.email ? u.email : '').trim().toLowerCase();
+        const userId = u && u.id ? String(u.id) : '';
+
+        // 1. Cargar pedidos reales desde MySQL exclusivamente para este usuario
+        if (email || userId) {
+            try {
+                if (window.SF_API && SF_API.obtenerPedidosCliente) {
+                    const res = await SF_API.obtenerPedidosCliente(email || userId);
+                    if (Array.isArray(res) && res.length > 0) {
+                        pedidos = res;
+                    }
+                }
+            } catch (e) {
+                console.warn("Aviso al consultar pedidos del usuario en MySQL:", e.message);
+            }
+        }
+
+        // 2. Combinar únicamente con los pedidos locales pertenecientes a este usuario
+        try {
+            const localCliente = JSON.parse(localStorage.getItem('sf_pedidos_cliente') || '[]');
+            const propiosCliente = localCliente.filter(p => {
+                const em = (p.clienteEmail || '').toLowerCase();
+                const uid = p.userId ? String(p.userId) : '';
+                if (email && em) return em === email;
+                if (userId && uid) return uid === userId;
+                return !em && !uid; // Si se generó en la sesión activa sin guardar correo
+            });
+
+            const mapaUnicos = new Map();
+            [...pedidos, ...propiosCliente].forEach(p => {
+                const folio = String(p.order_number || p.id || '').replace(/^#/, '');
+                if (folio && !mapaUnicos.has(folio)) {
+                    mapaUnicos.set(folio, p);
+                }
+            });
+            pedidos = Array.from(mapaUnicos.values());
+        } catch (e) {}
+
+        // 3. Renderizar opciones en el selector (estrictamente de este usuario)
+        select.innerHTML = '<option value="">Sin pedido específico (problema general)</option>';
+
+        if (pedidos.length === 0) {
+            const optVacio = document.createElement('option');
+            optVacio.value = "";
+            optVacio.disabled = true;
+            optVacio.textContent = "-- No tienes pedidos registrados en tu cuenta --";
+            select.appendChild(optVacio);
+        } else {
+            pedidos.forEach(p => {
+                const opt = document.createElement('option');
+                const folio = String(p.order_number || p.id || 'Pedido').replace(/^#/, '');
+                opt.value = folio;
+                const rawFecha = p.placed_at || p.fecha || p.created_at || '';
+                const fecha = rawFecha ? String(rawFecha).replace('T', ' ').slice(0, 16) : '';
+                const total = p.total ? `$${parseFloat(p.total).toFixed(2)} MXN` : '';
+                opt.textContent = `Pedido #${folio}${fecha ? ' - ' + fecha : ''}${total ? ' (' + total + ')' : ''}`;
+                select.appendChild(opt);
+            });
+        }
+
+        // 4. Restaurar selección previa o por URL (?pedido=SF-XXXX)
+        try {
+            const urlParams = new URLSearchParams(window.location.search);
+            const pedParam = urlParams.get('pedido') || urlParams.get('id');
+            const targetFolio = pedParam || valorPrevio;
+            if (targetFolio) {
+                const matchOpt = Array.from(select.options).find(o => o.value && (o.value === targetFolio || targetFolio.includes(o.value) || o.value.includes(targetFolio)));
+                if (matchOpt) {
+                    select.value = matchOpt.value;
+                }
+            }
+        } catch (e) {}
+    }
+
+    // Validación y envío del reporte
+    async function enviarReporteCliente(e) {
+        if (e && e.preventDefault) e.preventDefault();
+
+        const selTipo = document.getElementById('tipoReporte');
+        const selPedido = document.getElementById('pedidoAsociado');
+        const txtDesc = document.getElementById('descripcionQueja');
+        const inpNombre = document.getElementById('nombreContacto');
+        const inpEmail = document.getElementById('emailContacto');
+
+        const tipo = selTipo ? selTipo.value.trim() : '';
+        const pedido = selPedido ? selPedido.value.trim() : '';
+        const desc = txtDesc ? txtDesc.value.trim() : '';
+        const nombre = inpNombre ? inpNombre.value.trim() : '';
+        const email = inpEmail ? inpEmail.value.trim() : '';
+
+        let esValido = true;
+
+        // Validar tipo
+        if (!tipo) {
+            document.getElementById('errTipoReporte').classList.add('visible');
+            if (selTipo) selTipo.classList.add('error');
+            esValido = false;
+        } else {
+            document.getElementById('errTipoReporte').classList.remove('visible');
+            if (selTipo) selTipo.classList.remove('error');
+        }
+
+        // Validar descripción (mínimo 20 caracteres)
+        if (desc.length < 20) {
+            document.getElementById('errDescripcion').classList.add('visible');
+            if (txtDesc) txtDesc.classList.add('error');
+            esValido = false;
+        } else {
+            document.getElementById('errDescripcion').classList.remove('visible');
+            if (txtDesc) txtDesc.classList.remove('error');
+        }
+
+        // Validar nombre
+        if (!nombre) {
+            document.getElementById('errNombre').classList.add('visible');
+            if (inpNombre) inpNombre.classList.add('error');
+            esValido = false;
+        } else {
+            document.getElementById('errNombre').classList.remove('visible');
+            if (inpNombre) inpNombre.classList.remove('error');
+        }
+
+        // Validar correo
+        const emailValido = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+        if (!emailValido) {
+            document.getElementById('errEmail').classList.add('visible');
+            if (inpEmail) inpEmail.classList.add('error');
+            esValido = false;
+        } else {
+            document.getElementById('errEmail').classList.remove('visible');
+            if (inpEmail) inpEmail.classList.remove('error');
+        }
+
+        if (!esValido) {
+            if (window.SuperFreskoA11y && window.SuperFreskoA11y.anunciar) {
+                window.SuperFreskoA11y.anunciar('Por favor revisa los campos señalados con error en el formulario.');
+            }
+            return;
+        }
+
+        const folio = generarFolioQuejaUnico();
+        const ahora = new Date();
+        const nuevaQueja = {
+            id: folio,
+            fecha: ahora.toISOString().slice(0, 10),
+            fechaHora: ahora.toISOString(),
+            clienteNombre: nombre,
+            clienteEmail: email,
+            tipo: tipo,
+            pedidoId: pedido || "Sin pedido específico",
+            descripcion: desc,
+            estado: "recibida",
+            respuesta: "",
+            fechaRespuesta: ""
+        };
+
+        // Guardar en MySQL mediante API REST en 3FN
+        try {
+            if (window.SF_API && SF_API.crearQuejaMySQL) {
+                await SF_API.crearQuejaMySQL({
+                    tipo,
+                    descripcion: desc,
+                    email,
+                    nombre,
+                    pedidoAsociado: pedido
+                });
+                console.log("Queja registrada en MySQL exitosamente.");
+            }
+        } catch(apiErr) {
+            console.warn("Aviso al registrar queja en MySQL:", apiErr.message);
+        }
+
+        // Guardar en localStorage como respaldo local
+        try {
+            const lista = JSON.parse(localStorage.getItem(STORAGE_KEY_QUEJAS) || '[]');
+            lista.unshift(nuevaQueja);
+            localStorage.setItem(STORAGE_KEY_QUEJAS, JSON.stringify(lista));
+        } catch(err) {}
+
+        // Mostrar confirmación
+        const formQ = document.getElementById('formQueja');
+        const confFolio = document.getElementById('confFolioTexto');
+        const cardConf = document.getElementById('cardConfirmacion');
+        if (formQ) formQ.style.display = 'none';
+        if (confFolio) confFolio.textContent = folio;
+        if (cardConf) cardConf.classList.add('visible');
+
+        actualizarContadorBadge();
+        if (window.SuperFreskoA11y && window.SuperFreskoA11y.anunciar) {
+            window.SuperFreskoA11y.anunciar(`Tu reporte ha sido enviado con éxito. Tu número de folio es ${folio}`);
+        }
+    }
+
+    // Reiniciar formulario para otro reporte
+    function reiniciarFormulario() {
+        const formQ = document.getElementById('formQueja');
+        const cardConf = document.getElementById('cardConfirmacion');
+        const counterDesc = document.getElementById('counterDesc');
+        if (formQ) {
+            formQ.reset();
+            formQ.style.display = 'block';
+        }
+        if (cardConf) cardConf.classList.remove('visible');
+        if (counterDesc) counterDesc.textContent = '0 / 500';
+        inicializarDatosSesion();
+        cargarSelectorPedidos();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Cargar lista de reportes en Mis Reportes
+    async function cargarHistorialReportes() {
+        const contenedor = document.getElementById('contenedorListaReportes');
+        if (!contenedor) return;
+
+        let quejas = [];
+        try {
+            quejas = JSON.parse(localStorage.getItem(STORAGE_KEY_QUEJAS) || '[]');
+        } catch(e) { quejas = []; }
+
+        const u = JSON.parse(localStorage.getItem('usuario_activo') || sessionStorage.getItem('usuario_activo') || 'null');
+        const userEmail = (u && u.email ? u.email : '').toLowerCase();
+
+        // Cargar quejas reales desde MySQL si está disponible
+        try {
+            if (window.SF_API && SF_API.obtenerQuejasAdmin) {
+                const quejasBD = await SF_API.obtenerQuejasAdmin();
+                if (Array.isArray(quejasBD) && quejasBD.length > 0) {
+                    const bdFormateadas = quejasBD.map(q => ({
+                        id: q.folio || q.id,
+                        dbId: q.id,
+                        fecha: q.fecha ? String(q.fecha).replace('T', ' ').slice(0, 10) : '',
+                        clienteNombre: q.clienteNombre,
+                        clienteEmail: q.clienteEmail,
+                        tipo: q.tipo,
+                        pedidoId: q.pedidoAsociado,
+                        descripcion: q.descripcion,
+                        estado: q.estado,
+                        respuesta: q.respuesta,
+                        fechaRespuesta: q.fechaRespuesta
+                    }));
+                    const mapa = new Map();
+                    [...quejas, ...bdFormateadas].forEach(item => {
+                        const k = item.id || item.folio;
+                        if (k && !mapa.has(k)) mapa.set(k, item);
+                    });
+                    quejas = Array.from(mapa.values());
+                }
+            }
+        } catch (e) {
+            console.warn("Aviso al consultar historial de quejas en MySQL:", e.message);
+        }
+
+        // Filtrar estrictamente por el usuario activo (no mostrar quejas ajenas)
+        const misQuejas = userEmail
+            ? quejas.filter(q => (q.clienteEmail || '').toLowerCase() === userEmail)
+            : quejas;
+
+        actualizarContadorBadge(misQuejas.length);
+
+        if (!misQuejas || misQuejas.length === 0) {
+            contenedor.innerHTML = `
+                <div class="order-history-card" style="text-align: center; padding: 2.5rem 1.5rem;">
+                    <svg viewBox="0 0 24 24" style="width:48px;height:48px;stroke:var(--texto-terciario);fill:none;stroke-width:1.8;margin-bottom:0.8rem;" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+                    <h3 style="font-size:1rem;font-weight:800;color:var(--texto-oscuro);margin-bottom:0.4rem;">No tienes reportes activos</h3>
+                    <p style="font-size:0.82rem;color:var(--texto-secundario);margin-bottom:1.2rem;">Si llegas a tener cualquier problema con tu pedido o tu experiencia de compra, repórtalo y te daremos solución.</p>
+                    <button type="button" class="btn-modal-primary" onclick="cambiarPestana('nuevo')" style="display:inline-flex;">Registrar una Queja</button>
+                </div>
+            `;
+            return;
+        }
+
+        const mapaEstados = {
+            'recibida': { texto: 'Recibida', clase: 'status-en-camino' },
+            'en_revision': { texto: 'En Revisión', clase: 'status-en-camino' },
+            'resuelta': { texto: 'Resuelta', clase: 'status-entregado' },
+            'cerrada': { texto: 'Cerrada', clase: 'status-cancelado' }
+        };
+
+        contenedor.innerHTML = misQuejas.map(q => {
+            const est = mapaEstados[q.estado] || { texto: q.estado, clase: 'status-en-camino' };
+            const respuestaBloque = q.respuesta ? `
+                <div class="queja-respuesta-oficial" role="region" aria-label="Respuesta de atención a clientes">
+                    <div class="respuesta-oficial-header">
+                        <span class="respuesta-tag">
+                            <svg viewBox="0 0 24 24" style="width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2.5;"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                            Respuesta Oficial SúperFresko
+                        </span>
+                        <span class="respuesta-fecha">${q.fechaRespuesta ? String(q.fechaRespuesta).slice(0, 10) : ''}</span>
+                    </div>
+                    <div class="respuesta-cuerpo">${q.respuesta}</div>
+                </div>
+            ` : `
+                <div style="font-size:0.75rem; color:var(--texto-terciario); margin-top:0.6rem; font-style:italic;">
+                    Estamos revisando tu caso con el departamento de logística.
+                </div>
+            `;
+
+            return `
+                <article class="order-history-card">
+                    <div class="order-header-row">
+                        <span class="order-number" style="font-family:monospace;letter-spacing:0.5px;">Folio ${q.id}</span>
+                        <span class="order-status-badge ${est.clase}">${est.texto}</span>
+                    </div>
+                    <div class="order-date-row" style="margin-top:0.3rem;">
+                        Fecha: ${q.fecha || ''} - Motivo: <strong>${q.tipo || ''}</strong>
+                    </div>
+                    ${q.pedidoId && q.pedidoId !== 'Sin pedido específico' ? `
+                    <div style="font-size:0.75rem;color:var(--verde-principal);font-weight:700;margin-top:0.25rem;">
+                        Pedido relacionado: #${q.pedidoId}
+                    </div>` : ''}
+                    <div style="font-size:0.83rem;color:var(--texto-oscuro);margin-top:0.6rem;line-height:1.45;background:#FAFCFA;padding:0.7rem;border-radius:10px;border:1px solid var(--gris-borde);">
+                        "${q.descripcion || ''}"
+                    </div>
+                    ${respuestaBloque}
+                </article>
+            `;
+        }).join('');
+    }
+
+    // Actualizar el número de reportes en el badge de la pestaña
+    function actualizarContadorBadge(total) {
+        if (typeof total === 'undefined') {
+            try {
+                const lista = JSON.parse(localStorage.getItem(STORAGE_KEY_QUEJAS) || '[]');
+                total = lista.length;
+            } catch(e) { total = 0; }
+        }
+        const b = document.getElementById('badgeTotalReportes');
+        if (b) b.textContent = total;
+    }
+
+    // Asistente de Audio / Accesibilidad Cognitiva
+    function escucharInstruccionesGuia() {
+        if (!('speechSynthesis' in window)) {
+            alert('Tu navegador no cuenta con soporte para lectura en voz alta.');
+            return;
+        }
+        window.speechSynthesis.cancel();
+        const texto = "Bienvenido al área de quejas y soporte de SúperFresko. Para levantar un reporte, primero selecciona el motivo de tu problema. Luego, si tu inconveniente fue con una compra, selecciona el pedido correspondiente. En el tercer paso, describe con tus palabras lo sucedido. Finalmente, verifica tu nombre y correo para enviarte una solución en menos de 48 horas. Si necesitas mayor accesibilidad, presiona el botón flotante de accesibilidad en la parte inferior.";
+        const utter = new SpeechSynthesisUtterance(texto);
+        utter.lang = 'es-MX';
+        utter.rate = 0.95;
+        window.speechSynthesis.speak(utter);
+    }
+
+    // Actualizar badge del carrito en el navbar inferior
+    function actualizarBadgeCarritoGlobal() {
+        try {
+            const cant = localStorage.getItem('sf_cart_count') || '0';
+            const tot = localStorage.getItem('sf_cart_total') || '0';
+            const badge = document.getElementById('bottomCartBadge');
+            const txt = document.getElementById('bottomCartText');
+            if (badge) badge.textContent = cant;
+            if (txt) txt.textContent = `$${parseFloat(tot).toFixed(2)}`;
+        } catch(e) {}
+    }
+
+    // Exponer funciones en window para invocación desde HTML onclick
+    window.cambiarPestana = cambiarPestana;
+    window.cargarHistorialReportes = cargarHistorialReportes;
+    window.cargarSelectorPedidos = cargarSelectorPedidos;
+    window.enviarReporteCliente = enviarReporteCliente;
+    window.reiniciarFormulario = reiniciarFormulario;
+    window.escucharInstruccionesGuia = escucharInstruccionesGuia;
+
+    // Inicialización al cargar la página
+    function iniciarModuloQuejas() {
+        inicializarDatosSesion();
+        cargarSelectorPedidos();
+        actualizarContadorBadge();
+        actualizarBadgeCarritoGlobal();
+
+        // Enlazar contador de descripción
+        const txtDesc = document.getElementById('descripcionQueja');
+        const counterDesc = document.getElementById('counterDesc');
+        if (txtDesc && counterDesc) {
+            txtDesc.addEventListener('input', function() {
+                const len = this.value.length;
+                counterDesc.textContent = `${len} / 500`;
+                if (len >= 20) {
+                    const err = document.getElementById('errDescripcion');
+                    if (err) err.classList.remove('visible');
+                    this.classList.remove('error');
+                }
+            });
+        }
+
+        // Enlazar botones de pestañas explícitamente para asegurar respuesta al clic
+        const btnTabNuevo = document.getElementById('tabBtnNuevo');
+        const btnTabHistorial = document.getElementById('tabBtnHistorial');
+        if (btnTabNuevo) {
+            btnTabNuevo.addEventListener('click', () => cambiarPestana('nuevo'));
+        }
+        if (btnTabHistorial) {
+            btnTabHistorial.addEventListener('click', () => cambiarPestana('historial'));
+        }
+    }
+
+    if (document.readyState === "loading") {
+        document.addEventListener('DOMContentLoaded', iniciarModuloQuejas);
+    } else {
+        iniciarModuloQuejas();
+    }
+
+    window.addEventListener('storage', function(event) {
+        if (event.key === STORAGE_KEY_QUEJAS) {
+            actualizarContadorBadge();
+            const tabH = document.getElementById('tabBtnHistorial');
+            if (tabH && tabH.classList.contains('active')) {
+                cargarHistorialReportes();
+            }
+        }
+    });
+    </script>
+</body>
+</html>

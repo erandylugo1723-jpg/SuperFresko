@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pedidos y Despacho - SúperFresko Admin</title>
+    <link rel="stylesheet" href="css/admin.css?v=19">    <link rel="stylesheet" href="css/accessibility.css?v=18">
+</head>
+<body>
+
+    <!-- Barra de Navegación Superior -->
+    <header class="admin-navbar">
+        <div class="admin-nav-container">
+            <a href="ADMIN_DASHBOARD.html" class="admin-logo">
+                <svg viewBox="0 0 24 24"><circle cx="9" cy="21" r="1.5"></circle><circle cx="19" cy="21" r="1.5"></circle><path d="M2.5 2.5h3l2.4 12a2 2 0 0 0 2 1.6h9.6a2 2 0 0 0 2-1.6l1.8-8.5H6.2"></path></svg>
+                <span>SúperFresko Admin</span>
+            </a>
+
+            <nav class="admin-nav-links">
+                <a href="ADMIN_DASHBOARD.html" class="admin-nav-link">Dashboard</a>
+                <a href="ADMIN_INVENTARIO.html" class="admin-nav-link">Inventario</a>
+                <a href="ADMIN_PEDIDOS.html" class="admin-nav-link active">Pedidos</a>
+                <a href="ADMIN_PROVEEDORES.html" class="admin-nav-link">Proveedores</a>
+                <a href="ADMIN_VENTAS_REPORTES.html" class="admin-nav-link">Ventas y Reportes</a>
+                <a href="ADMIN_QUEJAS.html" class="admin-nav-link">Quejas y Soporte</a>
+                <a href="PRINCIPAL.html" target="_blank" class="admin-nav-link">Ver Tienda</a>
+            </nav>
+
+            <div class="admin-nav-user">
+                <span class="admin-user-tag" id="adminUserTag">Administrador</span>
+                <button type="button" class="btn-nav-logout" onclick="cerrarSesionAdmin()">Cerrar Sesión</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="admin-main-container">
+        
+        <div class="admin-header-row">
+            <div class="admin-page-title">
+                <h1>Logística y Despacho de Pedidos</h1>
+                <p>Control del estado de los pedidos recibidos en la tienda</p>
+            </div>
+            <div>
+                <button type="button" class="btn-sencillo btn-blanco" onclick="cargarTablero()">Actualizar Lista</button>
+            </div>
+        </div>
+
+        <!-- Columnas Simples de Despacho -->
+        <section class="kanban-grid">
+            <!-- 1. Pendientes -->
+            <div class="kanban-col">
+                <div class="kanban-col-head">
+                    <span>1. Pendientes</span>
+                    <span class="badge-simple badge-azul" id="countPendiente">0</span>
+                </div>
+                <div id="colPendiente" style="display:flex; flex-direction:column; gap:8px;"></div>
+            </div>
+
+            <!-- 2. En Empaque -->
+            <div class="kanban-col">
+                <div class="kanban-col-head">
+                    <span>2. En Empaque</span>
+                    <span class="badge-simple badge-amarillo" id="countPreparando">0</span>
+                </div>
+                <div id="colPreparando" style="display:flex; flex-direction:column; gap:8px;"></div>
+            </div>
+
+            <!-- 3. En Camino -->
+            <div class="kanban-col">
+                <div class="kanban-col-head">
+                    <span>3. En Camino (Repartidor)</span>
+                    <span class="badge-simple badge-amarillo" id="countEnCamino">0</span>
+                </div>
+                <div id="colEnCamino" style="display:flex; flex-direction:column; gap:8px;"></div>
+            </div>
+
+            <!-- 4. En Reparto -->
+            <div class="kanban-col">
+                <div class="kanban-col-head">
+                    <span>4. En Reparto</span>
+                    <span class="badge-simple badge-amarillo" id="countEnReparto">0</span>
+                </div>
+                <div id="colEnReparto" style="display:flex; flex-direction:column; gap:8px;"></div>
+            </div>
+
+            <!-- 5. Entregados -->
+            <div class="kanban-col">
+                <div class="kanban-col-head">
+                    <span>5. Entregados</span>
+                    <span class="badge-simple badge-verde" id="countEntregado">0</span>
+                </div>
+                <div id="colEntregado" style="display:flex; flex-direction:column; gap:8px;"></div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Modal Detalle Simple -->
+    <div class="modal-overlay" id="modalDetalle">
+        <div class="modal-box">
+            <div class="modal-header">
+                <span class="modal-title" id="modalOrdenId">Detalle de Pedido</span>
+                <button type="button" class="modal-close-btn" onclick="cerrarModalAdmin('modalDetalle')" title="Cerrar">
+                    <svg viewBox="0 0 24 24" style="width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2.5;"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                </button>
+            </div>
+            <div class="modal-body" id="modalDetalleContenido"></div>
+            <div class="modal-footer">
+                <button type="button" class="btn-sencillo btn-blanco" onclick="cerrarModalAdmin('modalDetalle')">Cerrar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/admin.js?v=7"></script>
+    <script src="js/api.js?v=14"></script>
+    <script>
+        let listaPedidos = [];
+
+        document.addEventListener("DOMContentLoaded", () => {
+            cargarTablero();
+            window.addEventListener("storage", event => {
+                if (event.key === STORAGE_KEYS.PEDIDOS) cargarTablero();
+            });
+        });
+
+        async function cargarTablero() {
+            try {
+                const pedidosBd = await SF_API.obtenerPedidosAdmin();
+                if (pedidosBd && pedidosBd.length) {
+                    listaPedidos = pedidosBd;
+                    localStorage.setItem(STORAGE_KEYS.PEDIDOS, JSON.stringify(pedidosBd));
+                } else {
+                    listaPedidos = JSON.parse(localStorage.getItem(STORAGE_KEYS.PEDIDOS) || "[]");
+                }
+            } catch (err) {
+                listaPedidos = JSON.parse(localStorage.getItem(STORAGE_KEYS.PEDIDOS) || "[]");
+            }
+
+            const cols = {
+                pendiente: document.getElementById("colPendiente"),
+                preparando: document.getElementById("colPreparando"),
+                en_camino: document.getElementById("colEnCamino"),
+                en_reparto: document.getElementById("colEnReparto"),
+                entregado: document.getElementById("colEntregado")
+            };
+
+            Object.values(cols).forEach(c => { if (c) c.innerHTML = ""; });
+
+            const counts = { pendiente: 0, preparando: 0, en_camino: 0, en_reparto: 0, entregado: 0 };
+
+            listaPedidos.forEach(pedido => {
+                const targetCol = cols[pedido.estado] || cols.pendiente;
+                if (counts[pedido.estado] !== undefined) counts[pedido.estado]++;
+
+                let btnAvanzar = "";
+                if (pedido.estado === "pendiente") {
+                    btnAvanzar = `<button type="button" class="btn-sencillo btn-verde btn-sm" onclick="cambiarEstado('${pedido.id}', 'preparando')">Iniciar Empaque</button>`;
+                } else if (pedido.estado === "preparando") {
+                    btnAvanzar = `<button type="button" class="btn-sencillo btn-naranja btn-sm" onclick="cambiarEstado('${pedido.id}', 'en_camino')">Despachar en Moto</button>`;
+                } else if (pedido.estado === "en_camino") {
+                    btnAvanzar = `<button type="button" class="btn-sencillo btn-naranja btn-sm" onclick="cambiarEstado('${pedido.id}', 'en_reparto')">En Reparto</button>`;
+                } else if (pedido.estado === "en_reparto") {
+                    btnAvanzar = `<button type="button" class="btn-sencillo btn-verde btn-sm" onclick="cambiarEstado('${pedido.id}', 'entregado')">Marcar Entregado</button>`;
+                } else {
+                    btnAvanzar = `<span style="font-size:0.75rem; color:var(--verde-primario); font-weight:700;">Finalizado</span>`;
+                }
+
+                const resumenItems = (pedido.articulos || []).map(a => `${a.cant} ${a.unidad || "pieza"} ${a.nombre}`).join(", ");
+
+                const itemDiv = document.createElement("div");
+                itemDiv.className = "kanban-item";
+                itemDiv.innerHTML = `
+                    <div style="display:flex; justify-content:space-between; align-items:center;">
+                        <strong>${pedido.id}</strong>
+                        <span style="font-size:0.75rem; color:var(--texto-secundario);">${pedido.fecha.split("-")[1] || pedido.fecha}</span>
+                    </div>
+
+                    <div style="font-weight:600; font-size:0.85rem;">${pedido.clienteNombre}</div>
+                    <div style="font-size:0.76rem; color:var(--texto-secundario);">${pedido.direccion}</div>
+                    
+                    <div style="font-size:0.76rem; background:#f8fafc; border:1px solid #e2e8f0; padding:4px 6px; border-radius:4px;">
+                        ${resumenItems}
+                    </div>
+
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-top:4px; padding-top:4px; border-top:1px dashed #e2e8f0;">
+                        <strong>$${pedido.total.toFixed(2)}</strong>
+                        <div style="display:flex; gap:4px;">
+                            <button type="button" class="btn-sencillo btn-blanco btn-sm" onclick="verDetalle('${pedido.id}')">Ver</button>
+                            ${btnAvanzar}
+                        </div>
+                    </div>
+                `;
+
+                if (targetCol) targetCol.appendChild(itemDiv);
+            });
+
+            document.getElementById("countPendiente").textContent = counts.pendiente;
+            document.getElementById("countPreparando").textContent = counts.preparando;
+            document.getElementById("countEnCamino").textContent = counts.en_camino;
+            document.getElementById("countEnReparto").textContent = counts.en_reparto;
+            document.getElementById("countEntregado").textContent = counts.entregado;
+        }
+
+        async function cambiarEstado(orderId, nuevo) {
+            const idx = listaPedidos.findIndex(p => p.id === orderId);
+            if (idx === -1) return;
+            listaPedidos[idx].estado = nuevo;
+            localStorage.setItem(STORAGE_KEYS.PEDIDOS, JSON.stringify(listaPedidos));
+
+            // Guardar nuevo estado en base de datos MySQL
+            try {
+                await SF_API.actualizarEstadoPedidoMySQL(orderId, nuevo);
+            } catch (err) {
+                console.warn("Aviso al actualizar estado en MySQL:", err.message);
+            }
+
+            // Sincronización en tiempo real con los pedidos del cliente en la app móvil
+            try {
+                let pedidosCli = JSON.parse(localStorage.getItem("sf_pedidos_cliente") || "[]");
+                const cIdx = pedidosCli.findIndex(p => p.id === orderId || p.id === orderId.replace("#",""));
+                if (cIdx !== -1) {
+                    pedidosCli[cIdx].estado = nuevo;
+                    localStorage.setItem("sf_pedidos_cliente", JSON.stringify(pedidosCli));
+                }
+            } catch(e){}
+
+            mostrarToast(`Orden ${orderId} actualizada a estado: ${nuevo}`);
+            cargarTablero();
+        }
+
+        function verDetalle(orderId) {
+            const pedido = listaPedidos.find(p => p.id === orderId);
+            if (!pedido) return;
+
+            document.getElementById("modalOrdenId").textContent = `Detalle de Orden: ${pedido.id}`;
+            const box = document.getElementById("modalDetalleContenido");
+
+            const items = (pedido.articulos || []).map(a => `
+                <div style="display:flex; justify-content:space-between; padding:4px 0; border-bottom:1px solid #f1f5f9;">
+                    <span>${a.cant} ${a.unidad || "pieza"} × ${a.nombre}</span>
+                    <strong>$${(a.precio * a.cant).toFixed(2)}</strong>
+                </div>
+            `).join("");
+
+            box.innerHTML = `
+                <div>
+                    <div><strong>Cliente:</strong> ${pedido.clienteNombre}</div>
+                    <div><strong>Teléfono:</strong> ${pedido.clienteTelefono}</div>
+                    <div><strong>Dirección:</strong> ${pedido.direccion}</div>
+                    ${pedido.referencias ? `<div style="color:var(--naranja);"><strong>Ref:</strong> ${pedido.referencias}</div>` : ""}
+                </div>
+
+                <div style="margin-top:10px;">
+                    <strong>Artículos:</strong>
+                    <div style="margin-top:4px; padding:6px; background:#f8fafc; border:1px solid #e2e8f0; border-radius:6px;">
+                        ${items}
+                        <div style="display:flex; justify-content:space-between; margin-top:6px; font-size:0.95rem; font-weight:700;">
+                            <span>Total:</span>
+                            <span>$${pedido.total.toFixed(2)} MXN</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="font-size:0.8rem; color:var(--texto-secundario); margin-top:8px;">
+                    Método de Pago: ${pedido.metodoPago}
+                </div>
+                ${pedido.estado !== 'cancelado' && pedido.estado !== 'entregado' ? `
+                    <div style="margin-top:12px; padding-top:10px; border-top:1px solid #e2e8f0; display:flex; justify-content:flex-end;">
+                        <button type="button" class="btn-sencillo btn-sm" style="background:#fee2e2; color:#b91c1c; border-color:#fca5a5;" onclick="if(confirm('¿Seguro que deseas cancelar el pedido ' + pedido.id + '? Se actualizará en MySQL.')){ cambiarEstado(pedido.id, 'cancelado'); cerrarModalAdmin('modalDetalle'); }">
+                            Cancelar Pedido
+                        </button>
+                    </div>
+                ` : ''}
+            `;
+
+            abrirModalAdmin("modalDetalle");
+        }
+    </script>
+    
+    <script src="js/accessibility.js?v=22"></script>
+</body>
+</html>

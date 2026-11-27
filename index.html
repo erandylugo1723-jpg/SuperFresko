@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SúperMercado Fresco - Portal de Clientes</title>
+    <link rel="stylesheet" href="css/style.css?v=15">    <link rel="stylesheet" href="css/accessibility.css?v=18">
+</head>
+<body>
+
+    <!-- Fondo dinámico con orbes suaves animados -->
+    <div class="bg-ambient">
+        <div class="ambient-orb orb-1"></div>
+        <div class="ambient-orb orb-2"></div>
+        <div class="ambient-orb orb-3"></div>
+    </div>
+
+    <div class="login-split-layout">
+        <!-- Sección Visual Creativa Supermercado (Desktop & Tablets) -->
+        <section class="login-hero-showcase">
+            <div class="hero-brand">
+                <div class="hero-brand-pill">
+                    <svg class="login-cart-animation" viewBox="0 0 24 24">
+                        <circle cx="9" cy="21" r="1"></circle>
+                        <circle cx="20" cy="21" r="1"></circle>
+                        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                    </svg>
+                    <span>Supermercado Premium & Local</span>
+                </div>
+                <h2 class="hero-title">Frescura del campo directo a tu mesa</h2>
+                <p class="hero-description">Disfruta de más de 1,200 productos seleccionados diariamente, precios justos y una experiencia de compra rápida y moderna.</p>
+            </div>
+
+            <div class="hero-glass-cards">
+                <div class="hero-feature-card">
+                    <div class="feature-icon" style="background: rgba(202, 211, 105, 0.28); color: #434C0F;">
+                        <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-7.07 17.07l.07.07L12 22l7-2.86.07-.07A10 10 0 0 0 12 2zm0 14a4 4 0 1 1 4-4 4 4 0 0 1-4 4z"/></svg>
+                    </div>
+                    <div class="feature-text">
+                        <strong>100% Calidad y Frescura</strong>
+                        <span>Frutas, verduras y lácteos recién llegados</span>
+                    </div>
+                </div>
+
+                <div class="hero-feature-card">
+                    <div class="feature-icon" style="background: rgba(244, 146, 39, 0.25); color: #F49227;">
+                        <svg viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                    </div>
+                    <div class="feature-text">
+                        <strong>Envío Exprés en 45 min</strong>
+                        <span>Tu mandado listo en la puerta de tu hogar</span>
+                    </div>
+                </div>
+
+                <div class="hero-feature-card">
+                    <div class="feature-icon" style="background: rgba(248, 217, 15, 0.32); color: #434C0F;">
+                        <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                    </div>
+                    <div class="feature-text">
+                        <strong>Club Ahorro+ con Puntos</strong>
+                        <span>Recompensas y descuentos en cada compra</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Badge decorativo glassmorphism -->
+            <div class="hero-floating-glass-badge">
+                <div class="badge-avatar-group">
+                    <span>🥑</span>
+                    <span>🍎</span>
+                    <span>🥦</span>
+                    <span>🥕</span>
+                </div>
+                <div class="badge-info">
+                    <span class="badge-title">Garantía de Satisfacción</span>
+                    <span class="badge-stars">★★★★★ <span>4.9 de 5 estrellas</span></span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tarjeta Principal de Formularios (mainCard) -->
+        <main class="card-container" id="mainCard">
+            <!-- Logo e Identidad del Supermercado -->
+            <div class="header-section">
+                <div class="brand-badge">
+                    <svg viewBox="0 0 24 24">
+                        <circle cx="9" cy="21" r="1"></circle>
+                        <circle cx="20" cy="21" r="1"></circle>
+                        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                    </svg>
+                    <span>Súper Mercado • Fresco & Natural</span>
+                </div>
+                <h1 id="tituloPrincipal">¡Tu súper fresco te espera!</h1>
+                <p id="subtituloPrincipal">Inicia sesión y disfruta productos frescos y beneficios.</p>
+                <div class="login-produce-showcase" aria-label="Frutas y verduras frescas">
+                    <span aria-hidden="true">🍎</span>
+                    <span aria-hidden="true">🥑</span>
+                    <span aria-hidden="true">🥬</span>
+                    <span aria-hidden="true">🍊</span>
+                    <div class="produce-caption">
+                        <strong>Frescura del campo a tu mesa</strong>
+                        <span>Tu canasta favorita, a un clic</span>
+                    </div>
+                </div>
+            </div>
+
+        <!-- Pestañas Dinámicas (Tabs) -->
+        <nav class="tabs-wrapper" id="tabsContainer">
+            <button type="button" class="tab-btn active" id="tabLogin" onclick="cambiarPestana('login')">
+                <svg viewBox="0 0 24 24">
+                    <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path>
+                    <polyline points="10 17 15 12 10 7"></polyline>
+                    <line x1="15" y1="12" x2="3" y2="12"></line>
+                </svg>
+                <span>Iniciar Sesión</span>
+            </button>
+            <button type="button" class="tab-btn" id="tabRegister" onclick="cambiarPestana('register')">
+                <svg viewBox="0 0 24 24">
+                    <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="8.5" cy="7" r="4"></circle>
+                    <line x1="20" y1="8" x2="20" y2="14"></line>
+                    <line x1="23" y1="11" x2="17" y2="11"></line>
+                </svg>
+                <span>Registrarse</span>
+            </button>
+        </nav>
+
+        <!-- Caja de Notificaciones y Alertas Dinámicas -->
+        <div id="alertBox" class="alert d-none" role="alert"></div>
+
+        <!-- ================= FORMULARIO DE INICIO DE SESIÓN ================= -->
+        <form id="loginForm" novalidate>
+            <div class="form-group">
+                <label for="loginEmail">Correo Electrónico</label>
+                <div class="input-wrapper">
+                    <span class="input-icon">
+                        <svg viewBox="0 0 24 24">
+                            <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                        </svg>
+                    </span>
+                    <input 
+                        type="email" 
+                        id="loginEmail" 
+                        placeholder="ejemplo@correo.com" 
+                        autocomplete="email"
+                        required
+                    >
+                </div>
+                <span class="field-error" id="loginEmailError"></span>
+            </div>
+
+            <div class="form-group">
+                <label for="loginPassword">Contraseña</label>
+                <div class="input-wrapper">
+                    <span class="input-icon">
+                        <svg viewBox="0 0 24 24">
+                            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                        </svg>
+                    </span>
+                    <input 
+                        type="password" 
+                        id="loginPassword" 
+                        placeholder="Ingresa tu contraseña" 
+                        autocomplete="current-password"
+                        required
+                    >
+                    <button type="button" class="toggle-password" onclick="toggleVisibilidadPassword('loginPassword', this)" title="Mostrar u ocultar contraseña">
+                        <svg viewBox="0 0 24 24" class="icon-eye">
+                            <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"></path>
+                            <circle cx="12" cy="12" r="3"></circle>
+                        </svg>
+                    </button>
+                </div>
+                <span class="field-error" id="loginPasswordError"></span>
+            </div>
+
+            <div class="forgot-password-row">
+                <button type="button" class="forgot-link-btn" id="btnIrRecuperar" onclick="cambiarPestana('recuperar')">
+                    ¿Olvidaste tu contraseña?
+                </button>
+            </div>
+
+            <button type="submit" class="btn btn-primary" id="btnLogin">
+                <span class="btn-text">Ingresar a mi Cuenta</span>
+                <svg viewBox="0 0 24 24">
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                    <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+                <span class="spinner d-none"></span>
+            </button>
+        </form>
+
+        <!-- ================= FORMULARIO DE REGISTRO ================= -->
+        <form id="registerForm" class="d-none" novalidate>
+            <div class="form-group">
+                <label for="regNombre">Nombre y Apellido</label>
+                <div class="input-wrapper">
+                    <span class="input-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="12" cy="7" r="4"></circle>
+                        </svg>
+                    </span>
+                    <input 
+                        type="text" 
+                        id="regNombre" 
+                        placeholder="Ej. Ana Morales" 
+                        required
+                    >
+                </div>
+                <span class="field-error" id="regNombreError"></span>
+            </div>
+
+            <div class="form-group">
+                <label for="regEmail">Correo Electrónico</label>
+                <div class="input-wrapper">
+                    <span class="input-icon">
+                        <svg viewBox="0 0 24 24">
+                            <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                        </svg>
+                    </span>
+                    <input 
+                        type="email" 
+                        id="regEmail" 
+                        placeholder="ana.morales@correo.com" 
+                        autocomplete="email"
+                        required
+                    >
+                </div>
+                <span class="field-error" id="regEmailError"></span>
+            </div>
+
+            <div class="form-group">
+                <label for="regPassword">Contraseña de Seguridad</label>
+                <div class="input-wrapper">
+                    <span class="input-icon">
+                        <svg viewBox="0 0 24 24">
+                            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                        </svg>
+                    </span>
+                    <input 
+                        type="password" 
+                        id="regPassword" 
+                        placeholder="Mínimo 8 caracteres (letras y números)" 
+                        autocomplete="new-password"
+                        required
+                    >
+                    <button type="button" class="toggle-password" onclick="toggleVisibilidadPassword('regPassword', this)" title="Mostrar u ocultar contraseña">
+                        <svg viewBox="0 0 24 24" class="icon-eye">
+                            <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"></path>
+                            <circle cx="12" cy="12" r="3"></circle>
+                        </svg>
+                    </button>
+                </div>
+                <!-- Medidor de seguridad en tiempo real -->
+                <div class="password-meter" id="passwordMeter">
+                    <div class="meter-track">
+                        <div class="meter-bar" id="meterBar"></div>
+                    </div>
+                    <div class="meter-text">
+                        <span id="meterText">Seguridad requerida</span>
+                        <span id="meterPercent">0%</span>
+                    </div>
+                </div>
+                <span class="field-error" id="regPasswordError"></span>
+            </div>
+
+            <div class="form-group">
+                <label for="regConfirmPassword">Confirmar Contraseña</label>
+                <div class="input-wrapper">
+                    <span class="input-icon">
+                        <svg viewBox="0 0 24 24">
+                            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                        </svg>
+                    </span>
+                    <input 
+                        type="password" 
+                        id="regConfirmPassword" 
+                        placeholder="Repite tu contraseña" 
+                        autocomplete="new-password"
+                        required
+                    >
+                    <button type="button" class="toggle-password" onclick="toggleVisibilidadPassword('regConfirmPassword', this)" title="Mostrar u ocultar contraseña">
+                        <svg viewBox="0 0 24 24" class="icon-eye">
+                            <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"></path>
+                            <circle cx="12" cy="12" r="3"></circle>
+                        </svg>
+                    </button>
+                </div>
+                <span class="field-error" id="regConfirmPasswordError"></span>
+            </div>
+
+            <div class="form-group">
+                <label for="regTelefono">Teléfono Celular</label>
+                <div class="input-wrapper">
+                    <span class="input-icon">
+                        <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                    </span>
+                    <input type="tel" id="regTelefono" placeholder="722 555 0192" autocomplete="tel">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="regCalle">Domicilio de Entrega (Calle y Número)</label>
+                <div class="input-wrapper">
+                    <span class="input-icon">
+                        <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg>
+                    </span>
+                    <input type="text" id="regCalle" placeholder="Ej. Av. Benito Juárez 405" autocomplete="street-address">
+                </div>
+            </div>
+
+            <div style="display: flex; gap: 10px;">
+                <div class="form-group" style="flex: 2;">
+                    <label for="regColonia">Colonia</label>
+                    <input type="text" id="regColonia" placeholder="San Sebastián" style="padding: 12px 14px; border: 1.5px solid var(--gris-borde); border-radius: 12px; width: 100%; box-sizing: border-box;">
+                </div>
+                <div class="form-group" style="flex: 1;">
+                    <label for="regCP">C.P.</label>
+                    <input type="text" id="regCP" placeholder="50170" maxlength="5" style="padding: 12px 14px; border: 1.5px solid var(--gris-borde); border-radius: 12px; width: 100%; box-sizing: border-box;">
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-accent" id="btnRegister">
+                <span class="btn-text">Crear Cuenta SúperFresko</span>
+                <svg viewBox="0 0 24 24">
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                    <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+                <span class="spinner d-none"></span>
+            </button>
+        </form>
+
+        <!-- ================= FORMULARIO DE RECUPERACIÓN DE CONTRASEÑA ================= -->
+        <form id="recoverForm" class="d-none" novalidate>
+            <!-- Paso 1: Identificación por Correo -->
+            <div id="recoverStep1">
+                <div class="form-group">
+                    <label for="recoverEmail">Correo Electrónico Registrado</label>
+                    <div class="input-wrapper">
+                        <span class="input-icon">
+                            <svg viewBox="0 0 24 24">
+                                <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                            </svg>
+                        </span>
+                        <input 
+                            type="email" 
+                            id="recoverEmail" 
+                            placeholder="ejemplo@correo.com" 
+                            autocomplete="email"
+                            required
+                        >
+                    </div>
+                    <span class="field-error" id="recoverEmailError"></span>
+                </div>
+
+                <button type="button" class="btn btn-primary" id="btnVerificarCuenta">
+                    <span class="btn-text">Generar Código de Verificación</span>
+                    <svg viewBox="0 0 24 24">
+                        <line x1="22" y1="2" x2="11" y2="13"></line>
+                        <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                    </svg>
+                    <span class="spinner d-none"></span>
+                </button>
+            </div>
+
+            <!-- Paso 2: Validación de Código OTP de 6 Dígitos -->
+            <div id="recoverStep2" class="d-none">
+                <!-- Tarjeta Notificadora de Correo Electrónico Despachado -->
+                <div class="incoming-email-preview d-none">
+                    <div class="incoming-email-header">
+                        <div class="incoming-email-title">
+                            <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                            <span>Código de demostración local</span>
+                        </div>
+                        <span class="incoming-email-tag">Prueba</span>
+                    </div>
+
+                    <div class="incoming-email-row">
+                        <span class="label">Para:</span>
+                        <span class="val" id="recoverSentEmailText">cliente@correo.com</span>
+                    </div>
+                    <div class="incoming-email-row">
+                        <span class="label">Asunto:</span>
+                        <span class="val">Código de Seguridad SúperFresko</span>
+                    </div>
+
+                    <div class="incoming-email-msg">
+                        El código de prueba aparece aquí. Este modo no envía correos electrónicos:
+                        <div class="incoming-code-display" id="displayCodigoGenerado">------</div>
+                    </div>
+
+                    <button type="button" class="btn-copy-code-fast" id="btnCopiarCodigoSimulado">
+                        <svg viewBox="0 0 24 24" style="width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 2.2;"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                        <span>Pegar Código en los Recuadros</span>
+                    </button>
+
+                    <div class="webmail-shortcuts-row" style="margin-top: 0.75rem;">
+                        <a href="https://mail.google.com" target="_blank" rel="noopener" class="webmail-btn">
+                            <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                            <span>Abrir Gmail</span>
+                        </a>
+                        <a href="https://outlook.live.com" target="_blank" rel="noopener" class="webmail-btn">
+                            <svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>
+                            <span>Abrir Outlook</span>
+                        </a>
+                    </div>
+                </div>
+
+                <p class="email-sent-message" id="recoverSentMessage" role="status" aria-live="polite">
+                    El código de verificación estará listo en los recuadros.
+                </p>
+                <div class="form-group" style="text-align: center;">
+                    <label style="justify-content: center; font-size: 0.85rem; font-weight: 700; color: var(--texto-oscuro);">
+                        Ingresa el código de 6 dígitos
+                    </label>
+                    <div class="otp-inputs-wrapper" id="otpGroup">
+                        <input type="text" maxlength="1" class="otp-box" inputmode="numeric" pattern="[0-9]*" id="otp1" autocomplete="one-time-code" autofocus>
+                        <input type="text" maxlength="1" class="otp-box" inputmode="numeric" pattern="[0-9]*" id="otp2">
+                        <input type="text" maxlength="1" class="otp-box" inputmode="numeric" pattern="[0-9]*" id="otp3">
+                        <input type="text" maxlength="1" class="otp-box" inputmode="numeric" pattern="[0-9]*" id="otp4">
+                        <input type="text" maxlength="1" class="otp-box" inputmode="numeric" pattern="[0-9]*" id="otp5">
+                        <input type="text" maxlength="1" class="otp-box" inputmode="numeric" pattern="[0-9]*" id="otp6">
+                    </div>
+                    <span class="field-error" id="otpError" style="display: block; text-align: center; margin-top: 4px;"></span>
+                </div>
+
+                <button type="button" class="btn btn-primary" id="btnValidarOTP">
+                    <span class="btn-text">Verificar Código</span>
+                    <svg viewBox="0 0 24 24">
+                        <polyline points="20 6 9 17 4 12"></polyline>
+                    </svg>
+                    <span class="spinner d-none"></span>
+                </button>
+
+                <div style="text-align: center; margin-top: 0.75rem;">
+                    <button type="button" class="forgot-link-btn" id="btnReenviarCodigo" style="font-size: 0.8rem;">
+                        Generar otro código
+                    </button>
+                </div>
+            </div>
+
+            <!-- Paso 3: Creación de Nueva Contraseña (Tras validar código) -->
+            <div id="recoverStep3" class="d-none">
+                <div class="user-verified-box" id="recoverUserNotice">
+                    <span id="recoverUserNoticeText">¡Código validado! Crea tu nueva contraseña.</span>
+                </div>
+
+                <div class="form-group">
+                    <label for="recoverNewPassword">Nueva Contraseña</label>
+                    <div class="input-wrapper">
+                        <span class="input-icon">
+                            <svg viewBox="0 0 24 24">
+                                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                            </svg>
+                        </span>
+                        <input 
+                            type="password" 
+                            id="recoverNewPassword" 
+                            placeholder="Mínimo 8 caracteres" 
+                            required
+                        >
+                        <button type="button" class="toggle-password" onclick="toggleVisibilidadPassword('recoverNewPassword', this)" title="Mostrar u ocultar contraseña">
+                            <svg viewBox="0 0 24 24" class="icon-eye">
+                                <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"></path>
+                                <circle cx="12" cy="12" r="3"></circle>
+                            </svg>
+                        </button>
+                    </div>
+                    <!-- Medidor dinámico para la nueva contraseña -->
+                    <div class="password-meter">
+                        <div class="meter-track">
+                            <div class="meter-bar" id="recoverMeterBar"></div>
+                        </div>
+                        <div class="meter-text">
+                            <span id="recoverMeterText">Seguridad requerida</span>
+                            <span id="recoverMeterPercent">0%</span>
+                        </div>
+                    </div>
+                    <span class="field-error" id="recoverNewPasswordError"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="recoverConfirmPassword">Confirmar Nueva Contraseña</label>
+                    <div class="input-wrapper">
+                        <span class="input-icon">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                            </svg>
+                        </span>
+                        <input 
+                            type="password" 
+                            id="recoverConfirmPassword" 
+                            placeholder="Repite tu nueva contraseña" 
+                            required
+                        >
+                        <button type="button" class="toggle-password" onclick="toggleVisibilidadPassword('recoverConfirmPassword', this)" title="Mostrar u ocultar contraseña">
+                            <svg viewBox="0 0 24 24" class="icon-eye">
+                                <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"></path>
+                                <circle cx="12" cy="12" r="3"></circle>
+                            </svg>
+                        </button>
+                    </div>
+                    <span class="field-error" id="recoverConfirmPasswordError"></span>
+                </div>
+
+                <button type="submit" class="btn btn-primary" id="btnGuardarNuevaPassword">
+                    <span class="btn-text">Actualizar Contraseña</span>
+                    <svg viewBox="0 0 24 24">
+                        <polyline points="20 6 9 17 4 12"></polyline>
+                    </svg>
+                    <span class="spinner d-none"></span>
+                </button>
+            </div>
+
+            <!-- Botón Volver -->
+            <button type="button" class="btn btn-secondary" onclick="cambiarPestana('login')">
+                <svg viewBox="0 0 24 24" style="transform: rotate(180deg);">
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                    <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+                <span>Volver a Iniciar Sesión</span>
+            </button>
+        </form>
+
+        <!-- ================= VISTA DE DASHBOARD DE SUPERMERCADO ================= -->
+        <section id="dashboardView" class="dashboard-view d-none">
+            <div class="super-avatar" id="dashAvatar">U</div>
+            <h2 id="dashNombre" style="color: var(--texto-oscuro); font-size: 1.45rem;">¡Bienvenido!</h2>
+            <p id="dashEmail" style="color: var(--texto-secundario); font-size: 0.88rem;">cliente@supermercado.com</p>
+            
+            <div class="badge-fidelidad">
+                <svg viewBox="0 0 24 24">
+                    <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                </svg>
+                <span>Beneficios exclusivos al activar Club Ahorro+</span>
+            </div>
+
+            <!-- Resumen de puntos y beneficios -->
+            <div class="super-grid">
+                <div class="super-stat">
+                    <div class="num">
+                        <svg viewBox="0 0 24 24">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <path d="M12 6v6l4 2"></path>
+                        </svg>
+                        0 pts
+                    </div>
+                    <div class="label">Puntos Club — solo socios</div>
+                </div>
+                <div class="super-stat">
+                    <div class="num">
+                        <svg viewBox="0 0 24 24">
+                            <line x1="19" y1="5" x2="5" y2="19"></line>
+                            <circle cx="6.5" cy="6.5" r="2.5"></circle>
+                            <circle cx="17.5" cy="17.5" r="2.5"></circle>
+                        </svg>
+                        15% OFF
+                    </div>
+                    <div class="label">Martes de Frescura — solo socios</div>
+                </div>
+            </div>
+
+            <div class="super-features">
+                <h4>
+                    <svg viewBox="0 0 24 24">
+                        <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path>
+                        <path d="M3 6h18"></path>
+                        <path d="M16 10a4 4 0 0 1-8 0"></path>
+                    </svg>
+                    Beneficios Activos del Sistema:
+                </h4>
+                <ul>
+                    <li>Acceso al catálogo digital con precios de supermercado.</li>
+                    <li>Lista de compras y canasta inteligente.</li>
+                    <li>Validaciones seguras en formularios y pagos.</li>
+                    <li>Los puntos dobles y descuentos se activan con una membresía Club vigente.</li>
+                </ul>
+            </div>
+
+            <button type="button" class="btn btn-outline" id="btnLogout">
+                <svg viewBox="0 0 24 24">
+                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                    <polyline points="16 17 21 12 16 7"></polyline>
+                    <line x1="21" y1="12" x2="9" y2="12"></line>
+                </svg>
+                <span>Cerrar Sesión Segura</span>
+            </button>
+        </section>
+
+        <!-- Acceso al Panel Admin -->
+        <div style="text-align:center; margin-top:16px; padding-top:14px; border-top:1px solid rgba(255,255,255,0.15);">
+            <a href="ADMIN_LOGIN.html" style="font-size:12px; color:rgba(255,255,255,0.55); text-decoration:none; display:inline-flex; align-items:center; gap:5px; transition:color 0.2s;" onmouseover="this.style.color='rgba(255,255,255,0.85)'" onmouseout="this.style.color='rgba(255,255,255,0.55)'">
+                <svg viewBox="0 0 24 24" style="width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:2;"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                Panel Administrativo
+            </a>
+        </div>
+
+    </main>
+    </div>
+
+    <div class="profile-modal" id="profileModal" hidden>
+        <section class="profile-modal-card" role="dialog" aria-modal="true" aria-labelledby="profileModalTitle">
+            <div class="profile-modal-heading">
+                <span class="profile-modal-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"></path><path d="M5 9.5V21h14V9.5"></path><path d="M9 21v-7h6v7"></path></svg>
+                </span>
+                <h2 id="profileModalTitle">Completa tu perfil</h2>
+                <p>Necesitamos tus datos de contacto y domicilio para preparar tus envíos.</p>
+            </div>
+            <form id="profileForm" class="profile-form">
+                <div class="profile-form-field">
+                    <label for="profileName">Nombre completo</label>
+                    <input id="profileName" name="nombre" type="text" autocomplete="name" required>
+                </div>
+                <div class="profile-form-field">
+                    <label for="profilePhone">Teléfono de contacto</label>
+                    <input id="profilePhone" name="telefono" type="tel" autocomplete="tel" inputmode="tel" required>
+                </div>
+                <div class="profile-form-field">
+                    <label for="profileStreet">Calle y número</label>
+                    <input id="profileStreet" name="calle" type="text" autocomplete="street-address" required>
+                </div>
+                <div class="profile-form-row">
+                    <div class="profile-form-field">
+                        <label for="profileColony">Colonia</label>
+                        <input id="profileColony" name="colonia" type="text" autocomplete="address-level3" required>
+                    </div>
+                    <div class="profile-form-field">
+                        <label for="profilePostalCode">Código postal</label>
+                        <input id="profilePostalCode" name="cp" type="text" inputmode="numeric" autocomplete="postal-code" maxlength="5" pattern="[0-9]{5}" required>
+                    </div>
+                </div>
+                <div class="profile-form-field">
+                    <label for="profileCity">Ciudad</label>
+                    <input id="profileCity" name="ciudad" type="text" autocomplete="address-level2" required>
+                </div>
+                <div class="profile-form-field">
+                    <label for="profileReferences">Referencias para la entrega <span>(opcional)</span></label>
+                    <textarea id="profileReferences" name="referencias" rows="2" autocomplete="off"></textarea>
+                </div>
+                <button class="profile-submit" type="submit">Guardar datos y continuar</button>
+            </form>
+        </section>
+    </div>
+    
+    <script src="js/api.js?v=16"></script>
+    <script src="js/app.js?v=16"></script>
+    <script src="js/accessibility.js?v=22"></script>
+
+</body>
+</html>

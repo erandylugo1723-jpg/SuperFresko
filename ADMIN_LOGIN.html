@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SúperFresko - Iniciar Sesión Administrador</title>
+    <link rel="stylesheet" href="css/admin.css?v=19">    <link rel="stylesheet" href="css/accessibility.css?v=18">
+    <style>
+        @import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap");
+
+        :root {
+            --verde-lima: #CAD369;
+            --verde-oscuro: #434C0F;
+            --naranja: #F49227;
+            --amarillo: #F8D90F;
+            --blanco: #FFFFFF;
+            --fondo: #F8F9F3;
+            --glass-bg: #FFFFFF;
+            --glass-border: rgba(255, 255, 255, 0.75);
+            --glass-shadow: 0 12px 32px rgba(67, 76, 15, 0.08);
+        }
+        html {
+            background-color: var(--fondo);
+        }
+        body {
+            background: #F8F9F3;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            min-height: 100dvh;
+            padding: 1.5rem 1rem;
+            position: relative;
+            overflow-x: hidden;
+            font-family: 'Plus Jakarta Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+        .bg-ambient {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+        .ambient-orb {
+            display: none;
+        }
+        .orb-1 {
+            width: 450px;
+            height: 450px;
+            background: var(--verde-lima);
+            top: -100px;
+            left: -100px;
+        }
+        .orb-2 {
+            width: 400px;
+            height: 400px;
+            background: var(--amarillo);
+            bottom: -80px;
+            right: -80px;
+            animation-delay: -7s;
+        }
+        @keyframes flotar {
+            0% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(35px, 30px) scale(1.06); }
+            100% { transform: translate(-30px, 45px) scale(0.95); }
+        }
+        .login-box {
+            position: relative;
+            z-index: 2;
+            background: var(--glass-bg);
+            backdrop-filter: none;
+            -webkit-backdrop-filter: none;
+            border: 1px solid #E5E7DA;
+            border-radius: 22px;
+            width: 100%;
+            max-width: 440px;
+            margin: 0 auto;
+            padding: 2.25rem 2rem;
+            box-shadow: var(--glass-shadow);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .login-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: #F1F3D9;
+            border: 1px solid #E6E8D9;
+            color: var(--verde-oscuro);
+            padding: 5px 12px;
+            border-radius: 999px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 0.75rem;
+        }
+        .login-header {
+            text-align: center;
+            margin-bottom: 1.6rem;
+        }
+        .login-header .admin-icon-wrap {
+            width: 58px;
+            height: 58px;
+            border-radius: 18px;
+            background: #F2F4E9;
+            color: var(--verde-oscuro);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 0.5rem;
+            box-shadow: 0 2px 10px rgba(67, 76, 15, 0.04);
+        }
+        .login-header h1 {
+            font-size: 1.45rem;
+            font-weight: 800;
+            color: var(--verde-oscuro);
+            letter-spacing: -0.3px;
+        }
+        .login-header p {
+            font-size: 0.85rem;
+            color: #62684D;
+            margin-top: 4px;
+        }
+        .form-field {
+            display: flex;
+            flex-direction: column;
+            text-align: left;
+            gap: 5px;
+        }
+        .form-field label {
+            font-size: 0.84rem;
+            font-weight: 700;
+            color: var(--verde-oscuro);
+        }
+        .form-field input {
+            min-height: 46px;
+            font-size: 0.92rem;
+            border-radius: 12px;
+            padding: 10px 14px;
+            border: 1px solid #E5E7DA;
+            background: #FFFFFF;
+            color: #2a310c;
+            outline: none;
+            transition: all 0.22s ease;
+        }
+        .form-field input:focus {
+            border-color: var(--verde-oscuro);
+            background: #ffffff;
+            box-shadow: 0 0 0 3px rgba(202, 211, 105, 0.38);
+        }
+        .btn-admin-submit {
+            width: 100%;
+            min-height: 46px;
+            background: var(--verde-oscuro);
+            color: #ffffff;
+            border: none;
+            border-radius: 12px;
+            font-size: 0.94rem;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 6px;
+            box-shadow: 0 8px 18px rgba(67, 76, 15, 0.16);
+            transition: all 0.22s ease;
+        }
+        .btn-admin-submit:hover {
+            background: #303708;
+            box-shadow: 0 10px 22px rgba(67, 76, 15, 0.22);
+            transform: translateY(-1px);
+        }
+        .btn-admin-demo {
+            width: 100%;
+            min-height: 44px;
+            background: #F1F3D9;
+            color: var(--verde-oscuro);
+            border: 1px solid #E6E8D9;
+            border-radius: 12px;
+            font-size: 0.86rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.22s ease;
+        }
+        .btn-admin-demo:hover {
+            background: #E9EDC5;
+            border-color: var(--verde-oscuro);
+        }
+        .alert-msg {
+            padding: 10px 14px;
+            border-radius: 10px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+        .alert-error {
+            background: #fef2f2;
+            color: #dc2626;
+            border: 1px solid #fee2e2;
+        }
+        .alert-success {
+            background: rgba(202, 211, 105, 0.25);
+            color: var(--verde-oscuro);
+            border: 1px solid var(--verde-lima);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-ambient">
+        <div class="ambient-orb orb-1"></div>
+        <div class="ambient-orb orb-2"></div>
+    </div>
+
+    <div class="login-box">
+        <div class="login-header">
+            <div class="admin-icon-wrap">
+                <svg viewBox="0 0 24 24" style="width: 28px; height: 28px; stroke: currentColor; fill: none; stroke-width: 2.2;">
+                    <circle cx="9" cy="21" r="1.5"></circle>
+                    <circle cx="19" cy="21" r="1.5"></circle>
+                    <path d="M2.5 2.5h3l2.4 12a2 2 0 0 0 2 1.6h9.6a2 2 0 0 0 2-1.6l1.8-8.5H6.2"></path>
+                </svg>
+            </div>
+            <div>
+                <span class="login-badge">SuperFresko Backoffice</span>
+            </div>
+            <h1>Panel Administrativo</h1>
+            <p>Ingresa tus credenciales para gestionar inventario, ventas y catálogo</p>
+        </div>
+
+        <div id="alertBox" class="alert-msg alert-error" style="display: none;"></div>
+
+        <form onsubmit="procesarLogin(event)" style="display: flex; flex-direction: column; gap: 14px;">
+            <div class="form-field">
+                <label for="adminEmail">Correo o Usuario</label>
+                <input type="text" id="adminEmail" value="admin@superfresko.com" placeholder="admin@superfresko.com o admin" required>
+            </div>
+
+            <div class="form-field">
+                <label for="adminPassword">Contraseña</label>
+                <input type="password" id="adminPassword" value="Admin123*" placeholder="Ingresa tu contraseña" required>
+            </div>
+
+            <button type="submit" class="btn-admin-submit">
+                Ingresar al Panel
+            </button>
+
+            <button type="button" class="btn-admin-demo" onclick="ingresoDirectoDemo()">
+                Acceso Rápido Administrador (Demo)
+            </button>
+        </form>
+
+        <div style="text-align: center; margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid #E5E7DA;">
+            <a href="index.html" style="font-size: 0.82rem; color: #434C0F; text-decoration: none; font-weight: 600; display: inline-flex; align-items: center; gap: 5px;">
+                ← Volver al Portal de Clientes
+            </a>
+        </div>
+    </div>
+
+    <script src="js/api.js?v=14"></script>
+    <script>
+        function ingresoDirectoDemo() {
+            const adminUser = {
+                nombre: "Administrador General",
+                email: "admin@superfresko.com",
+                rol: "admin"
+            };
+            try {
+                localStorage.setItem("admin_activo", JSON.stringify(adminUser));
+                sessionStorage.setItem("admin_activo", JSON.stringify(adminUser));
+                if (localStorage.getItem("usuario_activo") && localStorage.getItem("usuario_activo").includes("admin@superfresko.com")) {
+                    localStorage.removeItem("usuario_activo");
+                }
+            } catch(e) {}
+            mostrarAviso("Acceso correcto. Redirigiendo...", true);
+            setTimeout(() => {
+                window.location.href = "ADMIN_DASHBOARD.html";
+            }, 300);
+        }
+
+        async function procesarLogin(e) {
+            e.preventDefault();
+            const email = document.getElementById("adminEmail").value.trim().toLowerCase();
+            const pass = document.getElementById("adminPassword").value.trim();
+
+            if (!email || !pass) {
+                mostrarAviso("Por favor completa los campos requeridos.");
+                return;
+            }
+
+            try {
+                const res = await SF_API.loginUsuario(email, pass);
+                if (res && res.usuario) {
+                    if (res.usuario.rol !== "admin") {
+                        mostrarAviso("Tu cuenta no tiene privilegios de administrador.");
+                        return;
+                    }
+                    localStorage.setItem("usuario_activo", JSON.stringify(res.usuario));
+                    sessionStorage.setItem("usuario_activo", JSON.stringify(res.usuario));
+                    mostrarAviso("Acceso correcto. Redirigiendo...", true);
+                    setTimeout(() => { window.location.href = "ADMIN_DASHBOARD.html"; }, 400);
+                    return;
+                }
+            } catch (err) {
+                console.warn("Intento de login local:", err.message);
+            }
+
+            const esAdminEmail = (email === "admin@superfresko.com" || email === "admin@superfresco.com" || email === "admin" || email === "administrador");
+            const esAdminPass = (pass === "Admin123*" || pass === "Admin123" || pass === "admin123" || pass === "admin" || pass === "123456" || pass === "12345678");
+
+            if (esAdminEmail && esAdminPass) {
+                ingresoDirectoDemo();
+            } else {
+                mostrarAviso("Credenciales incorrectas. Para ingresar en demo usa admin@superfresko.com y Admin123*");
+            }
+        }
+
+        function mostrarAviso(txt, exito = false) {
+            const box = document.getElementById("alertBox");
+            box.textContent = txt;
+            box.className = exito ? "alert-msg alert-success" : "alert-msg alert-error";
+            box.style.display = "block";
+        }
+    </script>
+    <script src="js/accessibility.js?v=22"></script>
+</body>
+</html>

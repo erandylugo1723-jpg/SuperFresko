@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inventario y Stock - SúperFresko Admin</title>
+    <link rel="stylesheet" href="css/admin.css?v=19">    <link rel="stylesheet" href="css/accessibility.css?v=18">
+</head>
+<body>
+
+    <!-- Barra de Navegación Superior -->
+    <header class="admin-navbar">
+        <div class="admin-nav-container">
+            <a href="ADMIN_DASHBOARD.html" class="admin-logo">
+                <svg viewBox="0 0 24 24"><circle cx="9" cy="21" r="1.5"></circle><circle cx="19" cy="21" r="1.5"></circle><path d="M2.5 2.5h3l2.4 12a2 2 0 0 0 2 1.6h9.6a2 2 0 0 0 2-1.6l1.8-8.5H6.2"></path></svg>
+                <span>SúperFresko Admin</span>
+            </a>
+
+            <nav class="admin-nav-links">
+                <a href="ADMIN_DASHBOARD.html" class="admin-nav-link">Dashboard</a>
+                <a href="ADMIN_INVENTARIO.html" class="admin-nav-link active">Inventario</a>
+                <a href="ADMIN_PEDIDOS.html" class="admin-nav-link">Pedidos</a>
+                <a href="ADMIN_PROVEEDORES.html" class="admin-nav-link">Proveedores</a>
+                <a href="ADMIN_VENTAS_REPORTES.html" class="admin-nav-link">Ventas y Reportes</a>
+                <a href="ADMIN_QUEJAS.html" class="admin-nav-link">Quejas y Soporte</a>
+                <a href="PRINCIPAL.html" target="_blank" class="admin-nav-link">Ver Tienda</a>
+            </nav>
+
+            <div class="admin-nav-user">
+                <span class="admin-user-tag" id="adminUserTag">Administrador</span>
+                <button type="button" class="btn-nav-logout" onclick="cerrarSesionAdmin()">Cerrar Sesión</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="admin-main-container">
+        
+        <div class="admin-header-row">
+            <div class="admin-page-title">
+                <h1>Gestión de Inventario y Catálogo</h1>
+                <p>Control de existencias, precios de venta, costos y stock mínimo</p>
+            </div>
+            <div style="display:flex; gap:10px; align-items:center;">
+                <button type="button" class="btn-sencillo" onclick="vaciarTodoElCatalogo()" style="background:#fee2e2; color:#b91c1c; border:1px solid #fca5a5; display:inline-flex; align-items:center; gap:6px;">
+                    <svg viewBox="0 0 24 24" style="width:15px; height:15px; stroke:currentColor; fill:none; stroke-width:2;"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+                    <span>Vaciar Catálogo</span>
+                </button>
+                <button type="button" class="btn-sencillo btn-verde" onclick="abrirModalNuevoProducto()">+ Registrar Nuevo Producto</button>
+            </div>
+        </div>
+        <p id="inventoryConnectionStatus" role="status" style="margin: -0.5rem 0 1rem; color: var(--texto-secundario); font-size: 0.85rem;">
+            Conectando con MySQL...
+        </p>
+
+        <!-- Indicadores Rápidos -->
+        <section class="kpi-row" style="margin-bottom: 1rem;">
+            <div class="kpi-box">
+                <div class="kpi-title">Total Productos</div>
+                <div class="kpi-number" id="kpiTotalProds">0</div>
+            </div>
+            <div class="kpi-box">
+                <div class="kpi-title">Valor en Almacén (Costo)</div>
+                <div class="kpi-number" id="kpiValorAlmacen">$0.00</div>
+            </div>
+            <div class="kpi-box">
+                <div class="kpi-title">Stock Bajo / Crítico</div>
+                <div class="kpi-number" id="kpiStockBajo" style="color: var(--naranja);">0</div>
+            </div>
+        </section>
+
+        <!-- Barra de Búsqueda y Filtros -->
+        <div class="toolbar-simple">
+            <input type="search" id="busquedaProducto" class="input-buscar" placeholder="Buscar por nombre, SKU o proveedor...">
+            
+            <div style="display: flex; gap: 8px;">
+                <select id="filtroCategoria" class="select-simple">
+                    <option value="todas">Todas las Categorías</option>
+                    <option value="frutas">Frutas y Verduras</option>
+                    <option value="lacteos">Lácteos y Huevos</option>
+                    <option value="panaderia">Panadería</option>
+                    <option value="carnes">Carnes y Pollo</option>
+                    <option value="abarrotes">Abarrotes</option>
+                </select>
+
+                <select id="filtroEstado" class="select-simple">
+                    <option value="todos">Todos los Estados</option>
+                    <option value="disponible">En Existencia</option>
+                    <option value="bajo_stock">Stock Bajo</option>
+                    <option value="agotado">Agotados</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Tabla de Inventario -->
+        <div class="card-simple">
+            <div class="table-wrap">
+                <table class="table-simple inventory-table">
+                    <thead>
+                        <tr>
+                            <th>SKU</th>
+                            <th>Producto</th>
+                            <th>Categoría</th>
+                            <th>Precio Venta</th>
+                            <th>Costo</th>
+                            <th>Margen</th>
+                            <th>Stock</th>
+                            <th>Estado</th>
+                            <th style="text-align: right;">Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tablaProductosBody">
+                        <!-- Filas dinámicas -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Modal Simple: Agregar / Editar Producto -->
+    <div class="modal-overlay" id="modalProducto">
+        <div class="modal-box">
+            <div class="modal-header">
+                <span class="modal-title" id="modalProdTitulo">Registrar Nuevo Producto</span>
+                <button type="button" class="modal-close-btn" onclick="cerrarModalAdmin('modalProducto')" title="Cerrar">
+                    <svg viewBox="0 0 24 24" style="width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2.5;"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                </button>
+            </div>
+
+            <form id="formProducto" onsubmit="guardarProducto(event)">
+                <input type="hidden" id="prodEditId" value="">
+                
+                <div class="modal-body">
+                    <div class="form-field">
+                        <label for="prodNombre">Nombre del Producto</label>
+                        <input type="text" id="prodNombre" placeholder="Ej. Manzanas Gala (1 kg)" required>
+                    </div>
+
+                    <div class="form-grid-2">
+                        <div class="form-field">
+                            <label for="prodCategoria">Categoría</label>
+                            <select id="prodCategoria" required>
+                                <option value="frutas">Frutas y Verduras</option>
+                                <option value="lacteos">Lácteos y Huevos</option>
+                                <option value="panaderia">Panadería</option>
+                                <option value="carnes">Carnes y Pollo</option>
+                                <option value="abarrotes">Abarrotes</option>
+                            </select>
+                        </div>
+                        <div class="form-field">
+                            <label for="prodSKU">Código SKU</label>
+                            <input type="text" id="prodSKU" placeholder="SF-FRU-010" required>
+                        </div>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="prodUnidad">Se vende por</label>
+                        <select id="prodUnidad" required onchange="actualizarUnidadProducto()">
+                            <option value="" disabled selected>Selecciona una unidad de venta</option>
+                            <option value="pieza">Pieza</option>
+                            <option value="kg">Kilogramo (kg)</option>
+                            <option value="g">Gramo (g)</option>
+                            <option value="L">Litro (L)</option>
+                            <option value="paquete">Paquete</option>
+                        </select>
+                        <small style="color:var(--texto-secundario);">El precio, costo y existencia se capturan por la unidad seleccionada.</small>
+                    </div>
+
+                    <div class="form-grid-2">
+                        <div class="form-field">
+                            <label for="prodPrecio" id="prodPrecioLabel">Precio por pieza ($ MXN)</label>
+                            <input type="number" min="0" step="0.01" id="prodPrecio" placeholder="38.50" required>
+                        </div>
+                        <div class="form-field">
+                            <label for="prodCosto" id="prodCostoLabel">Costo por pieza ($ MXN)</label>
+                            <input type="number" min="0" step="0.01" id="prodCosto" placeholder="24.00" required>
+                        </div>
+                    </div>
+
+                    <div class="form-grid-2">
+                        <div class="form-field">
+                            <label for="prodStock" id="prodStockLabel">Existencia inicial (pieza)</label>
+                            <input type="number" min="0" step="1" id="prodStock" placeholder="50" required>
+                        </div>
+                        <div class="form-field">
+                            <label for="prodStockMin" id="prodStockMinLabel">Stock mínimo (pieza)</label>
+                            <input type="number" min="0" step="1" id="prodStockMin" placeholder="10" required>
+                        </div>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="prodProveedor">Proveedor</label>
+                        <select id="prodProveedor">
+                            <option value="">Sin proveedor asignado</option>
+                        </select>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="prodImagen">Imagen del Producto (URL o Archivo)</label>
+                        <div style="display:flex; gap:8px; align-items:center;">
+                            <input type="text" id="prodImagen" placeholder="img/productos/prod-1.jpg o https://..." style="flex:1;" oninput="mostrarPreviewImagen(this.value)">
+                            <label class="btn-sencillo btn-blanco btn-sm" style="cursor:pointer; margin:0; display:inline-flex; align-items:center; gap:4px; white-space:nowrap;">
+                                <svg viewBox="0 0 24 24" style="width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+                                <span>Subir</span>
+                                <input type="file" id="prodImagenArchivo" accept="image/*" style="display:none;" onchange="procesarArchivoImagen(this)">
+                            </label>
+                        </div>
+                        <div id="prodImagenPreviewBox" style="margin-top:8px; display:none; align-items:center; gap:10px; background:#f8fafc; padding:6px 10px; border-radius:8px; border:1px solid #e2e8f0;">
+                            <img id="prodImagenPreview" src="" alt="Vista previa" style="width:44px; height:44px; object-fit:cover; border-radius:6px; border:1px solid #cbd5e1;">
+                            <span style="font-size:0.75rem; color:var(--texto-secundario);">Vista previa de la imagen que verá el cliente</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn-sencillo btn-blanco" onclick="cerrarModalAdmin('modalProducto')">Cancelar</button>
+                    <button type="submit" class="btn-sencillo btn-verde">Guardar Producto</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/api.js?v=14"></script>
+    <script src="js/admin.js?v=7"></script>
+    <script>
+        let listaProductos = [];
+
+        const CATEGORIAS_MAP = {
+            frutas: "Frutas y Verduras",
+            lacteos: "Lácteos y Huevos",
+            panaderia: "Panadería",
+            carnes: "Carnes y Pollo",
+            abarrotes: "Abarrotes"
+        };
+
+        document.addEventListener("DOMContentLoaded", async () => {
+            document.getElementById("busquedaProducto").addEventListener("input", filtrarProductos);
+            document.getElementById("filtroCategoria").addEventListener("change", filtrarProductos);
+            document.getElementById("filtroEstado").addEventListener("change", filtrarProductos);
+            actualizarUnidadProducto();
+            document.getElementById("tablaProductosBody").addEventListener("click", async event => {
+                const button = event.target.closest("button[data-action]");
+                if (!button) return;
+                const { action, id } = button.dataset;
+                if (action === "edit") editarProducto(id);
+                if (action === "add-stock") await ajustarStock(id, 5);
+                if (action === "remove-stock") await ajustarStock(id, -1);
+                if (action === "mark-out") await marcarProductoAgotado(id);
+                if (action === "delete") await eliminarProducto(id);
+            });
+            await cargarProveedores();
+            await cargarYRenderizarProductos();
+        });
+
+        function escaparHTML(value) {
+            return String(value == null ? "" : value).replace(/[&<>"']/g, character => ({
+                "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+            })[character]);
+        }
+
+        function actualizarUnidadProducto() {
+            const unidad = document.getElementById("prodUnidad").value;
+            const unidadEtiqueta = unidad || "unidad";
+            const permiteFracciones = ["kg", "g", "L"].includes(unidad);
+            document.getElementById("prodPrecioLabel").textContent = `Precio por ${unidadEtiqueta} ($ MXN)`;
+            document.getElementById("prodCostoLabel").textContent = `Costo por ${unidadEtiqueta} ($ MXN)`;
+            document.getElementById("prodStockLabel").textContent = `Existencia inicial (${unidadEtiqueta})`;
+            document.getElementById("prodStockMinLabel").textContent = `Stock mínimo (${unidadEtiqueta})`;
+            document.getElementById("prodStock").step = permiteFracciones ? "0.01" : "1";
+            document.getElementById("prodStockMin").step = permiteFracciones ? "0.01" : "1";
+        }
+
+        async function cargarProveedores() {
+            const select = document.getElementById("prodProveedor");
+            if (!select) return;
+            select.replaceChildren(new Option("Sin proveedor asignado", ""));
+
+            let proveedores = [];
+            try {
+                if (window.SF_API && typeof SF_API.obtenerProveedoresMySQL === "function") {
+                    proveedores = await SF_API.obtenerProveedoresMySQL();
+                }
+            } catch (error) {
+                console.warn("No se pudieron cargar los proveedores desde MySQL:", error.message);
+            }
+
+            // Si MySQL no regresó o está vacío, recurrir a los registrados en almacenamiento local
+            if (!Array.isArray(proveedores) || proveedores.length === 0) {
+                try {
+                    const localKey = (typeof STORAGE_KEYS !== "undefined" && STORAGE_KEYS.PROVEEDORES) ? STORAGE_KEYS.PROVEEDORES : "sf_proveedores";
+                    proveedores = JSON.parse(localStorage.getItem(localKey) || "[]");
+                } catch (e) {}
+            }
+
+            // Fallback a proveedores predeterminados del sistema
+            if (!Array.isArray(proveedores) || proveedores.length === 0) {
+                proveedores = [
+                    { id: 1, nombre: "Huertos Orgánicos Toluca" },
+                    { id: 2, nombre: "Lácteos del Valle" },
+                    { id: 3, nombre: "Panificadora Central" },
+                    { id: 4, nombre: "Avícola San Juan" },
+                    { id: 5, nombre: "Granja San José" }
+                ];
+            }
+
+            const unicos = new Map();
+            proveedores.forEach(prov => {
+                const nombre = String(prov.nombre || prov.name || prov.empresa || "").trim();
+                const id = (prov.id !== undefined && prov.id !== null && prov.id !== "") ? String(prov.id) : nombre;
+                if (nombre && !unicos.has(id)) {
+                    unicos.set(id, { id, nombre });
+                }
+            });
+
+            unicos.forEach(prov => {
+                select.add(new Option(prov.nombre, prov.id));
+            });
+        }
+
+        async function cargarYRenderizarProductos() {
+            const status = document.getElementById("inventoryConnectionStatus");
+            const tbody = document.getElementById("tablaProductosBody");
+            let productosCargados = null;
+            let mysqlDisponible = false;
+
+            try {
+                const connection = await SF_API.verificarConexion();
+                if (connection && connection.mysql_conectado) {
+                    productosCargados = await SF_API.obtenerProductosMySQL();
+                    mysqlDisponible = Array.isArray(productosCargados);
+                    if (status) {
+                        status.textContent = `Conectado a MySQL: ${connection.database}.`;
+                        status.style.color = "var(--verde-primario)";
+                    }
+                }
+            } catch (error) {
+                console.warn("No se pudo cargar productos desde MySQL:", error.message);
+                if (status) {
+                    status.textContent = `Modo local / sin conexión a MySQL (${error.message})`;
+                    status.style.color = "var(--naranja, #d97706)";
+                }
+            }
+
+            if (localStorage.getItem("sf_catalogo_inicial_vaciado") !== "1") {
+                localStorage.setItem("sf_productos_catalogo", JSON.stringify([]));
+                localStorage.setItem("sf_catalogo_inicial_vaciado", "1");
+            }
+
+            const baseItems = (typeof PRODUCTOS_CATALOGO_BASE !== "undefined") ? PRODUCTOS_CATALOGO_BASE : [];
+            const mapaUnico = new Map();
+
+            if (mysqlDisponible && Array.isArray(productosCargados)) {
+                productosCargados.forEach(producto => {
+                    mapaUnico.set(String(producto.id || producto.sku), { ...producto });
+                });
+            } else {
+                if (localStorage.getItem("sf_productos_catalogo_fuente") !== "mysql") {
+                    baseItems.forEach(producto => mapaUnico.set(String(producto.id || producto.sku), { ...producto }));
+                }
+                try {
+                    const localKey = (typeof STORAGE_KEYS !== "undefined" && STORAGE_KEYS.PRODUCTOS) ? STORAGE_KEYS.PRODUCTOS : "sf_productos_catalogo";
+                    const guardados = JSON.parse(localStorage.getItem(localKey) || "[]");
+                    if (Array.isArray(guardados)) {
+                        guardados.forEach(producto => {
+                            const id = String(producto.id || producto.sku);
+                            mapaUnico.set(id, { ...(mapaUnico.get(id) || {}), ...producto });
+                        });
+                    }
+                } catch (e) {
+                    console.warn("Aviso al leer catálogo local:", e);
+                }
+            }
+
+            listaProductos = Array.from(mapaUnico.values());
+            try {
+                localStorage.setItem("sf_productos_catalogo", JSON.stringify(listaProductos));
+                localStorage.setItem("sf_productos_catalogo_version", "6");
+                if (mysqlDisponible) localStorage.setItem("sf_productos_catalogo_fuente", "mysql");
+                window.dispatchEvent(new CustomEvent("sf:catalogo-actualizado", { detail: listaProductos }));
+            } catch(e) {}
+
+            filtrarProductos();
+            actualizarResumenKPIs();
+        }
+
+        function actualizarResumenKPIs() {
+            document.getElementById("kpiTotalProds").textContent = listaProductos.length;
+            const valorTotal = listaProductos.reduce((acc, p) => acc + ((Number(p.costo) || 0) * (Number(p.stock) || 0)), 0);
+            document.getElementById("kpiValorAlmacen").textContent = `$${valorTotal.toLocaleString('es-MX', { minimumFractionDigits: 2 })}`;
+            const criticos = listaProductos.filter(p => (Number(p.stock) || 0) <= (Number(p.stockMin) || 0)).length;
+            document.getElementById("kpiStockBajo").textContent = criticos;
+        }
+
+        function filtrarProductos() {
+            const termino = document.getElementById("busquedaProducto").value.trim().toLowerCase();
+            const cat = document.getElementById("filtroCategoria").value;
+            const estado = document.getElementById("filtroEstado").value;
+
+            const filtrados = listaProductos.filter(p => {
+                const nombre = String(p.nombre || "").toLowerCase();
+                const sku = String(p.sku || "").toLowerCase();
+                const proveedor = String(p.proveedor || "").toLowerCase();
+                const matchTexto = nombre.includes(termino) || sku.includes(termino) || proveedor.includes(termino);
+                const matchCat = cat === "todas" || p.categoria === cat || p.cat === cat;
+                
+                const stock = Number(p.stock) || 0;
+                const stockMin = Number(p.stockMin) || 0;
+                let matchEstado = true;
+                if (estado === "disponible") matchEstado = stock > stockMin;
+                if (estado === "bajo_stock") matchEstado = stock <= stockMin && stock > 0;
+                if (estado === "agotado") matchEstado = stock === 0;
+                return matchTexto && matchCat && matchEstado;
+            });
+
+            renderizarTabla(filtrados);
+        }
+
+        function renderizarTabla(items) {
+            const tbody = document.getElementById("tablaProductosBody");
+            if (!tbody) return;
+
+            const lista = Array.isArray(items) ? items : listaProductos;
+
+            if (lista.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="9" style="text-align: center; color: var(--texto-secundario); padding: 1.5rem;">No se encontraron productos.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = lista.map(p => {
+                let badgeClass = "badge-verde";
+                let badgeText = "En Existencia";
+                const stockNum = Number(p.stock) || 0;
+                const stockMinNum = Number(p.stockMin) || 0;
+                const precioNum = Number(p.precio) || 0;
+                const costoNum = Number(p.costo) || 0;
+                const unidad = p.unidad || "pieza";
+                const stockText = stockNum.toLocaleString("es-MX", { maximumFractionDigits: 2 });
+
+                if (stockNum === 0) {
+                    badgeClass = "badge-rojo";
+                    badgeText = "Agotado";
+                } else if (stockNum <= stockMinNum) {
+                    badgeClass = "badge-amarillo";
+                    badgeText = `Bajo (${stockNum})`;
+                }
+
+                const margen = costoNum > 0 ? Math.round(((precioNum - costoNum) / costoNum) * 100) : 0;
+                const catTxt = p.categoriaTxt || CATEGORIAS_MAP[p.categoria] || CATEGORIAS_MAP[p.cat] || p.categoria || "General";
+                const imgSrc = p.imagen || p.imagePath || `img/productos/${p.id}.jpg`;
+                const provTxt = p.proveedor || "Sin proveedor asignado";
+                const markOutButton = stockNum > 0
+                    ? `<button type="button" class="btn-sencillo btn-naranja btn-sm" data-action="mark-out" data-id="${escaparHTML(p.id)}" title="El cliente seguirá viendo el producto como agotado">Agotar</button>`
+                    : "";
+
+                return `
+                    <tr>
+                        <td data-label="SKU"><span style="font-size:0.75rem; color:var(--texto-secundario); font-family: monospace;">${escaparHTML(p.sku)}</span></td>
+                        <td data-label="Producto">
+                            <div style="display: flex; align-items: center; gap: 12px;">
+                                <img src="${escaparHTML(imgSrc)}" 
+                                     alt="${escaparHTML(p.nombre)}" 
+                                     style="width: 44px; height: 44px; object-fit: cover; border-radius: 8px; border: 1px solid #e2e8f0; background: #f8fafc; flex-shrink: 0;"
+                                     onerror="this.onerror=null; this.src='img/productos/prod-1.jpg';">
+                                <div>
+                                    <strong style="display: block; font-size: 0.9rem; color: #1e293b; line-height: 1.3;">${escaparHTML(p.nombre)}</strong>
+                                    <div style="font-size: 0.75rem; color: var(--texto-secundario);">${escaparHTML(provTxt)}</div>
+                                </div>
+                            </div>
+                        </td>
+                        <td data-label="Categoría"><span class="badge-simple badge-gris">${escaparHTML(catTxt)}</span></td>
+                        <td data-label="Precio venta"><strong>$${precioNum.toFixed(2)} / ${escaparHTML(unidad)}</strong></td>
+                        <td data-label="Costo" style="color:var(--texto-secundario);">$${costoNum.toFixed(2)} / ${escaparHTML(unidad)}</td>
+                        <td data-label="Margen"><span style="color:var(--verde-primario); font-weight:700;">+${margen}%</span></td>
+                        <td data-label="Stock">
+                            <div style="display:flex; align-items:center; gap:4px;">
+                                <strong style="min-width: 24px;">${stockText} ${escaparHTML(unidad)}</strong>
+                                <button type="button" class="btn-sencillo btn-blanco btn-sm" data-action="add-stock" data-id="${escaparHTML(p.id)}" title="Sumar 5">+5</button>
+                                <button type="button" class="btn-sencillo btn-blanco btn-sm" data-action="remove-stock" data-id="${escaparHTML(p.id)}" title="Restar 1">-1</button>
+                            </div>
+                        </td>
+                        <td data-label="Estado"><span class="badge-simple ${badgeClass}">${badgeText}</span></td>
+                        <td data-label="Acciones" style="text-align: right;">
+                            <button type="button" class="btn-sencillo btn-blanco btn-sm" data-action="edit" data-id="${escaparHTML(p.id)}">Editar</button>
+                            ${markOutButton}
+                            <button type="button" class="btn-sencillo btn-rojo btn-sm" data-action="delete" data-id="${escaparHTML(p.id)}">Eliminar</button>
+                        </td>
+                    </tr>
+                `;
+            }).join("");
+        }
+
+        function procesarArchivoImagen(input) {
+            if (input.files && input.files[0]) {
+                const file = input.files[0];
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const img = new Image();
+                    img.onload = function() {
+                        const canvas = document.createElement("canvas");
+                        const maxDim = 600;
+                        let w = img.width;
+                        let h = img.height;
+                        if (w > maxDim || h > maxDim) {
+                            if (w > h) {
+                                h = Math.round((h * maxDim) / w);
+                                w = maxDim;
+                            } else {
+                                w = Math.round((w * maxDim) / h);
+                                h = maxDim;
+                            }
+                        }
+                        canvas.width = w;
+                        canvas.height = h;
+                        const ctx = canvas.getContext("2d");
+                        ctx.drawImage(img, 0, 0, w, h);
+                        const compDataUrl = canvas.toDataURL("image/jpeg", 0.82);
+                        document.getElementById("prodImagen").value = compDataUrl;
+                        mostrarPreviewImagen(compDataUrl);
+                    };
+                    img.src = e.target.result;
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        function mostrarPreviewImagen(src) {
+            const box = document.getElementById("prodImagenPreviewBox");
+            const img = document.getElementById("prodImagenPreview");
+            if (box && img) {
+                if (src && src.trim()) {
+                    img.src = src.trim();
+                    box.style.display = "flex";
+                } else {
+                    box.style.display = "none";
+                }
+            }
+        }
+
+        function abrirModalNuevoProducto() {
+            document.getElementById("formProducto").reset();
+            document.getElementById("prodEditId").value = "";
+            document.getElementById("prodImagen").value = "";
+            actualizarUnidadProducto();
+            mostrarPreviewImagen("");
+            document.getElementById("modalProdTitulo").textContent = "Registrar Nuevo Producto";
+            abrirModalAdmin("modalProducto");
+        }
+
+        function editarProducto(id) {
+            const prod = listaProductos.find(p => String(p.id) === String(id));
+            if (!prod) return;
+
+            document.getElementById("prodEditId").value = prod.id;
+            document.getElementById("prodNombre").value = prod.nombre;
+            document.getElementById("prodCategoria").value = prod.categoria || prod.cat || "frutas";
+            document.getElementById("prodSKU").value = prod.sku;
+            document.getElementById("prodUnidad").value = prod.unidad || "pieza";
+            actualizarUnidadProducto();
+            document.getElementById("prodPrecio").value = prod.precio;
+            document.getElementById("prodCosto").value = prod.costo;
+            document.getElementById("prodStock").value = prod.stock;
+            document.getElementById("prodStockMin").value = prod.stockMin;
+
+            // Seleccionar proveedor existente
+            const selectProv = document.getElementById("prodProveedor");
+            if (selectProv) {
+                const targetId = String(prod.proveedorId || "");
+                const targetNombre = String(prod.proveedor || "").toLowerCase();
+                let indexElegido = 0;
+                for (let i = 0; i < selectProv.options.length; i++) {
+                    const opt = selectProv.options[i];
+                    if ((targetId && opt.value === targetId) || (targetNombre && opt.text.toLowerCase() === targetNombre)) {
+                        indexElegido = i;
+                        break;
+                    }
+                }
+                selectProv.selectedIndex = indexElegido;
+            }
+
+            const imgVal = prod.imagen || prod.imagePath || "";
+            document.getElementById("prodImagen").value = imgVal;
+            mostrarPreviewImagen(imgVal);
+
+            document.getElementById("modalProdTitulo").textContent = `Editar: ${prod.nombre}`;
+            abrirModalAdmin("modalProducto");
+        }
+
+        async function guardarProducto(e) {
+            e.preventDefault();
+            const editId = document.getElementById("prodEditId").value;
+            const nombre = document.getElementById("prodNombre").value.trim();
+            const categoria = document.getElementById("prodCategoria").value;
+            const sku = document.getElementById("prodSKU").value.trim();
+            const unidad = document.getElementById("prodUnidad").value;
+            const precio = parseFloat(document.getElementById("prodPrecio").value);
+            const costo = parseFloat(document.getElementById("prodCosto").value);
+            const stock = parseFloat(document.getElementById("prodStock").value);
+            const stockMin = parseFloat(document.getElementById("prodStockMin").value);
+            const existente = listaProductos.find(p => String(p.id) === String(editId));
+            
+            const inputImg = document.getElementById("prodImagen");
+            const imagen = (inputImg ? inputImg.value.trim() : "") || (existente ? (existente.imagen || existente.imagePath || "") : "");
+
+            const selectProv = document.getElementById("prodProveedor");
+            const proveedorId = (selectProv && selectProv.value) ? selectProv.value : null;
+            const proveedorNombre = (selectProv && selectProv.selectedIndex >= 0 && selectProv.value)
+                ? selectProv.options[selectProv.selectedIndex].text
+                : "Sin proveedor asignado";
+
+            const categoriaTxt = CATEGORIAS_MAP[categoria] || categoria;
+
+            const producto = {
+                nombre,
+                nombreCorto: nombre,
+                categoria,
+                cat: categoria,
+                categoriaTxt: categoriaTxt,
+                unidad,
+                sku,
+                precio,
+                precioAnt: existente ? existente.precioAnt : null,
+                costo,
+                stock,
+                stockMin,
+                proveedorId: proveedorId,
+                proveedor: proveedorNombre,
+                rating: existente ? existente.rating : "4.8",
+                opiniones: existente ? existente.opiniones : 0,
+                garantia: existente ? existente.garantia : "Garantía de Frescura SúperFresko",
+                imagen: imagen,
+                imagePath: imagen
+            };
+
+            const submit = document.querySelector("#formProducto button[type='submit']");
+            if (submit) submit.disabled = true;
+
+            let prodGuardado = null;
+            try {
+                if (editId) {
+                    prodGuardado = await SF_API.actualizarProductoMySQL(editId, producto);
+                    mostrarToast(`Producto actualizado en MySQL: ${nombre}`);
+                } else {
+                    prodGuardado = await SF_API.crearProductoMySQL(producto);
+                    mostrarToast(`Producto agregado en MySQL: ${nombre}`);
+                }
+            } catch (error) {
+                if (submit) submit.disabled = false;
+                alert(`No se guardó el producto en MySQL, por lo que no aparecerá en PRINCIPAL: ${error.message}`);
+                return;
+            }
+            if (!prodGuardado || !prodGuardado.id) {
+                if (submit) submit.disabled = false;
+                alert("MySQL no confirmó el producto guardado. No se agregó al catálogo local.");
+                return;
+            }
+
+            const finalId = prodGuardado?.id || (editId ? editId : `prod-${Date.now()}`);
+            const itemFinal = {
+                ...producto,
+                ...(prodGuardado || {}),
+                id: String(finalId),
+                imagen: imagen || prodGuardado?.imagen || "",
+                imagePath: imagen || prodGuardado?.imagePath || ""
+            };
+
+            // Respaldo inmediato en memoria y almacenamiento local
+            if (editId) {
+                const idx = listaProductos.findIndex(p => String(p.id) === String(editId));
+                if (idx !== -1) {
+                    listaProductos[idx] = itemFinal;
+                } else {
+                    listaProductos.unshift(itemFinal);
+                }
+            } else {
+                listaProductos.unshift(itemFinal);
+            }
+
+            try {
+                localStorage.setItem("sf_productos_catalogo", JSON.stringify(listaProductos));
+                localStorage.setItem("sf_productos_catalogo_version", "6");
+                localStorage.setItem("sf_productos_catalogo_fuente", "mysql");
+                window.dispatchEvent(new CustomEvent("sf:catalogo-actualizado", { detail: listaProductos }));
+            } catch(e) {}
+
+            cerrarModalAdmin("modalProducto");
+            await cargarYRenderizarProductos();
+
+            if (submit) submit.disabled = false;
+        }
+
+        async function ajustarStock(id, cant, notes = "Ajuste desde el panel de inventario") {
+            const producto = listaProductos.find(p => String(p.id) === String(id));
+            if (!producto) return;
+            try {
+                const actualizado = await SF_API.ajustarInventarioMySQL(id, cant, notes);
+                const index = listaProductos.findIndex(p => String(p.id) === String(id));
+                if (index !== -1) listaProductos[index] = { ...producto, ...actualizado };
+                try {
+                    localStorage.setItem("sf_productos_catalogo", JSON.stringify(listaProductos));
+                    localStorage.setItem("sf_productos_catalogo_version", "6");
+                    localStorage.setItem("sf_productos_catalogo_fuente", "mysql");
+                } catch (error) {
+                    console.warn("No se pudo sincronizar el inventario actualizado con otras pestañas:", error.message);
+                }
+                mostrarToast(`Stock de "${producto.nombre}" ajustado a ${actualizado.stock} ${actualizado.unidad || producto.unidad || "pieza"}`);
+                await cargarYRenderizarProductos();
+            } catch (error) {
+                alert(`No se pudo ajustar el inventario: ${error.message}`);
+            }
+        }
+
+        async function marcarProductoAgotado(id) {
+            const producto = listaProductos.find(p => String(p.id) === String(id));
+            const stock = Number(producto && producto.stock) || 0;
+            if (!producto || stock <= 0) return;
+            if (!confirm(`¿Marcar "${producto.nombre}" como agotado? Seguirá visible en la tienda, pero no se podrá comprar.`)) return;
+            await ajustarStock(id, -stock, "Producto marcado como agotado desde el panel de inventario");
+        }
+
+        async function eliminarProducto(id) {
+            const prod = listaProductos.find(p => String(p.id) === String(id));
+            if (!prod) return;
+            if (!confirm(`¿Eliminar "${prod.nombre}" permanentemente de MySQL y de la tienda? También se borrarán sus movimientos de inventario, favoritos, carritos y detalles de pedidos relacionados.`)) return;
+
+            try {
+                const resultado = await SF_API.eliminarProductoMySQL(id);
+                if (!resultado || resultado.deleted !== true) {
+                    throw new Error("La API no confirmó la eliminación del producto.");
+                }
+
+                listaProductos = listaProductos.filter(producto => String(producto.id) !== String(id));
+                try {
+                    localStorage.setItem("sf_productos_catalogo", JSON.stringify(listaProductos));
+                    localStorage.setItem("sf_productos_catalogo_version", "6");
+                    localStorage.setItem("sf_productos_catalogo_fuente", "mysql");
+                    window.dispatchEvent(new CustomEvent("sf:catalogo-actualizado", { detail: listaProductos }));
+                } catch (error) {
+                    console.warn("No se pudo sincronizar el catálogo eliminado:", error.message);
+                }
+                mostrarToast(`Producto eliminado de MySQL y de la tienda: ${prod.nombre}`);
+                await cargarYRenderizarProductos();
+            } catch (error) {
+                alert(`No se pudo eliminar el producto. No se modificó el catálogo local: ${error.message}`);
+            }
+        }
+
+        async function vaciarTodoElCatalogo() {
+            if (!confirm("¿Vaciar completamente el catálogo de MySQL? Se eliminarán permanentemente todos los productos y sus movimientos de inventario, favoritos, carritos y detalles de pedidos/compras relacionados. Se conservarán usuarios, proveedores, categorías y encabezados de pedidos.")) return;
+
+            try {
+                if (!window.SF_API || typeof SF_API.vaciarProductosMySQL !== "function") {
+                    throw new Error("La API de inventario no está disponible.");
+                }
+                const resultado = await SF_API.vaciarProductosMySQL();
+                if (!resultado || resultado.deletedAll !== true) {
+                    throw new Error("La API no confirmó que se vaciara el catálogo.");
+                }
+
+                listaProductos = [];
+                try {
+                    localStorage.setItem("sf_productos_catalogo", JSON.stringify([]));
+                    localStorage.setItem("sf_productos_catalogo_version", "empty");
+                    localStorage.setItem("sf_productos_catalogo_fuente", "mysql");
+                    localStorage.setItem("sf_catalogo_inicial_vaciado", "1");
+                    window.dispatchEvent(new CustomEvent("sf:catalogo-actualizado", { detail: [] }));
+                } catch (error) {
+                    console.warn("No se pudo sincronizar el catálogo vacío con otras pestañas:", error.message);
+                }
+
+                mostrarToast("Catálogo y base de datos MySQL vaciados al 100%. ¡Listo para tus nuevos productos!");
+                await cargarYRenderizarProductos();
+            } catch (error) {
+                alert(`No se pudo vaciar el catálogo de MySQL. No se modificó el catálogo local: ${error.message}`);
+            }
+        }
+        window.vaciarTodoElCatalogo = vaciarTodoElCatalogo;
+    </script>
+    <script src="js/accessibility.js?v=22"></script>
+</body>
+</html>

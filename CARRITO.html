@@ -1,0 +1,251 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#434C0F">
+    <title>Mi Canasta de Compras - SúperFresko Móvil</title>
+    <link rel="stylesheet" href="css/principal.css?v=25">
+    <link rel="stylesheet" href="css/secciones.css?v=3">
+    <link rel="stylesheet" href="css/accessibility.css?v=18">
+    <link rel="stylesheet" href="css/store-pages.css?v=1">
+</head>
+<body class="store-cart-page">
+
+    <div class="app-viewport">
+        <!-- Encabezado con Botón Volver -->
+        <header class="mobile-header">
+            <div class="mobile-sub-header">
+                <a href="PRINCIPAL.html" class="back-btn" title="Volver al inicio">
+                    <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                </a>
+                <h1 class="header-title-center">Mi Canasta de Compras</h1>
+                <span class="header-action-placeholder" aria-hidden="true"></span>
+            </div>
+        </header>
+
+        <main class="app-content">
+
+            <!-- Barra de Progreso de Envío Gratis -->
+            <div class="free-shipping-meter" id="freeShippingMeter">
+                <div class="meter-header">
+                    <span class="meter-status-text">Calculando beneficio de envío...</span>
+                    <span id="shippingGoal" style="font-size: 0.75rem; font-weight: 800;">Meta: $499</span>
+                </div>
+                <div class="meter-bar-track">
+                    <div class="meter-bar-fill" style="width: 50%;"></div>
+                </div>
+                <div class="meter-subtext">
+                    <span>Despacho garantizado en menos de 45 minutos.</span>
+                </div>
+            </div>
+
+            <!-- Contenedor Dinámico de la Lista de Productos en el Carrito -->
+            <div class="cart-items-list" id="cartItemsContainer">
+                <!-- Se llena dinámicamente con renderizarVistaCarrito() -->
+            </div>
+
+            <!-- Resumen de Costos de Gran Cadena -->
+            <div class="order-summary-card" id="resumenCostosCard">
+                <h4 class="summary-title">Resumen de tu compra</h4>
+                <div class="summary-row">
+                    <span id="summaryItemsCountLabel">Subtotal (0 productos)</span>
+                    <span id="summarySubtotal">$0.00</span>
+                </div>
+                <div class="summary-row">
+                    <span id="summaryShippingLabel">Costo de envío</span>
+                    <span style="color: var(--verde-principal); font-weight: 800;" id="summaryCostoEnvio">GRATIS</span>
+                </div>
+                <div class="summary-row">
+                    <span>Ahorro Club</span>
+                    <span style="color: var(--naranja); font-weight: 800;" id="summaryDescuento">-$15.00</span>
+                </div>
+                <div class="summary-row total-row">
+                    <span>Total a pagar</span>
+                    <span class="total-amount" id="summaryTotal">$0.00</span>
+                </div>
+            </div>
+
+            <!-- Botón para ir al Checkout -->
+            <div id="btnCheckoutContainer">
+                <a href="CHECKOUT.html" class="btn-checkout-cta" id="btnIrCheckout">
+                    <span>Continuar al Pago</span>
+                    <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                </a>
+            </div>
+        </main>
+
+        <!-- Barra de Navegación Inferior -->
+        <nav class="bottom-nav-bar">
+            <a href="PRINCIPAL.html" class="bottom-nav-item">
+                <svg viewBox="0 0 24 24"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+                <span>Inicio</span>
+            </a>
+            <a href="SECCIONES.html" class="bottom-nav-item">
+                <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+                <span>Secciones</span>
+            </a>
+            <a href="FAVORITOS.html" class="bottom-nav-item">
+                <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                <span>Favoritos</span>
+            </a>
+            <a href="CARRITO.html" class="bottom-nav-item active">
+                <svg viewBox="0 0 24 24"><circle cx="9" cy="21" r="1.5"></circle><circle cx="19" cy="21" r="1.5"></circle><path d="M2.5 2.5h3l2.4 12a2 2 0 0 0 2 1.6h9.6a2 2 0 0 0 2-1.6l1.8-8.5H6.2"></path></svg>
+                <span class="bottom-cart-badge" id="bottomCartBadge">0</span>
+                <span id="bottomCartText">$0.00</span>
+            </a>
+            <a href="CUENTA.html" class="bottom-nav-item">
+                <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                <span>Mi Cuenta</span>
+            </a>
+        </nav>
+
+    </div>
+
+    <script src="js/api.js?v=15"></script>
+    <script src="js/principal.js?v=20"></script>
+    <script>
+        SF_API.redirectOnUnauthorized = false;
+
+        window.renderizarVistaCarrito = function() {
+            const items = SF_Store.obtenerCarrito();
+            SF_Store.guardarCarrito(items);
+            const container = document.getElementById("cartItemsContainer");
+            const resumenCard = document.getElementById("resumenCostosCard");
+            const btnCheckout = document.getElementById("btnCheckoutContainer");
+            const esSocio = SF_Store.tieneMembresia();
+
+            if (!container) return;
+
+            if (items.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state-box store-empty-state">
+                        <div class="empty-state-icon">
+                            <svg viewBox="0 0 24 24"><circle cx="9" cy="21" r="1.5"></circle><circle cx="19" cy="21" r="1.5"></circle><path d="M2.5 2.5h3l2.4 12a2 2 0 0 0 2 1.6h9.6a2 2 0 0 0 2-1.6l1.8-8.5H6.2"></path></svg>
+                        </div>
+                        <div class="empty-state-title">Tu canasta está vacía</div>
+                        <p class="empty-state-sub">Agrega productos frescos, frutas, panadería y lácteos para comenzar tu pedido.</p>
+                        <a href="PRINCIPAL.html" class="btn-empty-action">
+                            <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                            <span>Explorar Catálogo</span>
+                        </a>
+                    </div>
+                `;
+                if (resumenCard) resumenCard.style.display = "none";
+                if (btnCheckout) btnCheckout.style.display = "none";
+                SF_Store.actualizarUI();
+                return;
+            }
+
+            if (resumenCard) resumenCard.style.display = "block";
+            if (btnCheckout) btnCheckout.style.display = "block";
+
+            let html = "";
+            let subtotal = 0;
+            let totalArticulos = 0;
+            const escaparHTML = value => String(value == null ? "" : value).replace(/[&<>"']/g, character => ({
+                "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+            })[character]);
+            let carritoValido = true;
+
+            items.forEach(it => {
+                const precio = parseFloat(it.precio || 0);
+                const cant = Number(it.cant || 1);
+                const stock = Number(it.stockDisponible) || 0;
+                const unidad = it.unidad || "pieza";
+                const paso = SF_Store.pasoCantidad(unidad);
+                const disponible = Boolean(it.disponible) && cant <= stock;
+                if (!disponible) carritoValido = false;
+                const totItem = precio * cant;
+                subtotal += totItem;
+                totalArticulos += 1;
+
+                html += `
+                    <article class="cart-item-card" data-id="${escaparHTML(it.id)}">
+                        <div class="cart-item-img">
+                            <svg class="cart-image-placeholder" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"></circle><path d="M12 4v4m0 8v4m-8-8h4m8 0h4"></path></svg>
+                            <img src="${escaparHTML(it.imagen || it.imagePath || (`img/productos/${it.id}.jpg`))}" alt="${escaparHTML(it.nombre)}" class="cart-real-img" onerror="if(this.dataset.fallback){this.hidden=true;}else{this.dataset.fallback='1';this.src='img/productos/prod-1.jpg';}">
+                        </div>
+                        <div class="cart-item-info">
+                            <h3 class="cart-item-title">${escaparHTML(it.nombre)}</h3>
+                            <div class="cart-item-price">$${precio.toFixed(2)} / ${escaparHTML(unidad)}</div>
+                            <div style="font-size: 0.74rem; font-weight: 700; color: var(--verde-principal); margin-top: 2px;">Subtotal: $${totItem.toFixed(2)}</div>
+                            ${disponible ? "" : `<div class="cart-item-price" style="color:#b91c1c;font-weight:700;">${it.disponible ? `Disponible: ${SF_Store.formatearCantidad(stock)} ${escaparHTML(unidad)}` : "Ya no disponible"}</div>`}
+                        </div>
+                        <div class="cart-qty-controls">
+                            <button type="button" class="qty-btn btn-minus" onclick="SF_Store.cambiarCantidad('${escaparHTML(it.id)}', -${paso})" title="Disminuir">−</button>
+                            <input class="qty-number" type="number" min="${paso}" max="${stock}" step="${paso}" value="${cant}" aria-label="Cantidad de ${escaparHTML(it.nombre)} en ${escaparHTML(unidad)}" onchange="SF_Store.establecerCantidad('${escaparHTML(it.id)}', this.value)">
+                            <button type="button" class="qty-btn btn-plus" onclick="SF_Store.cambiarCantidad('${escaparHTML(it.id)}', ${paso})" title="Aumentar" ${!it.disponible || cant >= stock ? "disabled" : ""}>+</button>
+                        </div>
+                        <button class="cart-remove-btn" type="button" data-cart-remove="${escaparHTML(it.id)}" aria-label="Eliminar ${escaparHTML(it.nombre)} del carrito" title="Eliminar producto">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18"></path><path d="M8 6V4h8v2"></path><path d="m19 6-1 14H6L5 6"></path><path d="M10 11v5M14 11v5"></path></svg>
+                        </button>
+                    </article>
+                `;
+            });
+
+            container.innerHTML = html;
+            const checkoutLink = document.getElementById("btnIrCheckout");
+            if (checkoutLink) {
+                checkoutLink.setAttribute("aria-disabled", String(!carritoValido));
+                checkoutLink.tabIndex = carritoValido ? 0 : -1;
+                checkoutLink.style.opacity = carritoValido ? "" : "0.55";
+                checkoutLink.style.pointerEvents = carritoValido ? "" : "none";
+                checkoutLink.onclick = event => {
+                    if (!carritoValido) {
+                        event.preventDefault();
+                        SF_Store.mostrarToast("Ajusta los productos agotados o la cantidad antes de continuar.");
+                    }
+                };
+            }
+
+            const minimoEnvioGratis = SF_Store.obtenerMinimoEnvioGratis();
+            const esRecogerEnSucursal = localStorage.getItem("sf_modo_entrega") === "sucursal";
+            const esEnvioGratis = esRecogerEnSucursal || subtotal >= minimoEnvioGratis;
+            const costoEnvio = esEnvioGratis ? 0 : 35.00;
+            const descuentoMartes = SF_Store.calcularDescuentoMartesClub(items);
+            const desc = Math.min(subtotal, descuentoMartes);
+            const total = Math.max(0, subtotal - desc + costoEnvio);
+            const restanteEnvio = Math.max(0, minimoEnvioGratis - subtotal);
+            const meter = document.getElementById("freeShippingMeter");
+            meter.querySelector(".meter-status-text").textContent = esRecogerEnSucursal
+                ? "Recoger en sucursal no tiene costo de envío."
+                : esEnvioGratis
+                    ? (esSocio ? "¡Envío gratis por tu membresía Club!" : "¡Envío gratis alcanzado!")
+                : `Agrega $${restanteEnvio.toFixed(2)} para obtener envío gratis`;
+            document.getElementById("shippingGoal").textContent = esRecogerEnSucursal
+                ? "Sucursal: gratis"
+                : `Meta: $${minimoEnvioGratis.toFixed(0)}`;
+            meter.querySelector(".meter-bar-fill").style.width = esRecogerEnSucursal
+                ? "100%"
+                : `${Math.min(100, subtotal / minimoEnvioGratis * 100)}%`;
+            meter.querySelector(".meter-subtext span").textContent = esRecogerEnSucursal
+                ? "Tu pedido se recoge en tienda."
+                : esSocio
+                    ? "Beneficio Club activo desde $299 MXN."
+                    : "Activa Club para obtener envío gratis desde $299 MXN.";
+
+            document.getElementById("summaryItemsCountLabel").textContent = `Subtotal (${totalArticulos} productos)`;
+            document.getElementById("summarySubtotal").textContent = `$${subtotal.toFixed(2)}`;
+            document.getElementById("summaryShippingLabel").textContent = esRecogerEnSucursal ? "Recoger en tienda" : "Costo de envío";
+            document.getElementById("summaryCostoEnvio").textContent = esEnvioGratis ? "GRATIS" : `$${costoEnvio.toFixed(2)}`;
+            document.getElementById("summaryCostoEnvio").style.color = esEnvioGratis ? "var(--verde-principal)" : "var(--texto-oscuro)";
+            document.getElementById("summaryDescuento").textContent = `-$${desc.toFixed(2)}`;
+            document.getElementById("summaryTotal").textContent = `$${total.toFixed(2)} MXN`;
+
+            SF_Store.actualizarUI();
+        };
+
+        document.addEventListener("DOMContentLoaded", () => {
+            const container = document.getElementById("cartItemsContainer");
+            container.addEventListener("click", event => {
+                const button = event.target.closest("[data-cart-remove]");
+                if (button) SF_Store.eliminarProducto(button.dataset.cartRemove);
+            });
+            renderizarVistaCarrito();
+            window.addEventListener("sf:membresia-cambio", renderizarVistaCarrito);
+        });
+    </script>
+    <script src="js/accessibility.js?v=22"></script>
+</body>
+</html>

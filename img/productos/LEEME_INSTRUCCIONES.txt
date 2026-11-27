@@ -1,0 +1,37 @@
+========================================================================
+SÚPERFRESKO - CARPETA DE IMÁGENES DE PRODUCTOS
+========================================================================
+
+¡Hola! Aquí es donde puedes colocar las fotos reales de tus productos.
+El sistema está configurado para mostrar automáticamente la foto de cada
+producto en cuanto la guardes aquí con su nombre correspondiente.
+
+Si una foto aún no existe, se conserva el espacio de la imagen para que
+las tarjetas no cambien de tamaño. Los productos nuevos que registres en
+el panel de administración también aceptan una foto con su folio prod-N.
+
+FORMATO RECOMENDADO:
+- Formato: JPG o PNG con fondo blanco o transparente.
+- Tamaño sugerido: 400 x 400 píxeles (cuadrada).
+
+LISTA DE NOMBRES DE ARCHIVO POR PRODUCTO:
+------------------------------------------------------------------------
+prod-1.jpg  -> Manzana Gala Seleccionada (1 kg)
+prod-2.jpg  -> Leche Entera Ultrapasteurizada 1L
+prod-3.jpg  -> Pan Integral Artesanal 680g
+prod-4.jpg  -> Café Soluble Gourmet Clásico 200g
+prod-5.jpg  -> Aguacate Hass Extra (1 kg)
+prod-6.jpg  -> Pechuga de Pollo Fresca sin Hueso (800g)
+prod-7.jpg  -> Huevo Blanco de Rancho (12 pzas)
+prod-8.jpg  -> Plátano Tabasco Premium (1 kg)
+prod-9.jpg  -> Queso Oaxaca Tradicional (400g)
+prod-10.jpg -> Cuernitos de Mantequilla (4 pzas)
+prod-11.jpg -> Carne Molida de Res 90/10 (1 kg)
+prod-12.jpg -> Yogurt Griego Natural 900g
+
+Al registrar productos desde el panel de administración, el sistema asigna
+el siguiente folio disponible. Por ejemplo, el siguiente producto puede
+usar prod-13.jpg; guarda su imagen en esta misma carpeta.
+
+¡Arrastra o pega tus imágenes aquí con esos nombres!
+========================================================================

@@ -1,0 +1,230 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#434C0F">
+    <title>Departamentos y Secciones - SúperFresko Móvil</title>
+    <link rel="stylesheet" href="css/principal.css?v=23">
+    <link rel="stylesheet" href="css/secciones.css?v=2">
+    <link rel="stylesheet" href="css/accessibility.css?v=18">
+</head>
+<body>
+
+    <div class="app-viewport">
+        <!-- Encabezado con Botón Volver y Buscador Integral -->
+        <header class="mobile-header">
+            <div class="mobile-sub-header">
+                <a href="PRINCIPAL.html" class="back-btn" title="Volver al inicio">
+                    <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                </a>
+                <h1 class="header-title-center">Departamentos y Secciones</h1>
+                <div class="header-action-placeholder"></div>
+            </div>
+
+            <div class="mobile-search-row">
+                <div class="mobile-search-box">
+                    <svg class="search-icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                    <input type="search" class="mobile-search-input" id="searchDeptInput" placeholder="Buscar una sección..." aria-label="Buscar una sección">
+                </div>
+            </div>
+        </header>
+
+        <!-- Contenido Principal: Pasillos y Despliegue de Productos -->
+        <main class="app-content">
+
+            <!-- Acceso directo por Pasillos (Tarjetas de navegación resumida) -->
+            <div class="departments-grid" id="deptGrid" style="margin-bottom: 20px;">
+                <!-- Departamento 1: Frutas y Verduras -->
+                <a href="CATEGORIA.html?cat=frutas" class="department-card" data-cat-link="frutas">
+                    <div class="dept-icon-circle">
+                        <svg viewBox="0 0 24 24" style="width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2;"><path d="M12 20.94c1.5 0 2.75-.41 3.75-1.22 1-.82 1.6-1.92 1.79-3.32.2-1.4-.07-2.73-.81-4-.74-1.26-1.84-2.19-3.3-2.8-.73-.31-1.35-.47-1.85-.47-.5 0-1.12.16-1.85.47-1.46.61-2.56 1.54-3.3 2.8-.74 1.27-1.01 2.6-.81 4 .19 1.4.79 2.5 1.79 3.32 1 .81 2.25 1.22 3.75 1.22z"></path><path d="M12 9V3c1.5 0 3 1.5 3 3"></path></svg>
+                    </div>
+                    <div class="dept-name">Frutas y Verduras</div>
+                    <div class="dept-items-count" data-cat="frutas">Cargando...</div>
+                </a>
+
+                <!-- Departamento 2: Lácteos y Huevos -->
+                <a href="CATEGORIA.html?cat=lacteos" class="department-card" data-cat-link="lacteos">
+                    <div class="dept-icon-circle">
+                        <svg viewBox="0 0 24 24" style="width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2;"><path d="M8 2h8a2 2 0 0 1 2 2v2H6V4a2 2 0 0 1 2-2z"></path><path d="M6 6h12l1 16H5L6 6z"></path><path d="M10 11h4"></path></svg>
+                    </div>
+                    <div class="dept-name">Lácteos y Huevos</div>
+                    <div class="dept-items-count" data-cat="lacteos">Cargando...</div>
+                </a>
+
+                <!-- Departamento 3: Carnicería y Pollo -->
+                <a href="CATEGORIA.html?cat=carnes" class="department-card" data-cat-link="carnes">
+                    <div class="dept-icon-circle">
+                        <svg viewBox="0 0 24 24" style="width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2;"><path d="M15 11h.01"></path><path d="M11 15h.01"></path><path d="M16 16c2.5-2.5 2.5-6.5 0-9s-6.5-2.5-9 0c-2.2 2.2-2.5 5.7-.7 8.2l-3.6 3.6a1 1 0 0 0 0 1.4l1.8 1.8a1 1 0 0 0 1.4 0l3.6-3.6c2.5 1.8 6 1.5 8.2-.7z"></path></svg>
+                    </div>
+                    <div class="dept-name">Carnicería y Pollo</div>
+                    <div class="dept-items-count" data-cat="carnes">Cargando...</div>
+                </a>
+
+                <!-- Departamento 4: Panadería Artesanal -->
+                <a href="CATEGORIA.html?cat=panaderia" class="department-card" data-cat-link="panaderia">
+                    <div class="dept-icon-circle">
+                        <svg viewBox="0 0 24 24" style="width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2;"><path d="M4 11a8 8 0 0 1 16 0c0 4-3 7-8 7s-8-3-8-7z"></path><path d="M9 11v-1"></path><path d="M12 11v-2"></path><path d="M15 11v-1"></path></svg>
+                    </div>
+                    <div class="dept-name">Panadería Artesanal</div>
+                    <div class="dept-items-count" data-cat="panaderia">Cargando...</div>
+                </a>
+
+                <!-- Departamento 5: Abarrotes y Despensa -->
+                <a href="CATEGORIA.html?cat=abarrotes" class="department-card" data-cat-link="abarrotes">
+                    <div class="dept-icon-circle">
+                        <svg viewBox="0 0 24 24" style="width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2;"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path><path d="M3 6h18"></path><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+                    </div>
+                    <div class="dept-name">Abarrotes y Despensa</div>
+                    <div class="dept-items-count" data-cat="abarrotes">Cargando...</div>
+                </a>
+
+            </div>
+
+        </main>
+
+        <!-- Barra de Navegación Inferior -->
+        <nav class="bottom-nav-bar">
+            <a href="PRINCIPAL.html" class="bottom-nav-item">
+                <svg viewBox="0 0 24 24"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+                <span>Inicio</span>
+            </a>
+            <a href="SECCIONES.html" class="bottom-nav-item active">
+                <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+                <span>Secciones</span>
+            </a>
+            <a href="FAVORITOS.html" class="bottom-nav-item">
+                <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                <span>Favoritos</span>
+            </a>
+            <a href="CARRITO.html" class="bottom-nav-item" id="btnBottomCart">
+                <svg viewBox="0 0 24 24"><circle cx="9" cy="21" r="1.5"></circle><circle cx="19" cy="21" r="1.5"></circle><path d="M2.5 2.5h3l2.4 12a2 2 0 0 0 2 1.6h9.6a2 2 0 0 0 2-1.6l1.8-8.5H6.2"></path></svg>
+                <span class="bottom-cart-badge" id="bottomCartBadge">0</span>
+                <span id="bottomCartText">$0.00</span>
+            </a>
+            <a href="CUENTA.html" class="bottom-nav-item">
+                <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                <span>Mi Cuenta</span>
+            </a>
+        </nav>
+    </div>
+
+    <script src="js/api.js?v=14"></script>
+    <script src="js/principal.js?v=18"></script>
+    <script>
+    (() => {
+        const normalizar = str => String(str || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim();
+        const categoriaInventario = producto => normalizar(
+            producto.cat || producto.categoryCode || producto.categoria || ""
+        ).replace(/[_-]+/g, " ").replace(/\s+/g, " ").trim();
+        const perteneceASeccion = (producto, aliases) => aliases.includes(categoriaInventario(producto));
+
+        // Definición de las secciones/categorías
+        const CONFIG_SECCIONES = [
+            {
+                key: "frutas",
+                titulo: "Frutas y Verduras",
+                icono: '<svg viewBox="0 0 24 24" style="width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;"><path d="M12 20.94c1.5 0 2.75-.41 3.75-1.22 1-.82 1.6-1.92 1.79-3.32.2-1.4-.07-2.73-.81-4-.74-1.26-1.84-2.19-3.3-2.8-.73-.31-1.35-.47-1.85-.47-.5 0-1.12.16-1.85.47-1.46.61-2.56 1.54-3.3 2.8-.74 1.27-1.01 2.6-.81 4 .19 1.4.79 2.5 1.79 3.32 1 .81 2.25 1.22 3.75 1.22z"></path><path d="M12 9V3c1.5 0 3 1.5 3 3"></path></svg>',
+                matches: p => perteneceASeccion(p, ["frutas", "fruta", "verduras", "verdura", "frutas y verduras"])
+            },
+            {
+                key: "lacteos",
+                titulo: "Lácteos y Huevos",
+                icono: '<svg viewBox="0 0 24 24" style="width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;"><path d="M8 2h8a2 2 0 0 1 2 2v2H6V4a2 2 0 0 1 2-2z"></path><path d="M6 6h12l1 16H5L6 6z"></path><path d="M10 11h4"></path></svg>',
+                matches: p => perteneceASeccion(p, ["lacteos", "lacteo", "huevos", "lacteos y huevos"])
+            },
+            {
+                key: "carnes",
+                titulo: "Carnicería y Pollo",
+                icono: '<svg viewBox="0 0 24 24" style="width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;"><path d="M15 11h.01"></path><path d="M11 15h.01"></path><path d="M16 16c2.5-2.5 2.5-6.5 0-9s-6.5-2.5-9 0c-2.2 2.2-2.5 5.7-.7 8.2l-3.6 3.6a1 1 0 0 0 0 1.4l1.8 1.8a1 1 0 0 0 1.4 0l3.6-3.6c2.5 1.8 6 1.5 8.2-.7z"></path></svg>',
+                matches: p => perteneceASeccion(p, ["carnes", "carne", "pollo", "carnes y pollo", "carniceria y pollo"])
+            },
+            {
+                key: "panaderia",
+                titulo: "Panadería Artesanal",
+                icono: '<svg viewBox="0 0 24 24" style="width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;"><path d="M4 11a8 8 0 0 1 16 0c0 4-3 7-8 7s-8-3-8-7z"></path><path d="M9 11v-1"></path><path d="M12 11v-2"></path><path d="M15 11v-1"></path></svg>',
+                matches: p => perteneceASeccion(p, ["panaderia", "pan", "panaderia artesanal"])
+            },
+            {
+                key: "abarrotes",
+                titulo: "Abarrotes y Despensa",
+                icono: '<svg viewBox="0 0 24 24" style="width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path><path d="M3 6h18"></path><path d="M16 10a4 4 0 0 1-8 0"></path></svg>',
+                matches: p => perteneceASeccion(p, ["abarrotes", "abarrote", "despensa", "abarrotes y despensa"])
+            },
+        ];
+
+        let terminoBusqueda = "";
+        let filtroCategoriaActual = "todas";
+
+        const heartIcon = '<svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>';
+        const addIcon = '<svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>';
+
+        const escaparHTML = value => String(value == null ? "" : value).replace(/[&<>"']/g, character => ({
+            "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+        })[character]);
+
+        function actualizarTarjetasDeSeccion() {
+            if (window.SF_Store && typeof SF_Store.inicializarCatalogoCompartido === "function") {
+                SF_Store.inicializarCatalogoCompartido();
+            }
+            const catalogo = window.SF_Store ? SF_Store.obtenerCatalogo() : [];
+            // Actualizar los contadores de las tarjetas de categorías
+            CONFIG_SECCIONES.forEach(sec => {
+                const totalSec = catalogo.filter(sec.matches).length;
+                document.querySelectorAll(`.dept-items-count[data-cat="${sec.key}"]`).forEach(el => {
+                    el.textContent = `${totalSec} producto${totalSec === 1 ? '' : 's'}`;
+                });
+            });
+
+            const busqueda = normalizar(terminoBusqueda);
+            document.querySelectorAll("#deptGrid .department-card").forEach(card => {
+                const nombre = normalizar(card.querySelector(".dept-name")?.textContent);
+                card.hidden = Boolean(busqueda && !nombre.includes(busqueda));
+            });
+
+        }
+
+        // Búsqueda en vivo
+        const searchInput = document.getElementById("searchDeptInput");
+        if (searchInput) {
+            searchInput.addEventListener("input", e => {
+                terminoBusqueda = e.target.value.toLowerCase().trim();
+                actualizarTarjetasDeSeccion();
+            });
+        }
+
+        // Inicialización y sincronización
+        async function inicializarSecciones() {
+            if (window.SF_Store && typeof SF_Store.sincronizarCatalogoMySQL === "function") {
+                try {
+                    await SF_Store.sincronizarCatalogoMySQL();
+                } catch(e) {
+                    console.warn("Aviso de sincronización MySQL:", e);
+                }
+            }
+            actualizarTarjetasDeSeccion();
+        }
+
+        window.actualizarTarjetasDeSeccion = actualizarTarjetasDeSeccion;
+
+        document.addEventListener("DOMContentLoaded", () => {
+            inicializarSecciones();
+        });
+
+        // Reaccionar a cambios en tiempo real desde el admin de inventario
+        window.addEventListener("storage", e => {
+            if (e.key === "sf_productos_catalogo") {
+                actualizarTarjetasDeSeccion();
+            }
+        });
+
+        window.addEventListener("sf:catalogo-actualizado", () => {
+            actualizarTarjetasDeSeccion();
+        });
+
+    })();
+    </script>
+    <script src="js/accessibility.js?v=22"></script>
+</body>
+</html>

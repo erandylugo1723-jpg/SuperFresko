@@ -1,0 +1,657 @@
+/* ==========================================================================
+   SÚPERFRESKO — Estilos de Alta Fidelidad para Secciones y Categorías
+   Alineado 100% a la Guía de Estilo Oficial v2.0
+   Colores: #434C0F (Verde Olivo), #CAD369 (Verde Lima), #F49227 (Naranja), #F8D90F (Amarillo)
+   ========================================================================== */
+
+/* 1. Encabezado de Cristal Esmerilado */
+.mobile-header {
+    background: rgba(255, 255, 255, 0.92) !important;
+    backdrop-filter: blur(16px) !important;
+    -webkit-backdrop-filter: blur(16px) !important;
+    border-bottom: 1px solid rgba(67, 76, 15, 0.12) !important;
+    box-shadow: 0 4px 20px rgba(67, 76, 15, 0.05) !important;
+}
+
+.mobile-sub-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 14px;
+}
+
+.back-btn {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 12px !important;
+    background: rgba(67, 76, 15, 0.07) !important;
+    border: 1px solid rgba(67, 76, 15, 0.12) !important;
+    color: var(--verde-primario, #434C0F) !important;
+    text-decoration: none;
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+.back-btn svg {
+    width: 20px;
+    height: 20px;
+    stroke: currentColor;
+    stroke-width: 2.2;
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.back-btn:hover {
+    background: var(--verde-primario, #434C0F) !important;
+    color: #FFFFFF !important;
+    border-color: var(--verde-primario, #434C0F) !important;
+    transform: translateX(-2px);
+    box-shadow: 0 4px 12px rgba(67, 76, 15, 0.2);
+}
+
+.header-title-center {
+    font-size: 1.15rem !important;
+    font-weight: 800 !important;
+    color: var(--verde-primario, #434C0F) !important;
+    letter-spacing: -0.3px;
+    margin: 0;
+}
+
+/* 2. Buscador de Sección */
+.mobile-search-row {
+    padding: 0 14px 12px;
+}
+
+.mobile-search-box {
+    display: flex;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.95) !important;
+    border: 1.5px solid rgba(67, 76, 15, 0.14) !important;
+    border-radius: 12px !important;
+    padding: 8px 12px;
+    box-shadow: 0 2px 8px rgba(67, 76, 15, 0.04) !important;
+    transition: all 0.2s ease !important;
+}
+
+.mobile-search-box:focus-within {
+    border-color: var(--verde-primario, #434C0F) !important;
+    box-shadow: 0 0 0 3px rgba(202, 211, 105, 0.40) !important;
+    background: #FFFFFF !important;
+}
+
+.mobile-search-box .search-icon {
+    width: 18px;
+    height: 18px;
+    color: #5D6640;
+    margin-right: 8px;
+    flex-shrink: 0;
+}
+
+.mobile-search-input {
+    border: none;
+    background: transparent;
+    outline: none;
+    width: 100%;
+    font-size: 0.9rem;
+    font-family: inherit;
+    color: #1E2305;
+}
+
+.mobile-search-input::placeholder {
+    color: #8C966E;
+    font-weight: 500;
+}
+
+/* 3. Rejilla y Tarjetas de Pasillo / Departamento (SECCIONES.html) */
+.departments-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 14px !important;
+    width: 100% !important;
+    margin-bottom: 24px !important;
+}
+
+@media (min-width: 650px) {
+    .departments-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+        gap: 16px !important;
+    }
+}
+
+@media (min-width: 1025px) {
+    .departments-grid {
+        grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
+        gap: 16px !important;
+    }
+}
+
+.department-card {
+    position: relative !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+    text-decoration: none !important;
+    padding: 20px 12px !important;
+    min-height: 165px !important;
+    border-radius: 16px !important;
+    background: rgba(255, 255, 255, 0.90) !important;
+    backdrop-filter: blur(12px) !important;
+    -webkit-backdrop-filter: blur(12px) !important;
+    border: 1px solid rgba(67, 76, 15, 0.12) !important;
+    box-shadow: 0 6px 20px rgba(67, 76, 15, 0.06) !important;
+    transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1) !important;
+    overflow: hidden;
+}
+
+.department-card:hover {
+    transform: translateY(-4px) !important;
+    border-color: var(--verde-lima, #CAD369) !important;
+    box-shadow: 0 14px 34px rgba(67, 76, 15, 0.13) !important;
+    background: rgba(255, 255, 255, 0.98) !important;
+}
+
+.department-card:active {
+    transform: scale(0.98) !important;
+}
+
+/* Tarjeta especial de Ofertas */
+.department-card.department-card-ofertas {
+    border-color: rgba(244, 146, 39, 0.35) !important;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.95) 0%, rgba(244, 146, 39, 0.06) 100%) !important;
+}
+
+.department-card.department-card-ofertas:hover {
+    border-color: var(--naranja, #F49227) !important;
+    box-shadow: 0 14px 34px rgba(244, 146, 39, 0.18) !important;
+}
+
+.dept-badge-corner {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: var(--naranja, #F49227);
+    color: #FFFFFF;
+    font-size: 0.7rem;
+    font-weight: 800;
+    padding: 3px 7px;
+    border-radius: 6px;
+    box-shadow: 0 2px 6px rgba(244, 146, 39, 0.35);
+    letter-spacing: 0.4px;
+}
+
+/* Círculo de Icono */
+.dept-icon-circle {
+    display: grid !important;
+    place-items: center !important;
+    width: 60px !important;
+    height: 60px !important;
+    border-radius: 50% !important;
+    margin-bottom: 10px !important;
+    background: linear-gradient(135deg, rgba(202, 211, 105, 0.32) 0%, rgba(67, 76, 15, 0.07) 100%) !important;
+    border: 1.5px solid rgba(202, 211, 105, 0.45) !important;
+    color: var(--verde-primario, #434C0F) !important;
+    transition: transform 0.25s ease, border-color 0.25s ease !important;
+}
+
+.department-card:hover .dept-icon-circle {
+    transform: scale(1.08) !important;
+    border-color: var(--verde-lima, #CAD369) !important;
+    box-shadow: 0 4px 14px rgba(202, 211, 105, 0.35);
+}
+
+.dept-icon-circle-ofertas {
+    background: linear-gradient(135deg, rgba(244, 146, 39, 0.25) 0%, rgba(248, 217, 15, 0.2) 100%) !important;
+    border-color: rgba(244, 146, 39, 0.45) !important;
+    color: var(--naranja, #F49227) !important;
+}
+
+.dept-name {
+    font-size: 0.95rem !important;
+    font-weight: 800 !important;
+    color: #1E2305 !important;
+    margin-bottom: 6px !important;
+    line-height: 1.25 !important;
+}
+
+.dept-items-count {
+    display: inline-block !important;
+    font-size: 0.74rem !important;
+    font-weight: 700 !important;
+    color: #5D6640 !important;
+    background: rgba(67, 76, 15, 0.06) !important;
+    padding: 3px 10px !important;
+    border-radius: 20px !important;
+    transition: all 0.2s ease !important;
+}
+
+.department-card:hover .dept-items-count {
+    background: rgba(67, 76, 15, 0.12) !important;
+    color: #1E2305 !important;
+}
+
+/* 4. Chips de Filtro por Departamento */
+.categories-scroll-row {
+    display: flex !important;
+    gap: 8px !important;
+    overflow-x: auto !important;
+    padding: 4px 2px 8px !important;
+    margin-bottom: 16px !important;
+    scrollbar-width: none;
+}
+
+.categories-scroll-row::-webkit-scrollbar {
+    display: none;
+}
+
+.category-chip {
+    flex-shrink: 0 !important;
+    background: rgba(255, 255, 255, 0.88) !important;
+    border: 1px solid rgba(67, 76, 15, 0.14) !important;
+    border-radius: 9999px !important;
+    padding: 7px 16px !important;
+    font-size: 0.82rem !important;
+    font-weight: 700 !important;
+    color: #5D6640 !important;
+    cursor: pointer !important;
+    transition: all 0.2s ease !important;
+}
+
+.category-chip:hover {
+    border-color: var(--verde-lima, #CAD369) !important;
+    color: #1E2305 !important;
+    background: #FFFFFF !important;
+}
+
+.category-chip.active {
+    background: linear-gradient(135deg, #434C0F 0%, #30370A 100%) !important;
+    color: #FFFFFF !important;
+    border-color: #434C0F !important;
+    box-shadow: 0 4px 14px rgba(67, 76, 15, 0.25) !important;
+}
+
+.category-chip.chip-ofertas {
+    border-color: rgba(244, 146, 39, 0.4) !important;
+    color: var(--naranja, #F49227) !important;
+}
+
+.category-chip.chip-ofertas.active {
+    background: linear-gradient(135deg, #F49227 0%, #D97706 100%) !important;
+    border-color: #F49227 !important;
+    color: #FFFFFF !important;
+}
+
+/* 5. Hero Banner Elegante de Categoría (CATEGORIA.html) */
+.category-hero-card {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: linear-gradient(135deg, rgba(202, 211, 105, 0.20) 0%, rgba(255, 255, 255, 0.94) 100%) !important;
+    backdrop-filter: blur(12px) !important;
+    -webkit-backdrop-filter: blur(12px) !important;
+    border: 1px solid rgba(67, 76, 15, 0.14) !important;
+    border-radius: 16px !important;
+    padding: 18px 16px !important;
+    margin-bottom: 18px !important;
+    box-shadow: 0 8px 24px rgba(67, 76, 15, 0.06) !important;
+}
+
+.category-hero-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 14px;
+    background: #FFFFFF;
+    display: grid;
+    place-items: center;
+    color: var(--verde-primario, #434C0F);
+    box-shadow: 0 4px 12px rgba(67, 76, 15, 0.1);
+    flex-shrink: 0;
+}
+
+.category-hero-icon svg {
+    width: 28px;
+    height: 28px;
+    stroke: currentColor;
+    stroke-width: 2;
+    fill: none;
+}
+
+.category-hero-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.category-hero-tag {
+    display: inline-block;
+    font-size: 0.68rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    color: var(--verde-primario, #434C0F);
+    background: rgba(67, 76, 15, 0.08);
+    padding: 2px 8px;
+    border-radius: 12px;
+    margin-bottom: 4px;
+}
+
+.category-hero-title {
+    font-size: 1.25rem !important;
+    font-weight: 800 !important;
+    color: var(--verde-primario, #434C0F) !important;
+    margin: 0 0 4px 0 !important;
+    line-height: 1.2 !important;
+}
+
+.category-hero-desc {
+    font-size: 0.82rem !important;
+    color: #5D6640 !important;
+    margin: 0 !important;
+    line-height: 1.4 !important;
+}
+
+.category-hero-badge {
+    align-self: flex-start;
+    background: var(--verde-primario, #434C0F);
+    color: #FFFFFF;
+    font-size: 0.74rem;
+    font-weight: 800;
+    padding: 4px 10px;
+    border-radius: 20px;
+    white-space: nowrap;
+    box-shadow: 0 2px 8px rgba(67, 76, 15, 0.2);
+}
+
+/* 6. Tarjetas de Producto en Secciones y Categorías */
+.mobile-product-card {
+    background: rgba(255, 255, 255, 0.92) !important;
+    backdrop-filter: blur(12px) !important;
+    -webkit-backdrop-filter: blur(12px) !important;
+    border: 1px solid rgba(67, 76, 15, 0.12) !important;
+    border-radius: 14px !important;
+    box-shadow: 0 4px 16px rgba(67, 76, 15, 0.06) !important;
+    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+.mobile-product-card:hover {
+    border-color: var(--verde-lima, #CAD369) !important;
+    box-shadow: 0 10px 28px rgba(67, 76, 15, 0.12) !important;
+    transform: translateY(-2px) !important;
+}
+
+.mobile-discount-tag {
+    background: var(--naranja, #F49227) !important;
+    color: #FFFFFF !important;
+    font-weight: 800 !important;
+    border-radius: 6px !important;
+    box-shadow: 0 2px 6px rgba(244, 146, 39, 0.35) !important;
+}
+
+.product-guarantee-tag {
+    background: rgba(32, 184, 75, 0.10) !important;
+    color: #03543F !important;
+    font-weight: 700 !important;
+    border-radius: 6px !important;
+}
+
+.mobile-current-price {
+    color: var(--verde-primario, #434C0F) !important;
+    font-size: 1.15rem !important;
+    font-weight: 900 !important;
+}
+
+.btn-mobile-add {
+    border: 1.5px solid rgba(67, 76, 15, 0.18) !important;
+    background: rgba(255, 255, 255, 0.92) !important;
+    color: var(--verde-primario, #434C0F) !important;
+    font-weight: 700 !important;
+    border-radius: 10px !important;
+    transition: all 0.2s ease !important;
+}
+
+.btn-mobile-add:hover:not(:disabled) {
+    background: var(--verde-primario, #434C0F) !important;
+    color: #FFFFFF !important;
+    border-color: var(--verde-primario, #434C0F) !important;
+    box-shadow: 0 4px 12px rgba(67, 76, 15, 0.25) !important;
+}
+
+.btn-mobile-add:disabled {
+    border-color: #d1d5db !important;
+    background: #e5e7eb !important;
+    color: #6b7280 !important;
+    opacity: 1 !important;
+    cursor: not-allowed !important;
+    box-shadow: none !important;
+}
+
+
+/* ==========================================================================
+   DISEÑO UNIVERSAL SÚPERFRESKO PARA TODAS LAS PANTALLAS CLIENTE
+   Alineado al Sistema de Diseño Oficial:
+   #434C0F (Verde Olivo), #CAD369 (Verde Lima), #F49227 (Naranja), #F8D90F (Amarillo), #F9FAF5 (Fondo marfil)
+   ========================================================================== */
+
+/* Fondo de Página y Viewport */
+body, .app-viewport {
+    background-color: #F9FAF5 !important;
+    color: #1E2305 !important;
+}
+
+/* Encabezados Esmerilados Universales */
+.mobile-header {
+    background: rgba(255, 255, 255, 0.92) !important;
+    backdrop-filter: blur(16px) !important;
+    -webkit-backdrop-filter: blur(16px) !important;
+    border-bottom: 1px solid rgba(67, 76, 15, 0.12) !important;
+    box-shadow: 0 4px 20px rgba(67, 76, 15, 0.05) !important;
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 100 !important;
+}
+
+.header-title-center {
+    font-size: 1.12rem !important;
+    font-weight: 800 !important;
+    color: var(--verde-primario, #434C0F) !important;
+    letter-spacing: -0.2px !important;
+}
+
+/* Botones Volver Esmerilados con Microinteracción */
+.back-btn {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 40px !important;
+    height: 40px !important;
+    border-radius: 12px !important;
+    background: rgba(67, 76, 15, 0.07) !important;
+    border: 1px solid rgba(67, 76, 15, 0.14) !important;
+    color: var(--verde-primario, #434C0F) !important;
+    text-decoration: none !important;
+    transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+.back-btn:hover {
+    background: var(--verde-primario, #434C0F) !important;
+    color: #FFFFFF !important;
+    transform: scale(1.05) !important;
+    box-shadow: 0 4px 14px rgba(67, 76, 15, 0.25) !important;
+}
+
+/* Barra de Navegación Inferior Flotante de Cristal */
+.bottom-nav-bar {
+    background: rgba(255, 255, 255, 0.94) !important;
+    backdrop-filter: blur(16px) !important;
+    -webkit-backdrop-filter: blur(16px) !important;
+    border-top: 1px solid rgba(67, 76, 15, 0.12) !important;
+    box-shadow: 0 -4px 20px rgba(67, 76, 15, 0.06) !important;
+}
+
+.bottom-nav-item {
+    color: #5D6640 !important;
+    transition: all 0.2s ease !important;
+}
+
+.bottom-nav-item.active {
+    color: var(--verde-primario, #434C0F) !important;
+    font-weight: 800 !important;
+}
+
+.bottom-nav-item.active svg {
+    stroke: var(--verde-primario, #434C0F) !important;
+    transform: translateY(-2px);
+}
+
+.bottom-cart-badge {
+    background: var(--naranja, #F49227) !important;
+    color: #FFFFFF !important;
+    font-weight: 800 !important;
+    box-shadow: 0 2px 6px rgba(244, 146, 39, 0.4) !important;
+}
+
+/* Tarjetas de Contenedores y Módulos en Cristal */
+.cart-item-card,
+.checkout-step-card,
+.order-history-card,
+.order-card,
+.profile-card,
+.profile-links-group,
+.club-hero-card,
+.club-benefit-card,
+.quejas-card,
+.chat-ticket-box,
+.order-summary-card {
+    background: rgba(255, 255, 255, 0.94) !important;
+    backdrop-filter: blur(14px) !important;
+    -webkit-backdrop-filter: blur(14px) !important;
+    border: 1.5px solid rgba(67, 76, 15, 0.12) !important;
+    border-radius: 18px !important;
+    box-shadow: 0 6px 20px rgba(67, 76, 15, 0.05) !important;
+    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+/* Botones de Acción Primarios y Secundarios */
+.btn-modal-primary,
+.btn-checkout-cta,
+.btn-order-action,
+.mobile-hero-cta {
+    background: linear-gradient(135deg, #434C0F 0%, #2A3008 100%) !important;
+    color: #FFFFFF !important;
+    border: 1px solid #CAD369 !important;
+    border-radius: 14px !important;
+    font-weight: 800 !important;
+    box-shadow: 0 4px 14px rgba(67, 76, 15, 0.28) !important;
+    transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+.btn-modal-primary:hover,
+.btn-checkout-cta:hover,
+.btn-order-action:hover,
+.mobile-hero-cta:hover {
+    background: linear-gradient(135deg, #4E5912 0%, #363E0A 100%) !important;
+    transform: translateY(-2px) !important;
+    box-shadow: 0 8px 22px rgba(67, 76, 15, 0.38) !important;
+}
+
+.btn-modal-outline {
+    background: #FFFFFF !important;
+    border: 1.5px solid rgba(67, 76, 15, 0.22) !important;
+    color: var(--verde-primario, #434C0F) !important;
+    border-radius: 14px !important;
+    font-weight: 700 !important;
+    transition: all 0.2s ease !important;
+}
+
+.btn-modal-outline:hover {
+    background: rgba(67, 76, 15, 0.06) !important;
+    border-color: var(--verde-primario, #434C0F) !important;
+}
+
+/* Buscadores e Inputs */
+.mobile-search-box {
+    background: rgba(255, 255, 255, 0.94) !important;
+    backdrop-filter: blur(12px) !important;
+    -webkit-backdrop-filter: blur(12px) !important;
+    border: 1.5px solid rgba(67, 76, 15, 0.16) !important;
+    border-radius: 14px !important;
+    box-shadow: 0 4px 14px rgba(67, 76, 15, 0.05) !important;
+    transition: all 0.22s ease !important;
+}
+
+.mobile-search-box:focus-within {
+    border-color: var(--verde-primario, #434C0F) !important;
+    box-shadow: 0 0 0 3px rgba(202, 211, 105, 0.45) !important;
+}
+
+/* Tarjetas de Producto y Botón Agregar */
+.mobile-product-card {
+    background: rgba(255, 255, 255, 0.94) !important;
+    backdrop-filter: blur(12px) !important;
+    -webkit-backdrop-filter: blur(12px) !important;
+    border: 1.5px solid rgba(67, 76, 15, 0.12) !important;
+    border-radius: 16px !important;
+    box-shadow: 0 6px 18px rgba(67, 76, 15, 0.05) !important;
+    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+.mobile-product-card:hover {
+    border-color: var(--verde-lima, #CAD369) !important;
+    transform: translateY(-3px) !important;
+    box-shadow: 0 10px 24px rgba(67, 76, 15, 0.12) !important;
+}
+
+.btn-mobile-add {
+    background: linear-gradient(135deg, #434C0F 0%, #2E3508 100%) !important;
+    color: #FFFFFF !important;
+    border: 1px solid #CAD369 !important;
+    border-radius: 12px !important;
+    font-weight: 800 !important;
+    box-shadow: 0 4px 12px rgba(67, 76, 15, 0.22) !important;
+    transition: all 0.2s ease !important;
+}
+
+.btn-mobile-add:hover {
+    background: linear-gradient(135deg, #4F5A13 0%, #373F0A 100%) !important;
+    transform: translateY(-2px) !important;
+    box-shadow: 0 6px 16px rgba(67, 76, 15, 0.32) !important;
+}
+
+.fav-badge-btn {
+    border-radius: 50% !important;
+    background: rgba(255, 255, 255, 0.9) !important;
+    border: 1px solid rgba(67, 76, 15, 0.14) !important;
+    box-shadow: 0 2px 8px rgba(67, 76, 15, 0.08) !important;
+    transition: all 0.2s ease !important;
+}
+
+.fav-badge-btn:hover {
+    transform: scale(1.1) !important;
+    border-color: var(--naranja, #F49227) !important;
+}
+
+.fav-badge-btn.active {
+    background: #FFF1E3 !important;
+    border-color: var(--naranja, #F49227) !important;
+    color: var(--naranja, #F49227) !important;
+}
+
+/* Badges de Estado y Tags */
+.mobile-discount-tag {
+    background: linear-gradient(135deg, #F49227 0%, #E07D14 100%) !important;
+    color: #FFFFFF !important;
+    font-weight: 900 !important;
+    border-radius: 8px !important;
+    box-shadow: 0 2px 8px rgba(244, 146, 39, 0.35) !important;
+}
+
+.product-guarantee-tag {
+    background: rgba(202, 211, 105, 0.22) !important;
+    border: 1px solid rgba(202, 211, 105, 0.45) !important;
+    color: var(--verde-primario, #434C0F) !important;
+    border-radius: 8px !important;
+    font-weight: 700 !important;
+}

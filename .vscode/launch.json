@@ -1,0 +1,26 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Iniciar Tienda SúperFresko (Python + MySQL)",
+            "type": "python",
+            "request": "launch",
+            "program": "${workspaceFolder}/backend/server.py",
+            "console": "integratedTerminal"
+        },
+        {
+            "name": "Abrir en Navegador (localhost:5000)",
+            "type": "edge",
+            "request": "launch",
+            "url": "http://localhost:5000/PRINCIPAL.html",
+            "webRoot": "${workspaceFolder}"
+        },
+        {
+            "name": "Abrir en Navegador Integrado",
+            "type": "editor-browser",
+            "request": "launch",
+            "url": "http://localhost:5000/PRINCIPAL.html",
+            "webRoot": "${workspaceFolder}"
+        }
+    ]
+}

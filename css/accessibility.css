@@ -1,0 +1,841 @@
+/* ============================================================
+   SÚPERFRESKO — CSS de Accesibilidad y Adaptabilidad Universal
+   Cumple con WCAG 2.1 Niveles AA y AAA
+   Adaptado para discapacidades:
+   - Visuales (Ceguera, Baja visión, Daltonismo, Presbicia)
+   - Motrices (Temblor, Movilidad reducida, Teclado)
+   - Cognitivas / Mentales (TDAH, Dislexia, Memoria, Comprensión)
+   ============================================================ */
+
+/* ── 1. Skip Link (Navegación accesible por teclado) ── */
+.skip-link {
+    position: fixed;
+    top: -100px;
+    left: 12px;
+    background: #CAD369;
+    color: #FFFFFF !important;
+    padding: 10px 18px;
+    border-radius: 0 0 10px 10px;
+    font-weight: 800;
+    font-size: 0.95rem;
+    z-index: 999999;
+    text-decoration: none;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+    transition: top 0.2s ease-in-out;
+}
+.skip-link:focus {
+    top: 0;
+    outline: 3px solid #FFD700;
+    outline-offset: 2px;
+}
+
+/* ── 2. Elementos Solo para Lectores de Pantalla ── */
+.sr-only {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    padding: 0 !important;
+    margin: -1px !important;
+    overflow: hidden !important;
+    clip: rect(0, 0, 0, 0) !important;
+    white-space: nowrap !important;
+    border: 0 !important;
+}
+
+/* ── 3. Foco Visible Universal de Alto Contraste ── */
+:focus-visible {
+    outline: 3px solid #434C0F !important;
+    outline-offset: 3px !important;
+    border-radius: 4px;
+}
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid #434C0F !important;
+    outline-offset: 2px !important;
+}
+
+/* ── 4. Áreas Táctiles Mínimas para Botones Principales (WCAG 2.5.5) ── */
+.btn-modal-primary,
+.btn-modal-outline,
+.btn-checkout-cta,
+.btn-order-action,
+.mobile-hero-cta,
+.profile-nav-link,
+.bottom-nav-item,
+.back-btn,
+.sheet-btn,
+.btn-sencillo:not(.btn-sm) {
+    min-height: 44px;
+}
+
+/* Blindar botones compactos de tarjetas y tablas para que JAMÁS se desfasen */
+.fav-badge-btn {
+    width: 44px !important;
+    height: 44px !important;
+    min-width: 44px !important;
+    min-height: 44px !important;
+    max-width: 44px !important;
+    max-height: 44px !important;
+    padding: 0 !important;
+    box-sizing: border-box !important;
+}
+
+.qty-btn {
+    width: 44px !important;
+    height: 44px !important;
+    min-width: 44px !important;
+    min-height: 44px !important;
+    max-width: 44px !important;
+    max-height: 44px !important;
+    padding: 0 !important;
+    box-sizing: border-box !important;
+}
+
+.modal-close-btn {
+    width: 44px !important;
+    height: 44px !important;
+    min-width: 44px !important;
+    min-height: 44px !important;
+    max-width: 44px !important;
+    max-height: 44px !important;
+    padding: 0 !important;
+    box-sizing: border-box !important;
+}
+
+.btn-sm {
+    min-height: 44px !important;
+    min-width: 44px !important;
+    padding: 4px 10px !important;
+}
+
+.btn-mobile-add {
+    min-height: 44px;
+    height: auto;
+    box-sizing: border-box;
+}
+
+@media (pointer: coarse) {
+    .fav-badge-btn {
+        width: 44px !important;
+        height: 44px !important;
+        min-width: 44px !important;
+        min-height: 44px !important;
+        max-width: 44px !important;
+        max-height: 44px !important;
+    }
+}
+
+/* ── 5. Botón Flotante de Accesibilidad — SúperFresko ── */
+.a11y-floating-trigger {
+    position: fixed;
+    bottom: calc(75px + env(safe-area-inset-bottom, 0px));
+    left: max(14px, calc(50% - 220px + 14px));
+    z-index: 2500;
+    background: linear-gradient(135deg, #434C0F 0%, #2A3008 100%);
+    color: #FFFFFF;
+    border: 2px solid #CAD369;
+    border-radius: 50px;
+    padding: 9px 16px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    box-shadow: 0 8px 24px rgba(67, 76, 15, 0.35);
+    font-size: 0.82rem;
+    font-weight: 800;
+    font-family: inherit;
+    transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease, background 0.2s;
+}
+.a11y-floating-trigger:hover {
+    background: linear-gradient(135deg, #4E5912 0%, #363E0A 100%);
+    transform: scale(1.06);
+    box-shadow: 0 10px 28px rgba(67, 76, 15, 0.45);
+}
+.a11y-floating-trigger:active {
+    transform: scale(0.96);
+}
+.a11y-floating-trigger svg {
+    width: 20px;
+    height: 20px;
+    fill: currentColor;
+    flex-shrink: 0;
+}
+@media (max-width: 600px) {
+    .a11y-floating-trigger {
+        bottom: calc(72px + env(safe-area-inset-bottom, 0px));
+        left: 14px;
+        width: 46px;
+        height: 46px;
+        padding: 0;
+        border-radius: 50%;
+        justify-content: center;
+    }
+    .a11y-btn-text {
+        display: none;
+    }
+}
+
+body.admin-page .a11y-floating-trigger,
+.admin-navbar ~ main .a11y-floating-trigger,
+.admin-main-container ~ .a11y-floating-trigger {
+    bottom: 22px;
+    left: 22px;
+    right: auto;
+}
+
+/* ── 6. Modal / Panel Emergente de Accesibilidad — SúperFresko Glassmorphism ── */
+.a11y-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(27, 32, 8, 0.65);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    z-index: 100000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: clamp(12px, 3vw, 24px);
+    animation: a11yFadeIn 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+@keyframes a11yFadeIn {
+    from { opacity: 0; transform: scale(0.98); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+.a11y-modal-card {
+    background: #F9FAF5;
+    color: #434C0F;
+    width: 100%;
+    max-width: 560px;
+    max-height: 90vh;
+    max-height: min(90dvh, 820px);
+    border-radius: 24px;
+    box-shadow: 0 28px 80px rgba(27, 32, 8, 0.38), 0 4px 16px rgba(67, 76, 15, 0.12);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1.5px solid rgba(202, 211, 105, 0.55);
+}
+
+.a11y-modal-header {
+    background: linear-gradient(135deg, rgba(202, 211, 105, 0.28) 0%, rgba(255, 255, 255, 0.96) 100%);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    color: #434C0F;
+    padding: 18px 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    border-bottom: 1px solid rgba(67, 76, 15, 0.14);
+}
+.a11y-header-title-wrap {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 0;
+}
+.a11y-header-icon {
+    width: 36px;
+    height: 36px;
+    padding: 7px;
+    background: #434C0F;
+    fill: #FFFFFF;
+    color: #FFFFFF;
+    border-radius: 12px;
+    flex-shrink: 0;
+    box-shadow: 0 4px 12px rgba(67, 76, 15, 0.25);
+}
+.a11y-title {
+    font-size: clamp(1.08rem, 3vw, 1.25rem);
+    font-weight: 800;
+    margin: 0;
+    color: #434C0F;
+    line-height: 1.25;
+}
+.a11y-subtitle {
+    font-size: 0.78rem;
+    color: #5D6640;
+    margin: 2px 0 0 0;
+    line-height: 1.4;
+    font-weight: 500;
+}
+.a11y-close-btn {
+    background: rgba(67, 76, 15, 0.08);
+    border: 1px solid rgba(67, 76, 15, 0.16);
+    color: #434C0F;
+    cursor: pointer;
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: all 0.2s ease;
+}
+.a11y-close-btn:hover {
+    background: #434C0F;
+    color: #FFFFFF;
+    transform: rotate(90deg);
+}
+.a11y-close-btn svg {
+    width: 18px;
+    height: 18px;
+    stroke: currentColor;
+    stroke-width: 2.4;
+}
+
+.a11y-modal-body {
+    padding: 18px 20px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    overscroll-behavior: contain;
+    background: #F9FAF5;
+}
+
+.a11y-section-title {
+    font-size: 0.77rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #434C0F;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 6px;
+    border-bottom: 1px solid rgba(67, 76, 15, 0.12);
+    padding: 6px 2px 8px;
+}
+.a11y-section-title svg {
+    width: 24px;
+    height: 24px;
+    padding: 4px;
+    stroke: #434C0F;
+    fill: none;
+    stroke-width: 2.2;
+    background: rgba(202, 211, 105, 0.32);
+    border-radius: 8px;
+}
+
+.a11y-option-group {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 14px 16px;
+    background: #FFFFFF;
+    border: 1.5px solid rgba(67, 76, 15, 0.12);
+    border-radius: 16px;
+    box-shadow: 0 4px 14px rgba(67, 76, 15, 0.04);
+    transition: all 0.2s ease;
+}
+.a11y-option-group:hover {
+    border-color: #CAD369;
+    box-shadow: 0 6px 18px rgba(67, 76, 15, 0.08);
+    transform: translateY(-1px);
+}
+.a11y-option-group.voice-group {
+    background: linear-gradient(135deg, rgba(202, 211, 105, 0.22) 0%, rgba(255, 255, 255, 0.96) 100%);
+    border: 1.5px solid rgba(202, 211, 105, 0.6);
+    border-radius: 18px;
+    padding: 16px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    box-shadow: 0 4px 16px rgba(67, 76, 15, 0.06);
+}
+.a11y-option-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    flex: 1;
+    min-width: 0;
+}
+.a11y-option-name {
+    font-size: 0.92rem;
+    font-weight: 800;
+    color: #1E2305;
+    line-height: 1.35;
+}
+.a11y-option-desc {
+    font-size: 0.78rem;
+    color: #5D6640;
+    line-height: 1.45;
+}
+
+/* Switches accesibles con colores SúperFresko */
+.a11y-switch {
+    position: relative;
+    display: inline-block;
+    width: 52px;
+    height: 32px;
+    flex-shrink: 0;
+}
+.a11y-switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+.a11y-slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-color: #DDE2CB;
+    border-radius: 32px;
+    transition: 0.25s;
+    border: 2px solid #ABB393;
+}
+.a11y-slider:before {
+    position: absolute;
+    content: "";
+    height: 20px;
+    width: 20px;
+    left: 4px;
+    bottom: 4px;
+    background-color: #FFFFFF;
+    border-radius: 50%;
+    transition: 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.22);
+}
+.a11y-switch input:checked + .a11y-slider {
+    background-color: #434C0F;
+    border-color: #2F3609;
+}
+.a11y-switch input:checked + .a11y-slider:before {
+    transform: translateX(20px);
+    background-color: #FFFFFF;
+}
+.a11y-switch input:focus-visible + .a11y-slider {
+    outline: 3px solid #434C0F;
+    outline-offset: 2px;
+}
+
+/* Segmented Control (Tamaño de texto) */
+.a11y-segmented-control {
+    display: flex;
+    gap: 6px;
+    background: rgba(67, 76, 15, 0.08);
+    padding: 5px;
+    border-radius: 14px;
+    border: 1px solid rgba(67, 76, 15, 0.14);
+    width: 100%;
+    box-sizing: border-box;
+}
+.a11y-option-group:has(.a11y-segmented-control) {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 12px;
+}
+.a11y-segment-btn {
+    flex: 1;
+    text-align: center;
+    border: none;
+    background: transparent;
+    min-width: 0;
+    min-height: 42px;
+    padding: 8px 6px;
+    border-radius: 10px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: #434C0F;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+}
+.a11y-segment-btn:hover {
+    background: rgba(67, 76, 15, 0.08);
+}
+.a11y-segment-btn.activo {
+    background: #434C0F !important;
+    color: #FFFFFF !important;
+    font-weight: 800 !important;
+    box-shadow: 0 3px 10px rgba(67, 76, 15, 0.25) !important;
+}
+
+/* Botones de acción TTS */
+.a11y-tts-controls {
+    display: flex;
+    gap: 10px;
+}
+.a11y-btn-action {
+    background: linear-gradient(135deg, #434C0F 0%, #2A3008 100%);
+    color: #FFFFFF;
+    border: 1px solid #CAD369;
+    border-radius: 12px;
+    min-height: 44px;
+    padding: 10px 16px;
+    font-size: 0.82rem;
+    font-weight: 800;
+    font-family: inherit;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(67, 76, 15, 0.25);
+    transition: all 0.2s ease;
+}
+.a11y-btn-action:hover {
+    background: linear-gradient(135deg, #4E5912 0%, #353D0A 100%);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(67, 76, 15, 0.35);
+}
+.a11y-btn-action.secondary {
+    background: #FFFFFF;
+    color: #434C0F;
+    border: 1.5px solid rgba(67, 76, 15, 0.2);
+    box-shadow: none;
+}
+.a11y-btn-action.secondary:hover {
+    background: rgba(67, 76, 15, 0.06);
+    border-color: #434C0F;
+}
+.a11y-btn-action svg {
+    width: 16px;
+    height: 16px;
+    fill: currentColor;
+    stroke: currentColor;
+}
+
+/* Footer del Modal */
+.a11y-modal-footer {
+    padding: 16px 22px;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(14px);
+    border-top: 1px solid rgba(67, 76, 15, 0.12);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+.a11y-btn-reset {
+    background: #FFFFFF;
+    border: 1.5px solid rgba(67, 76, 15, 0.22);
+    color: #5D6640;
+    border-radius: 12px;
+    min-height: 44px;
+    padding: 10px 16px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+.a11y-btn-reset:hover {
+    background: rgba(67, 76, 15, 0.06);
+    color: #434C0F;
+    border-color: #434C0F;
+}
+.a11y-btn-save {
+    background: linear-gradient(135deg, #434C0F 0%, #2A3008 100%);
+    color: #FFFFFF;
+    border: 1px solid #CAD369;
+    border-radius: 12px;
+    min-height: 44px;
+    padding: 10px 24px;
+    font-size: 0.88rem;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(67, 76, 15, 0.28);
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.a11y-btn-save:hover {
+    background: linear-gradient(135deg, #4E5912 0%, #353D0A 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(67, 76, 15, 0.38);
+}
+
+@media (max-width: 480px) {
+    .a11y-modal-backdrop {
+        padding: 8px;
+    }
+    .a11y-modal-card {
+        max-height: 92vh;
+        max-height: 92dvh;
+        border-radius: 20px;
+    }
+    .a11y-modal-header {
+        padding: 14px 16px;
+    }
+    .a11y-header-icon {
+        width: 32px;
+        height: 32px;
+        padding: 6px;
+    }
+    .a11y-modal-body {
+        padding: 14px;
+        gap: 10px;
+    }
+    .a11y-option-group {
+        padding: 12px 14px;
+    }
+    .a11y-modal-footer {
+        padding: 12px 16px;
+        flex-direction: column-reverse;
+        gap: 8px;
+    }
+    .a11y-btn-reset, .a11y-btn-save {
+        width: 100%;
+        text-align: center;
+        justify-content: center;
+    }
+}
+
+/* ── 7. Clases Dinámicas Aplicadas al Documento ── */
+
+/* A. Tamaño de Texto (Baja visión / Presbicia) */
+html.a11y-text-lg {
+    font-size: 118% !important;
+}
+html.a11y-text-xl {
+    font-size: 138% !important;
+}
+
+/* B. Alto Contraste (Ceguera parcial / Contraste visual) */
+html.a11y-high-contrast {
+    filter: none !important;
+}
+html.a11y-high-contrast body {
+    background: #000000 !important;
+    color: #FFFFFF !important;
+}
+html.a11y-high-contrast .app-viewport,
+html.a11y-high-contrast .app-content,
+html.a11y-high-contrast .admin-main-container,
+html.a11y-high-contrast .admin-navbar,
+html.a11y-high-contrast .card-simple,
+html.a11y-high-contrast .order-history-card,
+html.a11y-high-contrast .checkout-step-card,
+html.a11y-high-contrast .profile-links-group,
+html.a11y-high-contrast .modal-box,
+html.a11y-high-contrast .modal-popup-sheet,
+html.a11y-high-contrast .kpi-box {
+    background: #0D0D0D !important;
+    color: #FFFFFF !important;
+    border: 2px solid #00FF66 !important;
+    box-shadow: none !important;
+}
+html.a11y-high-contrast input,
+html.a11y-high-contrast select,
+html.a11y-high-contrast textarea {
+    background: #000000 !important;
+    color: #FFFFFF !important;
+    border: 2px solid #FFD700 !important;
+}
+html.a11y-high-contrast .mobile-header {
+    background: #000000 !important;
+    border-bottom: 2px solid #00FF66 !important;
+}
+html.a11y-high-contrast .bottom-nav-bar {
+    background: #000000 !important;
+    border-top: 2px solid #00FF66 !important;
+}
+html.a11y-high-contrast .bottom-nav-item {
+    color: #CCCCCC !important;
+}
+html.a11y-high-contrast .bottom-nav-item.active {
+    color: #00FF66 !important;
+}
+html.a11y-high-contrast h1, 
+html.a11y-high-contrast h2, 
+html.a11y-high-contrast h3,
+html.a11y-high-contrast p,
+html.a11y-high-contrast span {
+    color: #FFFFFF !important;
+}
+html.a11y-high-contrast .badge-simple,
+html.a11y-high-contrast .order-status-badge {
+    border: 2px solid #FFFFFF !important;
+    font-weight: 900 !important;
+}
+html.a11y-high-contrast :focus-visible {
+    outline: 4px solid #FFD700 !important;
+}
+
+/* C. Fuente Lectura Fácil / Dislexia (Cognitivo / Mental) */
+html.a11y-lectura-facil * {
+    font-family: 'Comic Sans MS', 'OpenDyslexic', 'Trebuchet MS', system-ui, sans-serif !important;
+    line-height: 1.85 !important;
+    letter-spacing: 0.05em !important;
+    word-spacing: 0.08em !important;
+}
+
+/* D. Botones Táctiles Ampliados (Motriz / Dificultades motoras) */
+html.a11y-tactil-ampliado .btn-modal-primary,
+html.a11y-tactil-ampliado .btn-modal-outline,
+html.a11y-tactil-ampliado .btn-checkout-cta,
+html.a11y-tactil-ampliado .btn-order-action,
+html.a11y-tactil-ampliado .mobile-hero-cta,
+html.a11y-tactil-ampliado a.profile-nav-link,
+html.a11y-tactil-ampliado .btn-sencillo:not(.btn-sm),
+html.a11y-tactil-ampliado input:not([type="checkbox"]):not([type="radio"]),
+html.a11y-tactil-ampliado select,
+html.a11y-tactil-ampliado textarea {
+    min-height: 50px !important;
+    font-size: 1rem !important;
+}
+
+/* E. Resaltar Enlaces y Botones (Visual / Cognitivo) */
+html.a11y-resaltar-enlaces a,
+html.a11y-resaltar-enlaces button {
+    text-decoration: underline !important;
+    text-decoration-thickness: 2.5px !important;
+    text-underline-offset: 4px !important;
+    outline: 2px dashed #434C0F !important;
+}
+
+/* F. Reducción de Animaciones (TDAH / Vestibular / Cognitivo) */
+html.a11y-reducir-movimiento *,
+html.a11y-reducir-movimiento *::before,
+html.a11y-reducir-movimiento *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+}
+
+/* Modo forzado del sistema operativo (Windows High Contrast Mode) */
+@media (forced-colors: active) {
+    .a11y-floating-trigger {
+        forced-color-adjust: none;
+        border: 2px solid ButtonText;
+    }
+}
+
+/* Ajustar el acceso flotante y el panel al espacio visible disponible. */
+.a11y-floating-trigger {
+    left: auto;
+    right: max(14px, calc((100vw - var(--content-width, 1180px)) / 2 + 14px));
+    bottom: max(12px, calc(72px + env(safe-area-inset-bottom, 0px)));
+    box-sizing: border-box;
+    max-width: calc(100vw - 24px);
+}
+
+.a11y-modal-backdrop {
+    box-sizing: border-box;
+    overflow-y: auto;
+    padding: max(8px, env(safe-area-inset-top, 0px))
+        max(8px, env(safe-area-inset-right, 0px))
+        max(8px, env(safe-area-inset-bottom, 0px))
+        max(8px, env(safe-area-inset-left, 0px));
+}
+
+.a11y-modal-card {
+    width: min(560px, 100%);
+    min-height: 0;
+    max-height: calc(100vh - 24px);
+    max-height: min(78dvh, 680px);
+    box-sizing: border-box;
+}
+
+.a11y-modal-header,
+.a11y-modal-footer {
+    flex: 0 0 auto;
+}
+
+.a11y-modal-body {
+    min-height: 0;
+    flex: 1 1 auto;
+}
+
+@media (max-width: 600px) {
+    .a11y-floating-trigger {
+        left: auto;
+        right: max(12px, calc(env(safe-area-inset-right, 0px) + 10px));
+        width: 44px;
+        height: 44px;
+        min-width: 44px;
+        min-height: 44px;
+        padding: 0;
+    }
+
+    .a11y-modal-card {
+        max-height: calc(100vh - 16px);
+        max-height: min(76dvh, 620px);
+        border-radius: 18px;
+    }
+
+    .a11y-segmented-control {
+        flex-wrap: wrap;
+    }
+
+    .a11y-segment-btn {
+        flex: 1 1 72px;
+        white-space: normal;
+        line-height: 1.2;
+    }
+
+    .a11y-modal-footer {
+        flex-direction: row;
+        padding: 10px 12px;
+    }
+
+    .a11y-btn-reset,
+    .a11y-btn-save {
+        flex: 1 1 0;
+        width: auto;
+        min-width: 0;
+        padding: 8px;
+        font-size: 0.78rem;
+        line-height: 1.25;
+    }
+}
+
+@media (max-width: 360px) {
+    .a11y-modal-footer {
+        flex-direction: column-reverse;
+    }
+
+    .a11y-btn-reset,
+    .a11y-btn-save {
+        width: 100%;
+    }
+}
+
+@media (max-height: 500px) {
+    .a11y-modal-backdrop {
+        align-items: flex-start;
+    }
+
+    .a11y-modal-card {
+        max-height: calc(100vh - 16px);
+        max-height: min(74dvh, 420px);
+    }
+
+    .a11y-modal-header {
+        padding: 10px 14px;
+    }
+
+    .a11y-modal-body {
+        gap: 8px;
+        padding: 10px 12px;
+    }
+
+    .a11y-modal-footer {
+        padding: 8px 12px;
+    }
+}
+
+.a11y-floating-trigger.a11y-header-trigger {
+    position: static;
+    inset: auto;
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    min-height: 44px;
+    flex: 0 0 44px;
+    justify-content: center;
+    gap: 0;
+    padding: 0;
+    border-radius: 50%;
+    box-shadow: none;
+}
+
+.a11y-header-trigger .a11y-btn-text {
+    display: none;
+}

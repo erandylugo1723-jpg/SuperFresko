@@ -1,0 +1,513 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#434C0F">
+    <title>Mis Pedidos - SúperFresko Móvil</title>
+    <link rel="stylesheet" href="css/principal.css?v=23">
+    <link rel="stylesheet" href="css/secciones.css?v=2">    <link rel="stylesheet" href="css/accessibility.css?v=18">
+    <!-- QRCode.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <style>
+        /*  QR en Pedidos  */
+        .qr-pedido-section {
+            background: #F8FDF9;
+            border: 1.5px dashed #434C0F;
+            border-radius: 14px;
+            padding: 14px;
+            text-align: center;
+            margin-top: 4px;
+        }
+        .qr-pedido-title {
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: #434C0F;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+        }
+        #qrPedidoCanvas canvas,
+        #qrPedidoCanvas img {
+            border-radius: 8px;
+            box-shadow: 0 4px 14px rgba(23,107,69,0.15);
+            display: block;
+            margin: 0 auto;
+        }
+        .qr-pedido-folio {
+            font-size: 0.88rem;
+            font-weight: 900;
+            font-family: 'Courier New', monospace;
+            color: #202820;
+            letter-spacing: 1.5px;
+            margin-top: 8px;
+        }
+        .qr-pedido-desc {
+            font-size: 0.7rem;
+            color: #6B7280;
+            margin-top: 4px;
+            line-height: 1.4;
+        }
+        .qr-pedido-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 0.69rem;
+            font-weight: 700;
+            margin-top: 7px;
+        }
+        .qr-pedido-badge.domicilio { background: #DDF2E4; color: #434C0F; }
+        .qr-pedido-badge.sucursal  { background: #FFF3E0; color: #8A4B00; }
+        .btn-qr-descargar {
+            margin-top: 9px;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 7px 16px;
+            background: #434C0F;
+            color: white;
+            border-radius: 9px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            border: none;
+            cursor: pointer;
+        }
+        .btn-qr-descargar:hover { background: #1a7a50; }
+        .btn-qr-descargar:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    </style>
+</head>
+<body>
+
+    <div class="app-viewport">
+        <!-- Encabezado con Botón Volver -->
+        <header class="mobile-header">
+            <div class="mobile-sub-header">
+                <a href="PRINCIPAL.html" class="back-btn" title="Volver al inicio">
+                    <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                </a>
+                <h1 class="header-title-center">Mis Pedidos</h1>
+                <div class="header-action-placeholder"></div>
+            </div>
+        </header>
+
+        <main class="app-content" id="pedidosContainer">
+            <!-- Se llena dinámicamente con renderizarListaPedidos() -->
+        </main>
+
+        <!-- Barra de Navegación Inferior -->
+        <nav class="bottom-nav-bar">
+            <a href="PRINCIPAL.html" class="bottom-nav-item">
+                <svg viewBox="0 0 24 24"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+                <span>Inicio</span>
+            </a>
+            <a href="SECCIONES.html" class="bottom-nav-item">
+                <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+                <span>Secciones</span>
+            </a>
+            <a href="FAVORITOS.html" class="bottom-nav-item">
+                <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                <span>Favoritos</span>
+            </a>
+            <a href="CARRITO.html" class="bottom-nav-item">
+                <svg viewBox="0 0 24 24"><circle cx="9" cy="21" r="1.5"></circle><circle cx="19" cy="21" r="1.5"></circle><path d="M2.5 2.5h3l2.4 12a2 2 0 0 0 2 1.6h9.6a2 2 0 0 0 2-1.6l1.8-8.5H6.2"></path></svg>
+                <span class="bottom-cart-badge" id="bottomCartBadge">0</span>
+                <span id="bottomCartText">$0.00</span>
+            </a>
+            <a href="CUENTA.html" class="bottom-nav-item">
+                <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                <span>Mi Cuenta</span>
+            </a>
+        </nav>
+
+        <!-- ================= MODAL QR DE PEDIDO ================= -->
+        <div class="modal-backdrop" id="modalQRPedido">
+            <div class="modal-popup-sheet">
+                <button type="button" class="modal-close-corner" onclick="cerrarModal('modalQRPedido')" aria-label="Cerrar modal QR">
+                    <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                </button>
+                <div class="modal-handle"></div>
+
+                <div class="modal-header-icon success" style="background: var(--verde-claro);">
+                    <svg viewBox="0 0 24 24" style="stroke: var(--verde-principal); fill:none; stroke-width:2;"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+                </div>
+
+                <h2 class="modal-title" id="qrModalTitulo">Código QR del pedido</h2>
+                <p class="modal-subtitle" id="qrModalSubtitulo">Folio del pedido</p>
+
+                <div class="qr-pedido-section">
+                    <div class="qr-pedido-title">
+                        <svg viewBox="0 0 24 24" style="width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2.2;"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+                        <span id="qrPedidoTituloLabel">Código QR</span>
+                    </div>
+
+                    <div id="qrPedidoCanvas"></div>
+
+                    <div class="qr-pedido-folio" id="qrPedidoFolioTexto">#SF-84920</div>
+                    <div class="qr-pedido-desc" id="qrPedidoDesc">Muestra este código al repartidor o en la sucursal</div>
+                    <div class="qr-pedido-badge domicilio" id="qrPedidoBadge">
+                        Pedido a domicilio
+                    </div>
+
+                    <div style="margin-top: 10px;">
+                        <button type="button" class="btn-qr-descargar" id="btnDescargarQRPedido" onclick="descargarQRPedido()">
+                            <svg viewBox="0 0 24 24" style="width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:2.5;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                            Guardar QR
+                        </button>
+                    </div>
+                </div>
+
+                <div class="modal-actions" style="margin-top: 1rem;">
+                    <button type="button" class="btn-modal-outline" onclick="cerrarModal('modalQRPedido')">Cerrar</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= PANTALLA EMERGENTE: TICKET DIGITAL ================= -->
+        <div class="modal-backdrop" id="modalTicket">
+            <div class="modal-popup-sheet">
+                <button type="button" class="modal-close-corner" onclick="cerrarModal('modalTicket')" aria-label="Cerrar ticket digital">
+                    <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                </button>
+                <div class="modal-handle"></div>
+                <div class="modal-header-icon success">
+                    <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+                </div>
+                <h2 class="modal-title">Ticket Digital de Compra</h2>
+                <p class="modal-subtitle">Comprobante oficial válido para garantías y facturación en línea.</p>
+
+                <div id="ticketContenidoDinamico"></div>
+
+                <div class="modal-actions" style="margin-top: 1rem;">
+                    <button type="button" class="btn-modal-primary" onclick="window.print()">
+                        <span>Imprimir / Guardar PDF</span>
+                    </button>
+                    <button type="button" class="btn-modal-outline" onclick="cerrarModal('modalTicket')">
+                        Cerrar Ticket
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts de la Aplicación -->
+    <script src="js/api.js?v=14"></script>
+    <script src="js/principal.js?v=18"></script>
+    <script>
+        //  Renderizado Dinámico de Pedidos 
+        async function renderizarListaPedidos() {
+            const container = document.getElementById("pedidosContainer");
+            if (!container) return;
+
+            let pedidos = [];
+            try {
+                const u = JSON.parse(localStorage.getItem("usuario_activo") || "{}");
+                const email = u.email || "cliente@superfresko.com";
+                const pBd = await SF_API.obtenerPedidosCliente(email);
+                if (pBd && pBd.length) {
+                    pedidos = pBd;
+                    localStorage.setItem("sf_pedidos_cliente", JSON.stringify(pBd));
+                }
+            } catch(e) {}
+
+            if (!pedidos.length) {
+                pedidos = SF_Store.obtenerPedidosCliente();
+            }
+            if (pedidos.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state-box">
+                        <div class="empty-state-icon">
+                            <svg viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path><path d="M3 6h18"></path><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+                        </div>
+                        <div class="empty-state-title">Aún no tienes pedidos registrados</div>
+                        <p class="empty-state-sub">Tus compras, estados de entrega y tickets aparecerán aquí.</p>
+                        <a href="PRINCIPAL.html" class="btn-empty-action">
+                            <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                            <span>Ir a Comprar</span>
+                        </a>
+                    </div>
+                `;
+                return;
+            }
+
+            let html = "";
+            pedidos.forEach(p => {
+                const ordenNum = p.id.startsWith("SF-") ? p.id : `SF-${p.id}`;
+                const estadosPedido = {
+                    pendiente: { badgeClass: "status-en-camino", badgeTxt: "Pedido recibido", styleBadge: "background:#EBF3FF; color:#1D4ED8;" },
+                    preparando: { badgeClass: "status-en-camino", badgeTxt: "En preparación", styleBadge: "background:#FFF3E0; color:#8A4B00;" },
+                    en_camino: { badgeClass: "status-en-camino", badgeTxt: "En camino", styleBadge: "" },
+                    en_reparto: { badgeClass: "status-en-camino", badgeTxt: "En reparto", styleBadge: "" },
+                    entregado: { badgeClass: "status-entregado", badgeTxt: "Entregado", styleBadge: "" },
+                    cancelado: { badgeClass: "status-en-camino", badgeTxt: "Cancelado", styleBadge: "background:#FEF2F2; color:#B91C1C; border:1px solid #FECACA;" }
+                };
+                const estadoPedido = estadosPedido[p.estado] || {
+                    badgeClass: "status-en-camino",
+                    badgeTxt: String(p.estado || "Pendiente").replace(/_/g, " "),
+                    styleBadge: ""
+                };
+
+                const arts = p.articulos || [];
+                const cantTotal = arts.length;
+                const nombresPreview = arts.slice(0, 3).map(a => a.nombre).join(", ") + (arts.length > 3 ? "..." : "");
+
+                const esEntregaDomicilio = (p.tipoEntrega || "domicilio") === "domicilio";
+
+                html += `
+                    <article class="order-history-card">
+                        <div class="order-header-row">
+                            <span class="order-number">Orden #${ordenNum}</span>
+                            <span class="order-status-badge ${estadoPedido.badgeClass}" style="${estadoPedido.styleBadge}">${estadoPedido.badgeTxt}</span>
+                        </div>
+                        <div class="order-date-row">
+                            Fecha: ${p.fecha || "Reciente"} • ${esEntregaDomicilio ? "Entrega a Domicilio" : "Pickup en Sucursal"}
+                        </div>
+                        <div class="order-items-preview">
+                            <div>${cantTotal} artículo(s) (${nombresPreview})</div>
+                            <div class="order-total-preview">Total pagado: $${parseFloat(p.total || 0).toFixed(2)} MXN</div>
+                        </div>
+                        <div class="order-actions-row">
+                            ${p.estado === "entregado" || !esEntregaDomicilio ? `
+                                <button type="button" class="btn-order-action" style="background: var(--verde-claro); color: var(--verde-principal); border: 1.5px solid var(--verde-principal);" onclick="volverAPedir('${ordenNum}')">
+                                    Volver a Pedir
+                                </button>
+                            ` : ""}
+                            <button type="button" class="btn-order-outline" onclick="abrirModalQR('#${ordenNum}', '${p.tipoEntrega || "domicilio"}', '${estadoPedido.badgeTxt}')">Ver QR</button>
+                            <button type="button" class="btn-order-outline" onclick="abrirModalTicket('#${ordenNum}')">Ver Ticket</button>
+                        </div>
+                    </article>
+                `;
+            });
+
+            container.innerHTML = html;
+        }
+
+        window.volverAPedir = function(ordenNum) {
+            const pedidos = SF_Store.obtenerPedidosCliente();
+            const idLimpio = ordenNum.replace("#","");
+            const ped = pedidos.find(p => p.id === idLimpio);
+            if (ped && ped.articulos) {
+                ped.articulos.forEach(a => {
+                    SF_Store.agregarAlCarrito({ nombre: a.nombre, precio: a.precio }, a.cant || 1);
+                });
+                SF_Store.mostrarToast("¡Artículos agregados a tu canasta!");
+                setTimeout(() => { window.location.href = "CARRITO.html"; }, 600);
+            }
+        };
+
+        document.addEventListener("DOMContentLoaded", () => {
+            renderizarListaPedidos();
+        });
+        window.addEventListener("storage", event => {
+            if (event.key === SF_Store.KEYS.PEDIDOS_CLIENTE || event.key === SF_Store.KEYS.PEDIDOS_ADMIN) {
+                renderizarListaPedidos();
+            }
+        });
+
+        // Modal QR de Pedido
+        // 
+        let qrPedidoActualFolio = "";
+
+        window.abrirModalQR = function(ordenId, tipoEntrega, estado) {
+            qrPedidoActualFolio = ordenId;
+            const esSucursal = tipoEntrega === "sucursal";
+            const canvas = document.getElementById("qrPedidoCanvas");
+            const btnDescargar = document.getElementById("btnDescargarQRPedido");
+            canvas.innerHTML = "";
+            if (btnDescargar) btnDescargar.disabled = typeof QRCode === "undefined";
+
+            const pedidos = JSON.parse(localStorage.getItem("sf_pedidos_cliente") || localStorage.getItem("sf_pedidos_admin") || "[]");
+            const pedido = pedidos.find(p => p.id === ordenId.replace("#","")) || {};
+            const usuario = JSON.parse(localStorage.getItem("usuario_activo") || "{}");
+
+            const qrData = esSucursal
+                ? [
+                    `SUPERFRESKO COMPROBANTE SUCURSAL`,
+                    `Folio: ${ordenId}`,
+                    `Cliente: ${pedido.clienteNombre || usuario.nombre || "Cliente"}`,
+                    `Total: $${(pedido.total || 0).toFixed(2)} MXN`,
+                    `Metodo Pago: ${pedido.metodoPago || "Tarjeta"}`,
+                    `Estado: ${estado || "LISTO PARA RECOGER"}`,
+                    `Sucursal: Av. Independencia 302, Toluca Centro`,
+                    `Presenta este QR en caja`
+                  ].join("\n")
+                : [
+                    `SUPERFRESKO PEDIDO A DOMICILIO`,
+                    `Orden: ${ordenId}`,
+                    `Cliente: ${pedido.clienteNombre || usuario.nombre || "Cliente"}`,
+                    `Direccion: ${pedido.direccion || ""}`,
+                    `Tel: ${pedido.clienteTelefono || ""}`,
+                    `Total: $${(pedido.total || 0).toFixed(2)} MXN`,
+                    `Estado: ${estado || "EN CAMINO"}`
+                  ].join("\n");
+
+            if (typeof QRCode !== "undefined") {
+                new QRCode(canvas, {
+                    text: qrData,
+                    width: 170,
+                    height: 170,
+                    colorDark: "#434C0F",
+                    colorLight: "#F8FDF9",
+                    correctLevel: QRCode.CorrectLevel.M
+                });
+            } else {
+                canvas.innerHTML = `<p class="qr-pedido-desc" role="alert">No se pudo generar el QR. Revisa tu conexión e inténtalo de nuevo.</p>`;
+            }
+
+            document.getElementById("qrPedidoFolioTexto").textContent = ordenId;
+
+            if (esSucursal) {
+                document.getElementById("qrModalTitulo").textContent = "Comprobante de Retiro";
+                document.getElementById("qrModalSubtitulo").textContent = "Presenta este codigo QR en caja para retirar tu pedido";
+                document.getElementById("qrPedidoTituloLabel").textContent = "Comprobante — Recoger en Sucursal";
+                document.getElementById("qrPedidoDesc").textContent = "Muestra este codigo en caja de la sucursal";
+                const badge = document.getElementById("qrPedidoBadge");
+                badge.className = "qr-pedido-badge sucursal";
+                badge.textContent = "Comprobante — Recoger en Sucursal";
+            } else {
+                document.getElementById("qrModalTitulo").textContent = "Folio del pedido";
+                document.getElementById("qrModalSubtitulo").textContent = `Orden ${ordenId} — ${estado || "En Proceso"}`;
+                document.getElementById("qrPedidoTituloLabel").textContent = "Código QR del pedido a domicilio";
+                document.getElementById("qrPedidoDesc").textContent = "Muestra este codigo al repartidor al momento de recibir tu pedido";
+                const badge = document.getElementById("qrPedidoBadge");
+                badge.className = "qr-pedido-badge domicilio";
+                badge.textContent = "Pedido a domicilio";
+            }
+
+            abrirModal("modalQRPedido");
+        };
+
+        window.descargarQRPedido = function() {
+            const section = document.querySelector(".qr-pedido-section");
+            const qrVisual = document.querySelector("#qrPedidoCanvas canvas, #qrPedidoCanvas img");
+            const notify = message => {
+                if (window.SF_Store && typeof window.SF_Store.mostrarToast === "function") {
+                    window.SF_Store.mostrarToast(message);
+                } else {
+                    window.alert(message);
+                }
+            };
+
+            if (!section || !qrVisual) {
+                notify("No se encontró el código QR para descargar.");
+                return;
+            }
+
+            const isCanvas = qrVisual.tagName === "CANVAS";
+            const isLocalImage = qrVisual.tagName === "IMG" && qrVisual.src.startsWith("data:image/");
+            if (!isCanvas && !isLocalImage) {
+                notify("No se pudo preparar el código QR. Vuelve a abrirlo e inténtalo de nuevo.");
+                return;
+            }
+
+            const width = Math.max(320, Math.round(section.getBoundingClientRect().width));
+            const padding = 14;
+            const qrSize = Math.min(190, width - padding * 2 - 16);
+            const qrTop = 36;
+            const folioBaseline = qrTop + qrSize + 18;
+            const description = document.getElementById("qrPedidoDesc").textContent.trim();
+            const badge = document.getElementById("qrPedidoBadge");
+            const badgeText = badge.textContent.trim();
+            const scale = 2;
+            const exportCanvas = document.createElement("canvas");
+            const context = exportCanvas.getContext("2d");
+
+            if (!context) {
+                notify("No se pudo preparar la imagen del QR.");
+                return;
+            }
+
+            context.font = "12px Arial, sans-serif";
+            const maxTextWidth = width - padding * 2;
+            const descriptionLines = [];
+            let line = "";
+            description.split(/\s+/).forEach(word => {
+                const candidate = line ? `${line} ${word}` : word;
+                if (line && context.measureText(candidate).width > maxTextWidth) {
+                    descriptionLines.push(line);
+                    line = word;
+                } else {
+                    line = candidate;
+                }
+            });
+            if (line) descriptionLines.push(line);
+
+            const descriptionBaseline = folioBaseline + 18;
+            const badgeTop = descriptionBaseline + Math.max(0, descriptionLines.length - 1) * 16 + 10;
+            const badgeHeight = 22;
+            const height = badgeTop + badgeHeight + padding;
+            exportCanvas.width = width * scale;
+            exportCanvas.height = height * scale;
+            context.scale(scale, scale);
+
+            const drawRoundedRect = (x, y, rectWidth, rectHeight, radius) => {
+                context.beginPath();
+                context.moveTo(x + radius, y);
+                context.arcTo(x + rectWidth, y, x + rectWidth, y + rectHeight, radius);
+                context.arcTo(x + rectWidth, y + rectHeight, x, y + rectHeight, radius);
+                context.arcTo(x, y + rectHeight, x, y, radius);
+                context.arcTo(x, y, x + rectWidth, y, radius);
+                context.closePath();
+            };
+
+            context.fillStyle = "#F8FDF9";
+            context.fillRect(0, 0, width, height);
+            drawRoundedRect(1, 1, width - 2, height - 2, 14);
+            context.setLineDash([5, 4]);
+            context.lineWidth = 1.5;
+            context.strokeStyle = "#434C0F";
+            context.stroke();
+            context.setLineDash([]);
+
+            context.textAlign = "center";
+            context.textBaseline = "middle";
+            context.fillStyle = "#434C0F";
+            context.font = "bold 14px Arial, sans-serif";
+            context.fillText(document.getElementById("qrPedidoTituloLabel").textContent.trim(), width / 2, 24, maxTextWidth);
+
+            const qrLeft = (width - qrSize) / 2;
+            context.imageSmoothingEnabled = false;
+            context.drawImage(qrVisual, qrLeft, qrTop, qrSize, qrSize);
+
+            context.fillStyle = "#202820";
+            context.font = "bold 13px 'Courier New', monospace";
+            context.fillText(document.getElementById("qrPedidoFolioTexto").textContent.trim(), width / 2, folioBaseline, maxTextWidth);
+
+            context.fillStyle = "#6B7280";
+            context.font = "12px Arial, sans-serif";
+            descriptionLines.forEach((text, index) => {
+                context.fillText(text, width / 2, descriptionBaseline + index * 16, maxTextWidth);
+            });
+
+            context.font = "bold 12px Arial, sans-serif";
+            const badgeStyle = window.getComputedStyle(badge);
+            const badgeWidth = Math.min(width - padding * 2, context.measureText(badgeText).width + 20);
+            const badgeLeft = (width - badgeWidth) / 2;
+            drawRoundedRect(badgeLeft, badgeTop, badgeWidth, badgeHeight, 11);
+            context.fillStyle = badgeStyle.backgroundColor;
+            context.fill();
+            context.fillStyle = badgeStyle.color;
+            context.fillText(badgeText, width / 2, badgeTop + badgeHeight / 2, badgeWidth - 12);
+
+            const link = document.createElement("a");
+            const folioArchivo = String(qrPedidoActualFolio || "pedido").replace(/^#+/, "").replace(/[^\w-]/g, "_");
+            link.download = `QR_${folioArchivo}.png`;
+            try {
+                link.href = exportCanvas.toDataURL("image/png");
+            } catch (error) {
+                console.error("No se pudo convertir el QR a imagen.", error);
+                notify("No se pudo guardar la imagen del QR. Inténtalo de nuevo.");
+                return;
+            }
+            document.body.appendChild(link);
+            link.click();
+            link.remove();
+        };
+    </script>
+    <script src="js/accessibility.js?v=22"></script>
+</body>
+</html>

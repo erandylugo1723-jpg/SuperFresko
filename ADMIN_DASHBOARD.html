@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SúperFresko - Panel Administrativo</title>
+    <link rel="stylesheet" href="css/admin.css?v=19">    <link rel="stylesheet" href="css/accessibility.css?v=18">
+</head>
+<body>
+
+    <!-- Barra de Navegación Superior -->
+    <header class="admin-navbar">
+        <div class="admin-nav-container">
+            <a href="ADMIN_DASHBOARD.html" class="admin-logo">
+                <svg viewBox="0 0 24 24"><circle cx="9" cy="21" r="1.5"></circle><circle cx="19" cy="21" r="1.5"></circle><path d="M2.5 2.5h3l2.4 12a2 2 0 0 0 2 1.6h9.6a2 2 0 0 0 2-1.6l1.8-8.5H6.2"></path></svg>
+                <span>SúperFresko Admin</span>
+            </a>
+
+            <nav class="admin-nav-links">
+                <a href="ADMIN_DASHBOARD.html" class="admin-nav-link active">Dashboard</a>
+                <a href="ADMIN_INVENTARIO.html" class="admin-nav-link">Inventario</a>
+                <a href="ADMIN_PEDIDOS.html" class="admin-nav-link">Pedidos</a>
+                <a href="ADMIN_PROVEEDORES.html" class="admin-nav-link">Proveedores</a>
+                <a href="ADMIN_VENTAS_REPORTES.html" class="admin-nav-link">Ventas y Reportes</a>
+                <a href="ADMIN_QUEJAS.html" class="admin-nav-link">Quejas y Soporte</a>
+                <a href="PRINCIPAL.html" target="_blank" class="admin-nav-link">Ver Tienda</a>
+            </nav>
+
+            <div class="admin-nav-user">
+                <span class="admin-user-tag" id="adminUserTag">Administrador</span>
+                <button type="button" class="btn-nav-logout" onclick="cerrarSesionAdmin()">Cerrar Sesión</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Contenido Principal -->
+    <main class="admin-main-container">
+        
+        <div class="admin-header-row">
+            <div class="admin-page-title">
+                <h1>Dashboard de Operaciones</h1>
+                <p>Resumen general del estado de la tienda, inventario y despacho</p>
+            </div>
+            <div>
+                <span class="live-pill"><span class="live-dot"></span><span id="liveClock">--:--:--</span></span>
+                <a href="ADMIN_INVENTARIO.html" class="btn-sencillo btn-verde">+ Registrar Producto</a>
+            </div>
+        </div>
+
+        <!-- 4 Cajas de Indicadores (KPIs) -->
+        <section class="kpi-row">
+            <div class="kpi-box">
+                <span class="kpi-icon"><svg viewBox="0 0 24 24"><path d="M12 2v20M17 6H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></span>
+                <div class="kpi-title">Ventas del Día</div>
+                <div class="kpi-number" id="dashVentasHoy" data-count="18450" data-prefix="$" data-decimals="2">$18,450.00</div>
+                <div class="kpi-description">Corte acumulado de hoy</div>
+            </div>
+
+            <div class="kpi-box">
+                <span class="kpi-icon"><svg viewBox="0 0 24 24"><path d="M3 7l9-4 9 4-9 4-9-4z"/><path d="M3 7v10l9 4 9-4V7"/></svg></span>
+                <div class="kpi-title">Pedidos en Curso</div>
+                <div class="kpi-number" id="dashPedidosActivos">3</div>
+                <div class="kpi-description">Requieren despacho o entrega</div>
+            </div>
+
+            <div class="kpi-box kpi-alert" id="kpiAlertaBox">
+                <span class="kpi-icon"><svg viewBox="0 0 24 24"><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg></span>
+                <div class="kpi-title">Alertas de Inventario</div>
+                <div class="kpi-number" id="dashAlertasStock" style="color: var(--naranja);">3</div>
+                <div class="kpi-description">Productos con stock mínimo o en cero</div>
+            </div>
+
+            <div class="kpi-box">
+                <span class="kpi-icon"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg></span>
+                <div class="kpi-title">Proveedores Vinculados</div>
+                <div class="kpi-number" data-count="5">5</div>
+                <div class="kpi-description">Productores y distribuidores activos</div>
+            </div>
+        </section>
+
+        <!-- Bloques Principales de Resumen -->
+        <div class="dash-grid">
+            
+            <!-- Pedidos Recientes -->
+            <section class="card-simple">
+                <div class="card-simple-header">
+                    <span class="card-simple-title">Pedidos Pendientes de Despacho</span>
+                    <a href="ADMIN_PEDIDOS.html" class="btn-sencillo btn-blanco btn-sm">Ir a Pedidos</a>
+                </div>
+                <div class="table-wrap">
+                    <table class="table-simple">
+                        <thead>
+                            <tr>
+                                <th>Orden</th>
+                                <th>Cliente</th>
+                                <th>Total</th>
+                                <th>Estado</th>
+                                <th>Acción</th>
+                            </tr>
+                        </thead>
+                        <tbody id="dashPedidosTbody">
+                            <!-- Filas dinámicas -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Stock Bajo -->
+            <section class="card-simple">
+                <div class="card-simple-header">
+                    <span class="card-simple-title">Productos por Reabastecer</span>
+                    <a href="ADMIN_INVENTARIO.html" class="btn-sencillo btn-blanco btn-sm">Ver Todo</a>
+                </div>
+                <div class="table-wrap">
+                    <table class="table-simple">
+                        <thead>
+                            <tr>
+                                <th>Producto</th>
+                                <th>Stock</th>
+                                <th>Estado</th>
+                            </tr>
+                        </thead>
+                        <tbody id="dashStockTbody">
+                            <!-- Filas dinámicas -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+        </div>
+
+    </main>
+
+    <!-- Scripts -->
+    <script src="js/admin.js?v=7"></script>
+    <script src="js/api.js?v=14"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", async () => {
+            const KEYS = (typeof STORAGE_KEYS !== "undefined" && STORAGE_KEYS)
+                ? STORAGE_KEYS
+                : { PEDIDOS: "sf_pedidos_admin", PRODUCTOS: "sf_productos_catalogo", VENTAS: "sf_ventas_admin" };
+            const leer = k => { try { return JSON.parse(localStorage.getItem(k) || "[]"); } catch (e) { return []; } };
+
+            let ventasDeHoy = 0;
+            let pedidosActivos = [];
+            let criticos = [];
+
+            // 1. Intentar cargar métricas directamente desde MySQL vía SF_API
+            try {
+                if (window.SF_API && SF_API.obtenerDashboardKPIs) {
+                    const dataKPI = await SF_API.obtenerDashboardKPIs();
+                    if (dataKPI) {
+                        ventasDeHoy = Number(dataKPI.ventasHoy || 0);
+                        if (Array.isArray(dataKPI.ultimosPedidos)) {
+                            pedidosActivos = dataKPI.ultimosPedidos;
+                        }
+                    }
+                }
+            } catch (e) {
+                console.warn("Aviso al obtener KPIs de MySQL:", e.message);
+            }
+
+            // Fallback para ventas de hoy si fue 0 o offline
+            if (!ventasDeHoy) {
+                const ventas = leer(KEYS.VENTAS);
+                const hoy = new Date().toISOString().slice(0, 10);
+                ventasDeHoy = ventas
+                    .filter(venta => venta.fecha === hoy)
+                    .reduce((total, venta) => total + (Number(venta.total) || 0), 0);
+            }
+
+            // Fallback o complemento para pedidos activos
+            if (!pedidosActivos.length) {
+                const pedidos = leer(KEYS.PEDIDOS);
+                pedidosActivos = pedidos.filter(p => p.estado !== "entregado" && p.estado !== "cancelado");
+            }
+
+            // 2. Cargar stock crítico desde MySQL
+            try {
+                if (window.SF_API && SF_API.obtenerProductosMySQL) {
+                    const productosBD = await SF_API.obtenerProductosMySQL();
+                    if (productosBD && productosBD.length) {
+                        criticos = productosBD.filter(p => Number(p.stock) <= Number(p.stockMin || p.stock_minimo || 5));
+                    }
+                }
+            } catch (e) {
+                console.warn("Aviso al obtener stock de MySQL:", e.message);
+            }
+
+            if (!criticos.length) {
+                const productos = leer(KEYS.PRODUCTOS);
+                criticos = productos.filter(p => p.stock <= (p.stockMin || 5));
+            }
+
+            // Renderizar Ventas Hoy
+            const ventasHoy = document.getElementById("dashVentasHoy");
+            if (ventasHoy) {
+                ventasHoy.dataset.count = String(ventasDeHoy);
+                ventasHoy.textContent = `$${ventasDeHoy.toLocaleString("es-MX", { minimumFractionDigits: 2 })}`;
+            }
+
+            // Renderizar Pedidos Recientes
+            const tbodyPedidos = document.getElementById("dashPedidosTbody");
+            if (tbodyPedidos) {
+                if (pedidosActivos.length === 0) {
+                    tbodyPedidos.innerHTML = `<tr><td colspan="5" style="text-align: center; color: var(--texto-secundario); padding: 1rem;">No hay pedidos pendientes.</td></tr>`;
+                } else {
+                    tbodyPedidos.innerHTML = pedidosActivos.slice(0, 4).map(p => {
+                        let badgeClass = "badge-azul";
+                        let badgeText = "Pendiente";
+                        const st = (p.estado || "pendiente").toLowerCase();
+                        if (st === "preparando") { badgeClass = "badge-amarillo"; badgeText = "En Empaque"; }
+                        else if (st === "en_camino") { badgeClass = "badge-amarillo"; badgeText = "En Camino"; }
+                        else if (st === "en_reparto") { badgeClass = "badge-amarillo"; badgeText = "En Reparto"; }
+                        else if (st === "entregado") { badgeClass = "badge-verde"; badgeText = "Entregado"; }
+
+                        const tot = typeof p.total === "number" ? p.total : parseFloat(p.total || 0);
+
+                        return `
+                            <tr>
+                                <td><strong>${p.id || p.order_number}</strong></td>
+                                <td>${p.clienteNombre || p.full_name || "Cliente"}</td>
+                                <td><strong>$${tot.toFixed(2)}</strong></td>
+                                <td><span class="badge-simple ${badgeClass}">${badgeText}</span></td>
+                                <td><a href="ADMIN_PEDIDOS.html" class="btn-sencillo btn-blanco btn-sm">Atender</a></td>
+                            </tr>
+                        `;
+                    }).join("");
+                }
+            }
+
+            // Renderizar Stock Bajo
+            const tbodyStock = document.getElementById("dashStockTbody");
+            if (tbodyStock) {
+                if (criticos.length === 0) {
+                    tbodyStock.innerHTML = `<tr><td colspan="3" style="text-align: center; color: var(--verde-primario); padding: 1rem;">Todo el stock se encuentra al día.</td></tr>`;
+                } else {
+                    tbodyStock.innerHTML = criticos.slice(0, 5).map(p => {
+                        const cant = Number(p.stock) || 0;
+                        const statusClass = cant === 0 ? "badge-rojo" : "badge-amarillo";
+                        const statusTxt = cant === 0 ? "Agotado" : `${cant} disp.`;
+                        return `
+                            <tr>
+                                <td>
+                                    <strong>${p.nombre || p.name}</strong>
+                                    <div style="font-size: 0.72rem; color: var(--texto-secundario);">${p.categoriaTxt || p.categoria || "Abarrotes"}</div>
+                                </td>
+                                <td><strong>${cant}</strong></td>
+                                <td><span class="badge-simple ${statusClass}">${statusTxt}</span></td>
+                            </tr>
+                        `;
+                    }).join("");
+                }
+            }
+
+            // Actualizar contadores
+            const elPed = document.getElementById("dashPedidosActivos");
+            if (elPed) elPed.textContent = pedidosActivos.length;
+            const elStock = document.getElementById("dashAlertasStock");
+            if (elStock) elStock.textContent = criticos.length;
+
+            // Sin alertas: quitar el pulso de advertencia
+            const kpiAlerta = document.getElementById("kpiAlertaBox");
+            if (kpiAlerta && criticos.length === 0) kpiAlerta.classList.remove("kpi-alert");
+
+            // Animación de conteo en los KPIs
+            const reducir = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+            const contar = (el, destino, prefijo = "", decimales = 0) => {
+                const fmt = n => prefijo + n.toLocaleString("en-US", { minimumFractionDigits: decimales, maximumFractionDigits: decimales });
+                if (reducir) { el.textContent = fmt(destino); return; }
+                const dur = 1100, ini = performance.now();
+                const paso = t => {
+                    const p = Math.min((t - ini) / dur, 1);
+                    el.textContent = fmt(destino * (1 - Math.pow(1 - p, 3)));
+                    if (p < 1) requestAnimationFrame(paso);
+                    else { el.classList.add("bump"); }
+                };
+                requestAnimationFrame(paso);
+            };
+            document.querySelectorAll(".kpi-number").forEach(el => {
+                const destino = el.dataset.count !== undefined ? parseFloat(el.dataset.count) : parseFloat(el.textContent);
+                if (!isNaN(destino)) contar(el, destino, el.dataset.prefix || "", parseInt(el.dataset.decimals || "0", 10));
+            });
+
+            // Reloj en vivo
+            const reloj = document.getElementById("liveClock");
+            const tick = () => { if (reloj) reloj.textContent = new Date().toLocaleTimeString("es-MX", { hour12: false }); };
+            tick(); setInterval(tick, 1000);
+        });
+    </script>
+    <script src="js/accessibility.js?v=22"></script>
+</body>
+</html>

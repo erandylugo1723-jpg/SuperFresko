@@ -1,0 +1,3382 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Guía de Usuario - Botones y Elementos Interactivos - SúperFresko</title>
+    <style>
+        @page {
+            size: letter portrait;
+            margin: 14mm 12mm 16mm 12mm;
+            @bottom-center {
+                content: "SúperFresko • Guía Oficial de Usuario • Interfaces e Interactividad";
+                font-size: 8pt;
+                color: #71717A;
+            }
+            @bottom-right {
+                content: "Página " counter(page);
+                font-size: 8pt;
+                font-weight: bold;
+                color: #434C0F;
+            }
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-print-color-adjust: exact !important;
+            print-color-adjust: exact !important;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            color: #1E2305;
+            background: #FFFFFF;
+            font-size: 8.5pt;
+            line-height: 1.4;
+        }
+
+        /* PORTADA */
+        .cover-page {
+            page-break-after: always;
+            height: 94vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 40px 30px;
+            background: linear-gradient(135deg, #FAFBF7 0%, #F1F4D8 100%);
+            border: 3px solid #434C0F;
+            border-radius: 20px;
+            position: relative;
+        }
+
+        .cover-top {
+            border-bottom: 2px solid #CAD369;
+            padding-bottom: 24px;
+        }
+
+        .cover-brand {
+            display: inline-block;
+            background: #434C0F;
+            color: #CAD369;
+            font-size: 11pt;
+            font-weight: 800;
+            padding: 6px 18px;
+            border-radius: 30px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 20px;
+        }
+
+        .cover-title {
+            font-size: 26pt;
+            font-weight: 900;
+            color: #434C0F;
+            line-height: 1.15;
+            margin-bottom: 12px;
+        }
+
+        .cover-subtitle {
+            font-size: 13pt;
+            font-weight: 600;
+            color: #F49227;
+            margin-bottom: 20px;
+        }
+
+        .cover-desc {
+            font-size: 10pt;
+            color: #4B5563;
+            max-width: 620px;
+            line-height: 1.5;
+        }
+
+        .cover-metrics {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin: 30px 0;
+        }
+
+        .metric-card {
+            background: #FFFFFF;
+            border: 1.5px solid rgba(67, 76, 15, 0.2);
+            border-radius: 12px;
+            padding: 16px;
+            text-align: center;
+        }
+
+        .metric-num {
+            font-size: 22pt;
+            font-weight: 900;
+            color: #434C0F;
+            display: block;
+        }
+
+        .metric-label {
+            font-size: 8pt;
+            font-weight: 700;
+            color: #6B7280;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .cover-footer {
+            border-top: 1.5px solid rgba(67, 76, 15, 0.2);
+            padding-top: 18px;
+            display: flex;
+            justify-content: space-between;
+            font-size: 8.5pt;
+            color: #5E6635;
+        }
+
+        /* TABLA DE CONTENIDO */
+        .toc-page {
+            page-break-after: always;
+            padding-top: 10px;
+        }
+
+        .toc-title {
+            font-size: 16pt;
+            font-weight: 800;
+            color: #434C0F;
+            border-bottom: 2px solid #CAD369;
+            padding-bottom: 8px;
+            margin-bottom: 16px;
+        }
+
+        .toc-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px 24px;
+        }
+
+        .toc-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 6px 0;
+            border-bottom: 1px dotted rgba(67, 76, 15, 0.2);
+            font-size: 8.5pt;
+        }
+
+        .toc-item strong {
+            color: #434C0F;
+        }
+
+        .toc-badge {
+            background: #F1F4D8;
+            color: #434C0F;
+            font-weight: 800;
+            font-size: 7.5pt;
+            padding: 2px 8px;
+            border-radius: 10px;
+        }
+
+        /* SECCIONES Y TABLAS */
+        .section-container {
+            margin-bottom: 22px;
+            page-break-inside: auto;
+        }
+
+        .section-header {
+            background: #434C0F;
+            color: #FFFFFF;
+            padding: 8px 14px;
+            border-radius: 8px 8px 0 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 18px;
+            page-break-after: avoid;
+        }
+
+        .section-title {
+            font-size: 10.5pt;
+            font-weight: 800;
+        }
+
+        .section-meta {
+            font-size: 8pt;
+            color: #CAD369;
+            font-weight: 700;
+            font-family: "Consolas", monospace;
+        }
+
+        .section-desc {
+            background: #FAFBF7;
+            border: 1px solid rgba(67, 76, 15, 0.15);
+            border-top: none;
+            padding: 7px 14px;
+            font-size: 8pt;
+            color: #4B5563;
+            page-break-after: avoid;
+        }
+
+        table.pdf-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 7.8pt;
+            border: 1px solid rgba(67, 76, 15, 0.18);
+            border-top: none;
+            page-break-inside: auto;
+        }
+
+        table.pdf-table thead {
+            display: table-header-group;
+        }
+
+        table.pdf-table tr {
+            page-break-inside: avoid;
+            page-break-after: auto;
+        }
+
+        table.pdf-table th {
+            background: #E8EDC8;
+            color: #2D340A;
+            font-weight: 800;
+            text-transform: uppercase;
+            font-size: 7.2pt;
+            letter-spacing: 0.4px;
+            padding: 7px 8px;
+            border-bottom: 1.5px solid #434C0F;
+            text-align: left;
+        }
+
+        table.pdf-table td {
+            padding: 7px 8px;
+            border-bottom: 1px solid rgba(67, 76, 15, 0.1);
+            vertical-align: top;
+            line-height: 1.35;
+        }
+
+        table.pdf-table tbody tr:nth-child(even) {
+            background: #F9FAF5;
+        }
+
+        .elem-name {
+            font-weight: 800;
+            color: #434C0F;
+        }
+
+        .elem-tag {
+            display: inline-block;
+            font-size: 6.5pt;
+            font-weight: 700;
+            padding: 1px 5px;
+            border-radius: 4px;
+            background: rgba(202, 211, 105, 0.35);
+            color: #2D340A;
+            margin-top: 3px;
+        }
+
+        .tag-modal {
+            background: #E0E7FF;
+            color: #3730A3;
+            font-weight: bold;
+            font-size: 6.5pt;
+            padding: 1px 4px;
+            border-radius: 3px;
+            margin-right: 2px;
+        }
+
+        .tag-redirect {
+            background: #DCFCE7;
+            color: #166534;
+            font-weight: bold;
+            font-size: 6.5pt;
+            padding: 1px 4px;
+            border-radius: 3px;
+            margin-right: 2px;
+        }
+
+        .tag-alert {
+            background: #FEF3C7;
+            color: #92400E;
+            font-weight: bold;
+            font-size: 6.5pt;
+            padding: 1px 4px;
+            border-radius: 3px;
+            margin-right: 2px;
+        }
+
+        .tag-danger {
+            background: #FEE2E2;
+            color: #991B1B;
+            font-weight: bold;
+            font-size: 6.5pt;
+            padding: 1px 4px;
+            border-radius: 3px;
+            margin-right: 2px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- PORTADA -->
+    <div class="cover-page">
+        <div class="cover-top">
+            <span class="cover-brand">SÚPERFRESKO • DOCUMENTACIÓN DE INTERFAZ</span>
+            <h1 class="cover-title">GUÍA DE USUARIO:<br>BOTONES Y ELEMENTOS INTERACTIVOS</h1>
+            <p class="cover-subtitle">Manual y referencia de interacción paso a paso</p>
+            <p class="cover-desc">
+                Inventario integral de todos los botones, enlaces, selectores, modales emergentes y controles de accesibilidad. Explica con claridad la ubicación de cada elemento, qué función desempeña, hacia dónde dirige y qué respuesta genera el sistema al presionarlo.
+            </p>
+        </div>
+
+        <div class="cover-metrics">
+            <div class="metric-card">
+                <span class="metric-num">21</span>
+                <span class="metric-label">Módulos Analizados</span>
+            </div>
+            <div class="metric-card">
+                <span class="metric-num">189</span>
+                <span class="metric-label">Elementos Inventariados</span>
+            </div>
+            <div class="metric-card">
+                <span class="metric-num">100%</span>
+                <span class="metric-label">Código Implementado</span>
+            </div>
+        </div>
+
+        <div class="cover-footer">
+            <span><strong>Plataforma:</strong> E-Commerce y Administración SúperFresko</span>
+            <span><strong>Norma Gráfica:</strong> Glassmorfismo v2.0 • WCAG 2.1 AA</span>
+            <span><strong>Versión:</strong> Noviembre 2026</span>
+        </div>
+    </div>
+
+    <!-- TABLA DE CONTENIDO -->
+    <div class="toc-page">
+        <h2 class="toc-title">Índice de Módulos</h2>
+        <div class="toc-grid">
+            <div class="toc-item">
+                <span><strong>1. Acceso y Registro de Clientes</strong></span>
+                <span class="toc-badge">16 controles</span>
+            </div>
+            <div class="toc-item">
+                <span><strong>2. Tienda Principal y Catálogo</strong></span>
+                <span class="toc-badge">26 controles</span>
+            </div>
+            <div class="toc-item">
+                <span><strong>3. Pasillos y Departamentos</strong></span>
+                <span class="toc-badge">7 controles</span>
+            </div>
+            <div class="toc-item">
+                <span><strong>4. Catálogo por Pasillo / Categoría</strong></span>
+                <span class="toc-badge">9 controles</span>
+            </div>
+            <div class="toc-item">
+                <span><strong>5. Canasta de Compras</strong></span>
+                <span class="toc-badge">6 controles</span>
+            </div>
+            <div class="toc-item">
+                <span><strong>6. Proceso de Pago y Checkout</strong></span>
+                <span class="toc-badge">15 controles</span>
+            </div>
+            <div class="toc-item">
+                <span><strong>7. Mis Pedidos y Rastreo</strong></span>
+                <span class="toc-badge">7 controles</span>
+            </div>
+            <div class="toc-item">
+                <span><strong>8. Mis Favoritos</strong></span>
+                <span class="toc-badge">4 controles</span>
+            </div>
+            <div class="toc-item">
+                <span><strong>9. Mi Cuenta y Perfil</strong></span>
+                <span class="toc-badge">12 controles</span>
+            </div>
+            <div class="toc-item">
+                <span><strong>10. Club SúperFresko Ahorro+</strong></span>
+                <span class="toc-badge">4 controles</span>
+            </div>
+            <div class="toc-item">
+                <span><strong>11. Atención a Clientes y Quejas</strong></span>
+                <span class="toc-badge">12 controles</span>
+            </div>
+            <div class="toc-item">
+                <span><strong>12. Portal de Repartidor</strong></span>
+                <span class="toc-badge">2 controles</span>
+            </div>
+            <div class="toc-item">
+                <span><strong>13. Acceso al Panel Administrativo</strong></span>
+                <span class="toc-badge">3 controles</span>
+            </div>
+            <div class="toc-item">
+                <span><strong>14. Menú Global de Navegación Administrativa</strong></span>
+                <span class="toc-badge">9 controles</span>
+            </div>
+            <div class="toc-item">
+                <span><strong>15. Panel Principal Administrativo</strong></span>
+                <span class="toc-badge">4 controles</span>
+            </div>
+            <div class="toc-item">
+                <span><strong>16. Administración de Inventario</strong></span>
+                <span class="toc-badge">12 controles</span>
+            </div>
+            <div class="toc-item">
+                <span><strong>17. Administración de Pedidos</strong></span>
+                <span class="toc-badge">8 controles</span>
+            </div>
+            <div class="toc-item">
+                <span><strong>18. Proveedores y Órdenes de Suministro</strong></span>
+                <span class="toc-badge">12 controles</span>
+            </div>
+            <div class="toc-item">
+                <span><strong>19. Administración de Quejas y Soporte</strong></span>
+                <span class="toc-badge">9 controles</span>
+            </div>
+            <div class="toc-item">
+                <span><strong>20. Reportes de Ventas y Finanzas</strong></span>
+                <span class="toc-badge">1 controles</span>
+            </div>
+            <div class="toc-item">
+                <span><strong>21. Barra Flotante de Accesibilidad Universal</strong></span>
+                <span class="toc-badge">11 controles</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- CUERPO DE TABLAS -->
+
+    <div class="section-container" id="mod-index">
+        <div class="section-header">
+            <span class="section-title">1. Acceso y Registro de Clientes</span>
+            <span class="section-meta">Archivo: index.html (16 elementos)</span>
+        </div>
+        <div class="section-desc">
+            <strong>Objetivo:</strong> Gestión de acceso de clientes, creación de cuentas con datos de domicilio, recuperación asistida de contraseñas mediante código OTP y formulario modal de perfil.
+        </div>
+        <table class="pdf-table">
+            <thead>
+                <tr>
+                    <th style="width: 22%;">Elemento / Botón</th>
+                    <th style="width: 18%;">Ubicación</th>
+                    <th style="width: 20%;">¿Qué hace?</th>
+                    <th style="width: 17%;">¿A dónde dirige?</th>
+                    <th style="width: 23%;">¿Qué sucede al presionarlo?</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>
+                        <span class="elem-name">Pestaña «Iniciar Sesión»</span><br>
+                        <span class="elem-tag">Pestaña / Botón</span>
+                    </td>
+                    <td>Cabecera superior del contenedor principal</td>
+                    <td>Cambia la vista activa al formulario de autenticación para usuarios registrados.</td>
+                    <td><strong>index.html (Pestaña Iniciar Sesión)</strong></td>
+                    <td>
+                        <span class="tag-redirect">Redirige</span> 
+                        Oculta el formulario de registro y recuperación; despliega los campos de correo y contraseña, y actualiza los títulos a «¡Tu súper fresco te espera!».
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="elem-name">Pestaña «Registrarse»</span><br>
+                        <span class="elem-tag">Pestaña / Botón</span>
+                    </td>
+                    <td>Cabecera superior del contenedor principal</td>
+                    <td>Cambia la vista activa al formulario de creación de cuenta nueva.</td>
+                    <td><strong>index.html (Pestaña Registrarse)</strong></td>
+                    <td>
+                        <span class="tag-redirect">Redirige</span> <span class="tag-alert">Alerta</span> 
+                        Muestra los campos de nombre, correo, contraseña, confirmación y datos de domicilio opcionales; restablece advertencias y errores.
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="elem-name">Icono «Mostrar / Ocultar Contraseña» (Ojo)</span><br>
+                        <span class="elem-tag">Icono interactivo</span>
+                    </td>
+                    <td>Extremo derecho de cada campo de contraseña</td>
+                    <td>Alterna la visibilidad de los caracteres escritos.</td>
+                    <td><strong>Mismo campo</strong></td>
+                    <td>
+                        
+                        Cambia el campo entre texto visible y asteriscos/puntos protegidos, cambiando el icono entre ojo abierto y ojo tachado.
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="elem-name">Enlace «¿Olvidaste tu contraseña?»</span><br>
+                        <span class="elem-tag">Enlace / Botón</span>
+                    </td>
+                    <td>Debajo del campo de contraseña en Iniciar Sesión</td>
+                    <td>Abre el asistente de restablecimiento de contraseña en 3 pasos.</td>
+                    <td><strong>index.html (Paso 1 de recuperación)</strong></td>
+                    <td>
+                        <span class="tag-redirect">Redirige</span> 
+                        Oculta el inicio de sesión y muestra el formulario donde se solicita el correo registrado para enviar un código de verificación.
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="elem-name">Botón «Ingresar a mi Cuenta»</span><br>
+                        <span class="elem-tag">Botón de acción principal</span>
+                    </td>
+                    <td>Pie del formulario de inicio de sesión</td>
+                    <td>Valida las credenciales ingresadas con la base de datos o almacenamiento local.</td>
+                    <td><strong>PRINCIPAL.html (clientes), ADMIN_DASHBOARD.html (administrador) o modal de perfil (si faltan datos de entrega).</strong></td>
+                    <td>
+                        <span class="tag-modal">Modal</span> <span class="tag-redirect">Redirige</span> <span class="tag-alert">Alerta</span> 
+                        Muestra un indicador de carga; si las credenciales son válidas, inicia sesión y redirige. Si son inválidas, sacude la tarjeta y muestra alerta roja.
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="elem-name">Botón «Crear Cuenta SúperFresko»</span><br>
+                        <span class="elem-tag">Botón de acción principal</span>
+                    </td>
+                    <td>Pie del formulario de registro</td>
+                    <td>Valida las reglas de seguridad de contraseña y registra al cliente.</td>
+                    <td><strong>index.html (conmuta a la pestaña Iniciar Sesión)</strong></td>
+                    <td>
+                        <span class="tag-redirect">Redirige</span> 
+                        Crea el usuario en la base de datos MySQL, limpia el formulario, muestra mensaje de éxito y coloca el correo en la pantalla de ingreso.
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="elem-name">Botón «Generar Código de Verificación»</span><br>
+                        <span class="elem-tag">Botón de formulario</span>
+                    </td>
+                    <td>Paso 1 del asistente de recuperación</td>
+                    <td>Comprueba la existencia del correo y genera un código OTP de 6 dígitos.</td>
+                    <td><strong>Paso 2 de recuperación (en la misma página)</strong></td>
+                    <td>
+                        
+                        Si el correo existe, genera el código y avanza a la pantalla de 6 casillas numéricas con el código visible para pruebas rápidas.
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="elem-name">Botón «Pegar Código en los Recuadros»</span><br>
+                        <span class="elem-tag">Botón de ayuda rápida</span>
+                    </td>
+                    <td>Paso 2 de recuperación de contraseña</td>
+                    <td>Copia el código generado directamente en las 6 casillas numéricas.</td>
+                    <td><strong>Misma vista</strong></td>
+                    <td>
+                        
+                        Rellena los campos OTP y activa de inmediato la validación automática del código.
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="elem-name">Botón «Verificar Código»</span><br>
+                        <span class="elem-tag">Botón de formulario</span>
+                    </td>
+                    <td>Paso 2 de recuperación de contraseña</td>
+                    <td>Valida que los 6 dígitos coincidan con el código emitido.</td>
+                    <td><strong>Paso 3 de recuperación (si es correcto)</strong></td>
+                    <td>
+                        
+                        Si coincide, desbloquea la pantalla para capturar la nueva clave. Si es incorrecto, marca los recuadros en rojo con mensaje de error.
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="elem-name">Botón «Generar otro código»</span><br>
+                        <span class="elem-tag">Enlace de acción</span>
+                    </td>
+                    <td>Pie del Paso 2 de recuperación</td>
+                    <td>Solicita un nuevo código en caso de expiración.</td>
+                    <td><strong>Misma vista</strong></td>
+                    <td>
+                        
+                        Genera y muestra un nuevo código de 6 dígitos para reintentar la verificación.
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="elem-name">Botón «Actualizar Contraseña»</span><br>
+                        <span class="elem-tag">Botón de formulario</span>
+                    </td>
+                    <td>Paso 3 de recuperación de contraseña</td>
+                    <td>Guarda la nueva contraseña en la base de datos.</td>
+                    <td><strong>index.html (Pestaña Iniciar Sesión)</strong></td>
+                    <td>
+                        <span class="tag-redirect">Redirige</span> <span class="tag-alert">Alerta</span> 
+                        Actualiza la contraseña en MySQL/storage, muestra alerta verde de éxito y regresa al inicio de sesión.
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="elem-name">Botón «Volver a Iniciar Sesión»</span><br>
+                        <span class="elem-tag">Botón secundario</span>
+                    </td>
+                    <td>Pie del asistente de recuperación</td>
+                    <td>Cancela la recuperación de contraseña.</td>
+                    <td><strong>index.html (Pestaña Iniciar Sesión)</strong></td>
+                    <td>
+                        <span class="tag-redirect">Redirige</span> 
+                        Cierra el asistente y restaura la pantalla habitual de inicio de sesión.
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="elem-name">Botón «Guardar datos y continuar»</span><br>
+                        <span class="elem-tag">Botón modal</span>
+                    </td>
+                    <td>Ventana emergente de perfil (#profileModal)</td>
+                    <td>Guarda la dirección de entrega obligatoria para cuentas nuevas.</td>
+                    <td><strong>PRINCIPAL.html</strong></td>
+                    <td>
+                        <span class="tag-modal">Modal</span> <span class="tag-redirect">Redirige</span> 
+                        Almacena calle, colonia, CP, ciudad y teléfono en MySQL; cierra la ventana emergente y conduce al catálogo principal.
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="elem-name">Enlace «Abrir Gmail»</span><br>
+                        <span class="elem-tag">Enlace externo</span>
+                    </td>
+                    <td>Paso 2 de recuperación de contraseña</td>
+                    <td>Abre el servicio web de Google Mail.</td>
+                    <td><strong>https://mail.google.com (Pestaña nueva)</strong></td>
+                    <td>
+                        
+                        Abre Gmail para revisar el buzón de entrada.
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="elem-name">Enlace «Abrir Outlook»</span><br>
+                        <span class="elem-tag">Enlace externo</span>
+                    </td>
+                    <td>Paso 2 de recuperación de contraseña</td>
+                    <td>Abre el servicio web de Microsoft Outlook.</td>
+                    <td><strong>https://outlook.live.com (Pestaña nueva)</strong></td>
+                    <td>
+                        
+                        Abre Outlook para revisar el buzón de entrada.
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="elem-name">Enlace «Panel Administrativo»</span><br>
+                        <span class="elem-tag">Enlace de navegación</span>
+                    </td>
+                    <td>Pie inferior derecho de la pantalla</td>
+                    <td>Conduce al portal de acceso para administradores y empleados.</td>
+                    <td><strong>ADMIN_LOGIN.html</strong></td>
+                    <td>
+                        <span class="tag-redirect">Redirige</span> 
+                        Carga la pantalla de login del panel administrativo de SúperFresko.
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="section-container" id="mod-principal">
+        <div class="section-header">
+            <span class="section-title">2. Tienda Principal y Catálogo</span>
+            <span class="section-meta">Archivo: PRINCIPAL.html (26 elementos)</span>
+        </div>
+        <div class="section-desc">
+            <strong>Objetivo:</strong> Página central de compras con buscador predictivo, búsqueda por voz, conmutador de entrega, catálogo por categorías, tarjetas interactivas de producto, favoritos y barra de navegación inferior.
+        </div>
+        <table class="pdf-table">
+            <thead>
+                <tr>
+                    <th style="width: 22%;">Elemento / Botón</th>
+                    <th style="width: 18%;">Ubicación</th>
+                    <th style="width: 20%;">¿Qué hace?</th>
+                    <th style="width: 17%;">¿A dónde dirige?</th>
+                    <th style="width: 23%;">¿Qué sucede al presionarlo?</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>
+                        <span class="elem-name">Logotipo «SúperFresko»</span><br>
+                        <span class="elem-tag">Enlace / Marca</span>
+                    </td>
+                    <td>Esquina superior izquierda de la cabecera</td>
+                    <td>Recarga o regresa a la vista de inicio del supermercado.</td>
+                    <td><strong>PRINCIPAL.html</strong></td>
+                    <td>
+                        <span class="tag-redirect">Redirige</span> 
+                        Restaura la pantalla principal y reinicia cualquier filtro de categoría o búsqueda activo.
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="elem-name">Botón «Ubicación» (Toluca, 50170)</span><br>
+                        <span class="elem-tag">Botón de cabecera</span>
+                    </td>
+                    <td>Centro de la cabecera móvil</td>
+                    <td>Abre la ventana modal de consulta y edición de domicilio de entrega.</td>
+                    <td><strong>Modal «Confirmar Dirección de Entrega» (#modalUbicacion)</strong></td>
+                    <td>
+                        <span class="tag-modal">Modal</span> 
+                        Despliega la dirección actual registrada y permite confirmarla o abrir el formulario de edición.
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="elem-name">Botón de Avatar de Usuario (Inicial)</span><br>
+                        <span class="elem-tag">Botón de perfil</span>
+                    </td>
+                    <td>Esquina superior derecha de la cabecera</td>
+                    <td>Despliega el menú lateral/inferior de cuenta del usuario.</td>
+                    <td><strong>Hoja deslizante «Mi Cuenta» (#sheetUsuario)</strong></td>
+                    <td>
+                        
+                        Muestra accesos rápidos a Mi Perfil, Pedidos y Facturas, Puntos Club, Métodos de Pago y Cerrar Sesión.
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="elem-name">Buscador de Productos (Input de texto)</span><br>
+                        <span class="elem-tag">Campo de búsqueda en vivo</span>
+                    </td>
+                    <td>Barra superior de búsqueda</td>
+                    <td>Filtra en tiempo real los productos del catálogo por nombre o categoría mientras el usuario escribe.</td>
+                    <td><strong>Misma página (rejilla de productos)</strong></td>
+                    <td>
+                        <span class="tag-alert">Alerta</span> 
+                        Oculta los productos que no coincidan y muestra únicamente los resultados encontrados o un aviso si no hay coincidencias.
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="elem-name">Botón «Búsqueda por Voz» (Micrófono)</span><br>
+                        <span class="elem-tag">Icono interactivo de voz</span>
+                    </td>
+                    <td>Lado derecho dentro del campo de búsqueda</td>
+                    <td>Activa el reconocimiento de voz del navegador Web Speech API.</td>
+                    <td><strong>Misma página</strong></td>
+                    <td>
+                        
+                        Escucha al usuario, transcribe la palabra hablada en el buscador y filtra el catálogo automáticamente.
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="elem-name">Botón «Limpiar filtro / búsqueda»</span><br>
+                        <span class="elem-tag">Botón de acción rápida</span>
+                    </td>
+                    <td>Aparece cuando hay una búsqueda activa o sin resultados</td>
+                    <td>Vacía el texto de búsqueda y restaura el catálogo completo.</td>
+                    <td><strong>Misma página</strong></td>
+                    <td>
+                        <span class="tag-danger">Crítico</span> 
+                        Borra el término buscado y vuelve a mostrar todos los productos disponibles.
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="elem-name">Botón conmutador «A Domicilio (~35 min)»</span><br>
+                        <span class="elem-tag">Botón selector de modo</span>
+                    </td>
+                    <td>Barra superior de método de entrega</td>
+                    <td>Selecciona la modalidad de envío a domicilio.</td>
+                    <td><strong>Misma página</strong></td>
+                    <td>
+                        
+                        Activa el modo a domicilio, actualiza la etiqueta de tiempo de entrega estimada y guarda la preferencia.
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="elem-name">Botón conmutador «Pickup Sucursal (Listo 20m)»</span><br>
+                        <span class="elem-tag">Botón selector de modo</span>
+                    </td>
+                    <td>Barra superior de método de entrega</td>
+                    <td>Selecciona la modalidad de retiro personal en tienda.</td>
+                    <td><strong>Misma página</strong></td>
+                    <td>
+                        
+                        Activa el modo de retiro en sucursal y muestra la dirección física de la tienda.
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="elem-name">Chips de Categorías («Todos», «Ofertas -30%», «Frutas», «Lácteos», etc.)</span><br>
+                        <span class="elem-tag">Filtros rápidos horizontales</span>
+                    </td>
+                    <td>Carrusel de pasillos debajo del buscador</td>
+                    <td>Filtran los productos en pantalla según el departamento seleccionado.</td>
+                    <td><strong>Misma página</strong></td>
+                    <td>
+                        
+                        Resalta el botón activo y muestra de inmediato únicamente los artículos pertenecientes a esa sección.
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="elem-name">Enlace «Ver pasillos»</span><br>
+                        <span class="elem-tag">Enlace de navegación</span>
+                    </td>
+                    <td>Cabecera de la sección de pasillos destacados</td>
+                    <td>Lleva a la pantalla de todos los departamentos y categorías.</td>
+                    <td><strong>SECCIONES.html</strong></td>
+                    <td>
+                        <span class="tag-redirect">Redirige</span> 
+                        Abre el directorio completo de pasillos con conteos de productos e imágenes.
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="elem-name">Botón «Activar prueba gratis» (Banner Club)</span><br>
+                        <span class="elem-tag">Llamada a la acción (Hero banner)</span>
+                    </td>
+                    <td>Banner promocional central Club Ahorro+</td>
+                    <td>Abre el diálogo promocional de beneficios del Club.</td>
+                    <td><strong>Modal «Club SúperFresko Ahorro+» (#modalClub) o CLUB.html</strong></td>
+                    <td>
+                        <span class="tag-modal">Modal</span> <span class="tag-redirect">Redirige</span> 
+                        Informa sobre los descuentos del 10%, envíos gratis y permite iniciar la prueba de 30 días.
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="elem-name">Icono de Corazón en Tarjeta de Producto</span><br>
+                        <span class="elem-tag">Icono interactivo de favoritos</span>
+                    </td>
+                    <td>Esquina superior derecha de cada tarjeta de producto</td>
+                    <td>Agrega o retira el producto de la lista personal de favoritos.</td>
+                    <td><strong>Misma página</strong></td>
+                    <td>
+                        
+                        El corazón se rellena de color rojo y guarda el producto en la lista persistente de deseos (FAVORITOS.html).
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="elem-name">Botón «+ Agregar» en Tarjeta de Producto</span><br>
+                        <span class="elem-tag">Botón de acción rápida</span>
+                    </td>
+                    <td>Pie de cada tarjeta de producto en el catálogo</td>
+                    <td>Añade una unidad del artículo directamente a la canasta de compras.</td>
+                    <td><strong>Misma página</strong></td>
+                    <td>
+                        <span class="tag-alert">Alerta</span> 
+                        Incrementa el contador del carrito en la barra inferior, actualiza el monto total y muestra una notificación visual de confirmación.
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="elem-name">Clic en la Tarjeta de Producto (Imagen / Título)</span><br>
+                        <span class="elem-tag">Tarjeta interactiva</span>
+                    </td>
+                    <td>Cuerpo de cada tarjeta de producto</td>
+                    <td>Abre la ventana con la ficha técnica detallada del producto.</td>
+                    <td><strong>Modal «Detalle de Producto» (#modalDetalleProducto)</strong></td>
+                    <td>
+                        <span class="tag-modal">Modal</span> 
+                        Muestra foto en alta definición, precio unitario, disponibilidad en stock, selector de cantidad con botones (-) y (+), y garantía de frescura.
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="elem-name">Botones «−» y «+» (Modal de Detalle)</span><br>
+                        <span class="elem-tag">Controles de cantidad</span>
+                    </td>
+                    <td>Dentro de la ventana modal de detalle de producto</td>
+                    <td>Disminuyen o aumentan el número de piezas deseadas.</td>
+                    <td><strong>Misma ventana emergente</strong></td>
+                    <td>
+                        
+                        Modifican la cifra numérica sin exceder el inventario disponible en tienda.
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="elem-name">Botón «Agregar a mi Canasta» (Modal de Detalle)</span><br>
+                        <span class="elem-tag">Botón de acción principal</span>
+                    </td>
+                    <td>Pie de la ventana modal de detalle de producto</td>
+                    <td>Suma la cantidad seleccionada al carrito de compras.</td>
+                    <td><strong>Misma página (cierra el modal)</strong></td>
+                    <td>
+                        <span class="tag-modal">Modal</span> 
+                        Actualiza el total de la compra, cierra la ventana emergente y muestra mensaje de éxito.
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="elem-name">Botón «Editar mi Dirección» (Modal Ubicación)</span><br>
+                        <span class="elem-tag">Botón secundario</span>
+                    </td>
+                    <td>Modal de Confirmar Dirección (#modalUbicacion)</td>
+                    <td>Abre el formulario de edición de domicilio.</td>
+                    <td><strong>Modal «Actualizar Domicilio de Entrega» (#modalDireccion)</strong></td>
+                    <td>
+                        <span class="tag-modal">Modal</span> 
+                        Permite cambiar calle, número, colonia, código postal y teléfono de contacto.
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="elem-name">Botón «Guardar Dirección» (Modal Dirección)</span><br>
+                        <span class="elem-tag">Botón de formulario</span>
+                    </td>
+                    <td>Modal de edición de domicilio (#modalDireccion)</td>
+                    <td>Guarda los nuevos datos de entrega en la base de datos MySQL.</td>
+                    <td><strong>Misma página</strong></td>
+                    <td>
+                        <span class="tag-modal">Modal</span> 
+                        Actualiza el texto de la cabecera («Toluca, CP»), guarda la información y cierra la ventana emergente.
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="elem-name">Botón «Cerrar Sesión» (Menú Lateral / Móvil)</span><br>
+                        <span class="elem-tag">Botón de advertencia</span>
+                    </td>
+                    <td>Pie de la hoja deslizante de usuario (#sheetUsuario)</td>
+                    <td>Inicia el proceso para desconectar la cuenta del usuario.</td>
+                    <td><strong>Modal «Confirmar Cierre de Sesión» (#modalConfirmarCerrarSesion)</strong></td>
+                    <td>
+                        <span class="tag-modal">Modal</span> <span class="tag-alert">Alerta</span> <span class="tag-danger">Crítico</span> 
+                        Pide confirmación antes de borrar la sesión activa para evitar desconexiones accidentales.
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="elem-name">Botón «Sí, Cerrar Sesión» (Confirmación)</span><br>
+                        <span class="elem-tag">Botón de acción crítica</span>
+                    </td>
+                    <td>Modal de confirmación de cierre de sesión</td>
+                    <td>Finaliza la sesión actual y limpia la memoria local.</td>
+                    <td><strong>index.html?logout=1</strong></td>
+                    <td>
+                        <span class="tag-redirect">Redirige</span> <span class="tag-danger">Crítico</span> 
+                        Elimina el usuario activo de localStorage y redirige a la pantalla de inicio de sesión.
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="elem-name">Botón «Cancelar» / Botones «X» de Cierre</span><br>
+                        <span class="elem-tag">Botones de descarte</span>
+                    </td>
+                    <td>Esquina superior o pie de todas las ventanas modales</td>
+                    <td>Cierran la ventana emergente activa sin guardar cambios.</td>
+                    <td><strong>Misma página</strong></td>
+                    <td>
+                        <span class="tag-modal">Modal</span> <span class="tag-danger">Crítico</span> 
+                        Ocultan la modal y devuelven el foco y control a la pantalla principal.
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="elem-name">Barra de Navegación Inferior: Botón «Inicio»</span><br>
+                        <span class="elem-tag">Pestaña de navegación</span>
+                    </td>
+                    <td>Barra fija inferior (extremo izquierdo)</td>
+                    <td>Navega a la pantalla de bienvenida y catálogo.</td>
+                    <td><strong>PRINCIPAL.html</strong></td>
+                    <td>
+                        <span class="tag-redirect">Redirige</span> 
+                        Mantiene o recarga la vista principal.
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="elem-name">Barra de Navegación Inferior: Botón «Secciones»</span><br>
+                        <span class="elem-tag">Pestaña de navegación</span>
+                    </td>
+                    <td>Barra fija inferior</td>
+                    <td>Conduce al catálogo organizado por pasillos y departamentos.</td>
+                    <td><strong>SECCIONES.html</strong></td>
+                    <td>
+                        <span class="tag-redirect">Redirige</span> 
+                        Carga la pantalla con todos los departamentos del supermercado.
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="elem-name">Barra de Navegación Inferior: Botón «Favoritos»</span><br>
+                        <span class="elem-tag">Pestaña de navegación</span>
+                    </td>
+                    <td>Barra fija inferior</td>
+                    <td>Conduce a la lista de artículos guardados por el cliente.</td>
+                    <td><strong>FAVORITOS.html</strong></td>
+                    <td>
+                        <span class="tag-redirect">Redirige</span> 
+                        Carga la pantalla de productos marcados con corazón.
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="elem-name">Barra de Navegación Inferior: Botón «Carrito» ($0.00)</span><br>
+                        <span class="elem-tag">Pestaña de navegación con badge</span>
+                    </td>
+                    <td>Barra fija inferior</td>
+                    <td>Conduce a la canasta de compras.</td>
+                    <td><strong>CARRITO.html</strong></td>
+                    <td>
+                        <span class="tag-redirect">Redirige</span> 
+                        Muestra el conteo de artículos, monto acumulado y abre el detalle completo de la canasta.
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="elem-name">Barra de Navegación Inferior: Botón «Mi Cuenta»</span><br>
+                        <span class="elem-tag">Pestaña de navegación</span>
+                    </td>
+                    <td>Barra fija inferior (extremo derecho)</td>
+                    <td>Abre el menú de usuario o perfil personal.</td>
+                    <td><strong>Hoja deslizante (#sheetUsuario) o CUENTA.html</strong></td>
+                    <td>
+                        <span class="tag-redirect">Redirige</span> 
+                        Permite acceder a los datos personales, historial y configuración.
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="section-container" id="mod-secciones">
+        <div class="section-header">
+            <span class="section-title">3. Pasillos y Departamentos</span>
+            <span class="section-meta">Archivo: SECCIONES.html (7 elementos)</span>
+        </div>
+        <div class="section-desc">
+            <strong>Objetivo:</strong> Directorio visual de departamentos del supermercado (Frutas y Verduras, Lácteos y Huevos, Carnicería y Pollo, Panadería Artesanal, Abarrotes y Despensa) con contadores dinámicos de stock.
+        </div>
+        <table class="pdf-table">
+            <thead>
+                <tr>
+                    <th style="width: 22%;">Elemento / Botón</th>
+                    <th style="width: 18%;">Ubicación</th>
+                    <th style="width: 20%;">¿Qué hace?</th>
+                    <th style="width: 17%;">¿A dónde dirige?</th>
+                    <th style="width: 23%;">¿Qué sucede al presionarlo?</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>
+                        <span class="elem-name">Botón «Volver» (Flecha izquierda)</span><br>
+                        <span class="elem-tag">Botón de retorno</span>
+                    </td>
+                    <td>Esquina superior izquierda de la cabecera</td>
+                    <td>Regresa a la pantalla previa.</td>
+                    <td><strong>PRINCIPAL.html</strong></td>
+                    <td>
+                        <span class="tag-redirect">Redirige</span> 
+                        Vuelve al catálogo general de la tienda.
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="elem-name">Tarjeta «Frutas y Verduras»</span><br>
+                        <span class="elem-tag">Tarjeta interactiva de departamento</span>
+                    </td>
+                    <td>Rejilla de departamentos de la tienda</td>
+                    <td>Abre el pasillo de frutas frescas, verduras y hortalizas.</td>
+                    <td><strong>CATEGORIA.html?cat=frutas</strong></td>
+                    <td>
+                        <span class="tag-redirect">Redirige</span> 
+                        Carga la pantalla de productos filtrados exclusivamente para frutas y verduras con stock en tiempo real.
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="elem-name">Tarjeta «Lácteos y Huevos»</span><br>
+                        <span class="elem-tag">Tarjeta interactiva de departamento</span>
+                    </td>
+                    <td>Rejilla de departamentos de la tienda</td>
+                    <td>Abre el pasillo de leche, quesos, yogur y huevos de granja.</td>
+                    <td><strong>CATEGORIA.html?cat=lacteos</strong></td>
+                    <td>
+                        <span class="tag-redirect">Redirige</span> 
+                        Carga la lista de lácteos y productos refrigerados.
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="elem-name">Tarjeta «Carnicería y Pollo»</span><br>
+                        <span class="elem-tag">Tarjeta interactiva de departamento</span>
+                    </td>
+                    <td>Rejilla de departamentos de la tienda</td>
+                    <td>Abre el pasillo de carnes rojas, aves y cortes frescos.</td>
+                    <td><strong>CATEGORIA.html?cat=carnes</strong></td>
+                    <td>
+                        <span class="tag-redirect">Redirige</span> 
+                        Carga la lista de cortes cárnicos disponibles en el supermercado.
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="elem-name">Tarjeta «Panadería Artesanal»</span><br>
+                        <span class="elem-tag">Tarjeta interactiva de departamento</span>
+                    </td>
+                    <td>Rejilla de departamentos de la tienda</td>
+                    <td>Abre el pasillo de pan dulce, bolillos, pasteles y repostería.</td>
+                    <td><strong>CATEGORIA.html?cat=panaderia</strong></td>
+                    <td>
+                        <span class="tag-redirect">Redirige</span> 
+                        Carga el catálogo de productos horneados del día.
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="elem-name">Tarjeta «Abarrotes y Despensa»</span><br>
+                        <span class="elem-tag">Tarjeta interactiva de departamento</span>
+                    </td>
+                    <td>Rejilla de departamentos de la tienda</td>
+                    <td>Abre el pasillo de granos, aceites, pastas, enlatados y condimentos.</td>
+                    <td><strong>CATEGORIA.html?cat=abarrotes</strong></td>
+                    <td>
+                        <span class="tag-redirect">Redirige</span> 
+                        Carga los artículos básicos de despensa del hogar.
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="elem-name">Barra de Navegación Inferior (5 pestañas)</span><br>
+                        <span class="elem-tag">Navegación global</span>
+                    </td>
+                    <td>Pie fijo de la pantalla</td>
+                    <td>Permite moverse entre Inicio, Secciones (activa), Favoritos, Carrito y Mi Cuenta.</td>
+                    <td><strong>Vistas correspondientes de la tienda</strong></td>
+                    <td>
+                        
+                        Permite navegación fluida con un solo toque desde cualquier teléfono o dispositivo.
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="section-container" id="mod-categoria">
+        <div class="section-header">
+            <span class="section-title">4. Catálogo por Pasillo / Categoría</span>
+            <span class="section-meta">Archivo: CATEGORIA.html (9 elementos)</span>
+        </div>
+        <div class="section-desc">
+            <strong>Objetivo:</strong> Listado de artículos correspondientes a una categoría específica con buscador interno, filtro por subcategoría, ordenamiento, tarjetas interactivas y ficha modal de producto.
+        </div>
+        <table class="pdf-table">
+            <thead>
+                <tr>
+                    <th style="width: 22%;">Elemento / Botón</th>
+                    <th style="width: 18%;">Ubicación</th>
+                    <th style="width: 20%;">¿Qué hace?</th>
+                    <th style="width: 17%;">¿A dónde dirige?</th>
+                    <th style="width: 23%;">¿Qué sucede al presionarlo?</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>
+                        <span class="elem-name">Botón «Volver a Secciones»</span><br>
+                        <span class="elem-tag">Botón de retorno</span>
+                    </td>
+                    <td>Cabecera superior izquierda</td>
+                    <td>Regresa al menú general de departamentos.</td>
+                    <td><strong>SECCIONES.html</strong></td>
+                    <td>
+                        <span class="tag-redirect">Redirige</span> 
+                        Abandona la categoría actual y regresa a la lista completa de pasillos.
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="elem-name">Buscador de Pasillo (Input de búsqueda)</span><br>
+                        <span class="elem-tag">Campo de filtro en tiempo real</span>
+                    </td>
+                    <td>Barra superior debajo del título de la categoría</td>
+                    <td>Filtra los artículos del pasillo por nombre o etiqueta.</td>
+                    <td><strong>Misma página</strong></td>
+                    <td>
+                        
+                        Actualiza la lista al instante con los artículos que coinciden con el texto ingresado.
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="elem-name">Botón «Limpiar» (Búsqueda)</span><br>
+                        <span class="elem-tag">Botón de acción rápida</span>
+                    </td>
+                    <td>Aparece cuando hay texto en el buscador</td>
+                    <td>Borra el término buscado y restaura los productos de la categoría.</td>
+                    <td><strong>Misma página</strong></td>
+                    <td>
+                        
+                        Vacía el input de búsqueda y vuelve a mostrar todos los artículos del pasillo.
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="elem-name">Chips de Filtro de Subcategoría</span><br>
+                        <span class="elem-tag">Botones de filtro horizontal</span>
+                    </td>
+                    <td>Carrusel de etiquetas debajo del buscador</td>
+                    <td>Filtran subgrupos (ej. Manzanas, Cítricos, Hojas verdes).</td>
+                    <td><strong>Misma página</strong></td>
+                    <td>
+                        
+                        Muestra únicamente los productos pertenecientes al subgrupo pulsado.
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="elem-name">Icono de Corazón en Producto</span><br>
+                        <span class="elem-tag">Icono interactivo de favoritos</span>
+                    </td>
+                    <td>Esquina superior derecha de cada tarjeta de producto</td>
+                    <td>Alterna el estado de favorito del producto.</td>
+                    <td><strong>Misma página</strong></td>
+                    <td>
+                        
+                        Guarda o quita el artículo de la lista de favoritos de localStorage y actualiza el icono.
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="elem-name">Botón «+ Agregar» en Tarjeta</span><br>
+                        <span class="elem-tag">Botón de acción</span>
+                    </td>
+                    <td>Pie de la tarjeta de producto</td>
+                    <td>Agrega una unidad a la canasta de compras.</td>
+                    <td><strong>Misma página</strong></td>
+                    <td>
+                        <span class="tag-alert">Alerta</span> 
+                        Suma el artículo al carrito, refresca el total en la barra inferior y muestra confirmación visual.
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="elem-name">Clic en la Tarjeta de Producto</span><br>
+                        <span class="elem-tag">Tarjeta interactiva</span>
+                    </td>
+                    <td>Cuerpo de la tarjeta del producto</td>
+                    <td>Abre el detalle y especificaciones del producto.</td>
+                    <td><strong>Modal de Detalle (#modalDetalleProducto)</strong></td>
+                    <td>
+                        <span class="tag-modal">Modal</span> 
+                        Permite ver imagen grande, descripción completa, elegir cantidad y añadir a la canasta.
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="elem-name">Botones «−», «+» y «Agregar a mi Canasta»</span><br>
+                        <span class="elem-tag">Controles modales</span>
+                    </td>
+                    <td>Modal de detalle de producto</td>
+                    <td>Modifican la cantidad deseada e integran el pedido al carrito.</td>
+                    <td><strong>Misma página</strong></td>
+                    <td>
+                        <span class="tag-modal">Modal</span> 
+                        Calcula el costo por unidad/peso, agrega el lote a la canasta y cierra la ventana emergente.
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="elem-name">Botón «Ver todas las secciones»</span><br>
+                        <span class="elem-tag">Botón de estado vacío</span>
+                    </td>
+                    <td>Aparece si la categoría o búsqueda no tiene productos</td>
+                    <td>Conduce de regreso a la lista general de departamentos.</td>
+                    <td><strong>SECCIONES.html</strong></td>
+                    <td>
+                        <span class="tag-redirect">Redirige</span> 
+                        Permite al cliente continuar navegando en otros pasillos disponibles.
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="section-container" id="mod-carrito">
+        <div class="section-header">
+            <span class="section-title">5. Canasta de Compras</span>
+            <span class="section-meta">Archivo: CARRITO.html (6 elementos)</span>
+        </div>
+        <div class="section-desc">
+            <strong>Objetivo:</strong> Detalle completo de productos en la canasta, medidor de progreso de envío gratis, botones de incremento/decremento, eliminación de productos, cálculo de descuentos Club y pase a caja.
+        </div>
+        <table class="pdf-table">
+            <thead>
+                <tr>
+                    <th style="width: 22%;">Elemento / Botón</th>
+                    <th style="width: 18%;">Ubicación</th>
+                    <th style="width: 20%;">¿Qué hace?</th>
+                    <th style="width: 17%;">¿A dónde dirige?</th>
+                    <th style="width: 23%;">¿Qué sucede al presionarlo?</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>
+                        <span class="elem-name">Botón «Volver al Inicio»</span><br>
+                        <span class="elem-tag">Botón de navegación</span>
+                    </td>
+                    <td>Cabecera superior izquierda</td>
+                    <td>Regresa a la pantalla principal de la tienda.</td>
+                    <td><strong>PRINCIPAL.html</strong></td>
+                    <td>
+                        <span class="tag-redirect">Redirige</span> 
+                        Permite al usuario continuar comprando o agregando más productos a la canasta.
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="elem-name">Botón «−» (Disminuir Cantidad)</span><br>
+                        <span class="elem-tag">Botón de control de cantidad</span>
+                    </td>
+                    <td>Junto a cada producto dentro de la canasta</td>
+                    <td>Resta una unidad del producto seleccionado.</td>
+                    <td><strong>Misma página</strong></td>
+                    <td>
+                        <span class="tag-danger">Crítico</span> 
+                        Reduce la cantidad; si la cantidad llega a 0, elimina el artículo de la canasta y recalcula subtotales.
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="elem-name">Botón «+» (Aumentar Cantidad)</span><br>
+                        <span class="elem-tag">Botón de control de cantidad</span>
+                    </td>
+                    <td>Junto a cada producto dentro de la canasta</td>
+                    <td>Aumenta una unidad del producto seleccionado.</td>
+                    <td><strong>Misma página</strong></td>
+                    <td>
+                        
+                        Suma una pieza más si hay disponibilidad en stock; si alcanza el límite de inventario, se deshabilita automáticamente.
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="elem-name">Botón «Eliminar» (Icono de Bote de Basura)</span><br>
+                        <span class="elem-tag">Botón de descarte</span>
+                    </td>
+                    <td>Costado derecho de cada fila de producto en la canasta</td>
+                    <td>Elimina el producto de la canasta completamente.</td>
+                    <td><strong>Misma página</strong></td>
+                    <td>
+                        
+                        Quita todas las unidades de ese artículo, recalcula el total y muestra una notificación en pantalla.
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="elem-name">Botón «Continuar al Pago»</span><br>
+                        <span class="elem-tag">Llamada a la acción principal (CTA)</span>
+                    </td>
+                    <td>Pie del resumen de costos de la compra</td>
+                    <td>Inicia el flujo de cobro, selección de horario y confirmación.</td>
+                    <td><strong>CHECKOUT.html</strong></td>
+                    <td>
+                        <span class="tag-redirect">Redirige</span> 
+                        Pasa los artículos a la pantalla de finalización de compra para confirmar dirección, horario y método de pago.
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="elem-name">Botón «Explorar Catálogo» (Estado Vacío)</span><br>
+                        <span class="elem-tag">Botón de acción rápida</span>
+                    </td>
+                    <td>Centro de la pantalla cuando la canasta está vacía</td>
+                    <td>Conduce al cliente a la tienda para empezar a comprar.</td>
+                    <td><strong>PRINCIPAL.html</strong></td>
+                    <td>
+                        <span class="tag-redirect">Redirige</span> 
+                        Abre el catálogo principal para que el usuario elija productos frescos.
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="section-container" id="mod-checkout">
+        <div class="section-header">
+            <span class="section-title">6. Proceso de Pago y Checkout</span>
+            <span class="section-meta">Archivo: CHECKOUT.html (15 elementos)</span>
+        </div>
+        <div class="section-desc">
+            <strong>Objetivo:</strong> Finalización de compra: selector de tipo de entrega (domicilio / retiro en sucursal), selección de ventana de horario, selección de método de pago (Tarjeta, Efectivo, PayPal), edición de domicilio y generación de código QR de comprobante.
+        </div>
+        <table class="pdf-table">
+            <thead>
+                <tr>
+                    <th style="width: 22%;">Elemento / Botón</th>
+                    <th style="width: 18%;">Ubicación</th>
+                    <th style="width: 20%;">¿Qué hace?</th>
+                    <th style="width: 17%;">¿A dónde dirige?</th>
+                    <th style="width: 23%;">¿Qué sucede al presionarlo?</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>
+                        <span class="elem-name">Botón «Volver al Carrito»</span><br>
+                        <span class="elem-tag">Botón de retorno</span>
+                    </td>
+                    <td>Cabecera superior izquierda</td>
+                    <td>Regresa a la canasta de compras.</td>
+                    <td><strong>CARRITO.html</strong></td>
+                    <td>
+                        <span class="tag-redirect">Redirige</span> 
+                        Permite revisar o modificar los productos antes de pagar.
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="elem-name">Opción «Entrega a Domicilio»</span><br>
+                        <span class="elem-tag">Selector de tipo de entrega</span>
+                    </td>
+                    <td>Paso 1: Selector de tipo de entrega</td>
+                    <td>Configura la orden para despacho con repartidor en motocicleta.</td>
+                    <td><strong>Misma página</strong></td>
+                    <td>
+                        
+                        Activa el panel de dirección de domicilio y aplica el costo o beneficio de envío correspondiente.
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="elem-name">Opción «Recoger en Tienda (Pickup)»</span><br>
+                        <span class="elem-tag">Selector de tipo de entrega</span>
+                    </td>
+                    <td>Paso 1: Selector de tipo de entrega</td>
+                    <td>Configura la orden para recolección en sucursal física.</td>
+                    <td><strong>Misma página</strong></td>
+                    <td>
+                        
+                        Oculta el costo de envío ($0.00), muestra los datos de la sucursal Toluca Centro e instrucciones de retiro.
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="elem-name">Botón «Editar» Dirección de Entrega</span><br>
+                        <span class="elem-tag">Botón de formulario</span>
+                    </td>
+                    <td>Junto al título de dirección de entrega</td>
+                    <td>Abre el diálogo para modificar el domicilio de entrega.</td>
+                    <td><strong>Modal «Actualizar Dirección de Entrega» (#modalEditarDireccionCheckout)</strong></td>
+                    <td>
+                        <span class="tag-modal">Modal</span> 
+                        Permite corregir calle, colonia, código postal, ciudad, teléfono y referencias del lugar.
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="elem-name">Botón «Guardar Nueva Dirección» (Modal)</span><br>
+                        <span class="elem-tag">Botón de formulario modal</span>
+                    </td>
+                    <td>Pie del modal de edición de dirección de checkout</td>
+                    <td>Guarda los cambios de dirección en MySQL y en la sesión actual.</td>
+                    <td><strong>Misma página</strong></td>
+                    <td>
+                        <span class="tag-modal">Modal</span> 
+                        Actualiza la tarjeta de dirección con los nuevos datos ingresados y cierra la ventana emergente.
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="elem-name">Opciones de Horario de Entrega («Hoy Express» / «Hoy Tarde»)</span><br>
+                        <span class="elem-tag">Selector de franja horaria</span>
+                    </td>
+                    <td>Paso 2: Horario de entrega</td>
+                    <td>Permite elegir la hora preferida de recepción.</td>
+                    <td><strong>Misma página</strong></td>
+                    <td>
+                        <span class="tag-modal">Modal</span> 
+                        Marca la tarjeta horaria elegida y asocia la ventana de entrega al pedido.
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="elem-name">Opción «Tarjeta de Débito / Crédito»</span><br>
+                        <span class="elem-tag">Selector directo de método de pago</span>
+                    </td>
+                    <td>Paso 3: Métodos de pago</td>
+                    <td>Selecciona el pago con tarjeta bancaria (Visa, Mastercard, Amex).</td>
+                    <td><strong>Misma página</strong></td>
+                    <td>
+                        
+                        Despliega los campos seguros para capturar número de tarjeta (16 dígitos), fecha de vencimiento (MM/AA) y código CVV.
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="elem-name">Opción «Pago Contra Entrega (Efectivo)»</span><br>
+                        <span class="elem-tag">Selector directo de método de pago</span>
+                    </td>
+                    <td>Paso 3: Métodos de pago</td>
+                    <td>Selecciona pagar en efectivo al momento de recibir el pedido en la puerta.</td>
+                    <td><strong>Misma página</strong></td>
+                    <td>
+                        
+                        Oculta los formularios de tarjeta bancaria y ajusta la orden para cobro contra entrega.
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="elem-name">Opción «PayPal»</span><br>
+                        <span class="elem-tag">Selector directo de método de pago</span>
+                    </td>
+                    <td>Paso 3: Métodos de pago</td>
+                    <td>Selecciona la pasarela de pago digital PayPal.</td>
+                    <td><strong>Misma página</strong></td>
+                    <td>
+                        
+                        Prepara la integración del botón oficial de PayPal para procesar la transacción digitalmente.
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="elem-name">Botón «Cambiar» (Método de Pago)</span><br>
+                        <span class="elem-tag">Botón modal</span>
+                    </td>
+                    <td>Junto al encabezado del Paso 3 de pago</td>
+                    <td>Abre la ventana modal alternativa de métodos de pago.</td>
+                    <td><strong>Modal «Método de Pago» (#modalSeleccionPago)</strong></td>
+                    <td>
+                        <span class="tag-modal">Modal</span> 
+                        Permite conmutar entre pestañas de tarjeta o pasarela externa con explicaciones de seguridad.
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="elem-name">Botón «Confirmar y Pagar $[Total]»</span><br>
+                        <span class="elem-tag">Llamada a la acción final (CTA)</span>
+                    </td>
+                    <td>Pie de la página de checkout</td>
+                    <td>Valida todos los campos y procesa la compra en la base de datos.</td>
+                    <td><strong>Modal «¡Pedido Confirmado con Éxito!» (#modalConfirmacion)</strong></td>
+                    <td>
+                        <span class="tag-modal">Modal</span> 
+                        Genera el pedido en la base de datos MySQL, descuenta las existencias de inventario, limpia la canasta, crea un folio único (ej. ORD-XXXX) y genera un código QR descargable con el comprobante digital.
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="elem-name">Botón «Guardar QR»</span><br>
+                        <span class="elem-tag">Botón de descarga</span>
+                    </td>
+                    <td>Dentro de la ventana de confirmación del pedido</td>
+                    <td>Descarga la imagen del código QR en formato PNG.</td>
+                    <td><strong>Descarga directa al dispositivo</strong></td>
+                    <td>
+                        
+                        Guarda el código QR en la galería o carpeta de descargas del usuario para presentarlo al repartidor o en tienda.
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="elem-name">Botón «Imprimir / Guardar comprobante PDF»</span><br>
+                        <span class="elem-tag">Botón de impresión</span>
+                    </td>
+                    <td>Dentro de la ventana de confirmación del pedido</td>
+                    <td>Abre el asistente de impresión del navegador.</td>
+                    <td><strong>Diálogo del sistema operativo (Impresora / PDF)</strong></td>
+                    <td>
+                        
+                        Genera un ticket limpio formateado para imprimir en papel o guardar como archivo PDF digital.
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="elem-name">Botón «Rastrear Repartidor en Tiempo Real»</span><br>
+                        <span class="elem-tag">Botón de seguimiento</span>
+                    </td>
+                    <td>Pie del modal de confirmación de pedido</td>
+                    <td>Conduce a la pantalla de seguimiento del pedido recién creado.</td>
+                    <td><strong>PEDIDOS.html</strong></td>
+                    <td>
+                        <span class="tag-redirect">Redirige</span> 
+                        Abre el historial donde el cliente puede consultar el estatus en vivo («En preparación», «En camino», «Entregado»).
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="elem-name">Botón «Volver a la Tienda»</span><br>
+                        <span class="elem-tag">Botón secundario</span>
+                    </td>
+                    <td>Pie del modal de confirmación de pedido</td>
+                    <td>Regresa al catálogo general tras haber comprado.</td>
+                    <td><strong>PRINCIPAL.html</strong></td>
+                    <td>
+                        <span class="tag-redirect">Redirige</span> 
+                        Regresa a la pantalla principal para seguir explorando productos.
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="section-container" id="mod-pedidos">
+        <div class="section-header">
+            <span class="section-title">7. Mis Pedidos y Rastreo</span>
+            <span class="section-meta">Archivo: PEDIDOS.html (7 elementos)</span>
+        </div>
+        <div class="section-desc">
+            <strong>Objetivo:</strong> Historial de pedidos realizados por el usuario con seguimiento de estatus en tiempo real, opciones para volver a pedir, ver código QR de recolección y ticket imprimible.
+        </div>
+        <table class="pdf-table">
+            <thead>
+                <tr>
+                    <th style="width: 22%;">Elemento / Botón</th>
+                    <th style="width: 18%;">Ubicación</th>
+                    <th style="width: 20%;">¿Qué hace?</th>
+                    <th style="width: 17%;">¿A dónde dirige?</th>
+                    <th style="width: 23%;">¿Qué sucede al presionarlo?</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>
+                        <span class="elem-name">Botón «Volver al Inicio»</span><br>
+                        <span class="elem-tag">Botón de navegación</span>
+                    </td>
+                    <td>Cabecera superior izquierda</td>
+                    <td>Regresa al catálogo general.</td>
+                    <td><strong>PRINCIPAL.html</strong></td>
+                    <td>
+                        <span class="tag-redirect">Redirige</span> 
+                        Regresa a la tienda principal.
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="elem-name">Botón «Volver a Pedir»</span><br>
+                        <span class="elem-tag">Botón de acción rápida</span>
+                    </td>
+                    <td>En cada tarjeta de pedido en el historial</td>
+                    <td>Copia los mismos productos del pedido anterior directamente a la canasta.</td>
+                    <td><strong>CARRITO.html</strong></td>
+                    <td>
+                        <span class="tag-redirect">Redirige</span> 
+                        Agrega los artículos a la canasta activa y redirige a la vista del carrito para pagar rápidamente.
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="elem-name">Botón «Ver QR»</span><br>
+                        <span class="elem-tag">Botón modal</span>
+                    </td>
+                    <td>En cada tarjeta de pedido en el historial</td>
+                    <td>Abre la ventana con el código QR del pedido.</td>
+                    <td><strong>Modal «Código QR del Pedido» (#modalQRPedido)</strong></td>
+                    <td>
+                        <span class="tag-modal">Modal</span> 
+                        Despliega el código QR en gran tamaño junto con el folio para escaneo en caja o entrega.
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="elem-name">Botón «Guardar QR» (Dentro del modal QR)</span><br>
+                        <span class="elem-tag">Botón de descarga</span>
+                    </td>
+                    <td>Pie del modal de código QR</td>
+                    <td>Descarga el QR en formato PNG en el dispositivo.</td>
+                    <td><strong>Descarga en el navegador</strong></td>
+                    <td>
+                        
+                        Guarda la imagen para que el cliente la tenga sin necesidad de internet.
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="elem-name">Botón «Ver Ticket»</span><br>
+                        <span class="elem-tag">Botón modal</span>
+                    </td>
+                    <td>En cada tarjeta de pedido en el historial</td>
+                    <td>Abre el recibo detallado del pedido.</td>
+                    <td><strong>Modal «Ticket Digital de Compra» (#modalTicketDigital)</strong></td>
+                    <td>
+                        <span class="tag-modal">Modal</span> 
+                        Muestra el desglose de productos, cantidades, precios unitarios, subtotal, IVA, descuentos y dirección de entrega.
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="elem-name">Botón «Imprimir / Guardar PDF» (Modal Ticket)</span><br>
+                        <span class="elem-tag">Botón de impresión</span>
+                    </td>
+                    <td>Pie del ticket digital</td>
+                    <td>Abre el menú de impresión del dispositivo.</td>
+                    <td><strong>Diálogo del sistema (Impresora / PDF)</strong></td>
+                    <td>
+                        
+                        Imprime el ticket térmico formal de compra.
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="elem-name">Botón «Ir a Comprar» (Estado Vacío)</span><br>
+                        <span class="elem-tag">Botón de llamada a la acción</span>
+                    </td>
+                    <td>Aparece cuando el usuario aún no tiene compras registradas</td>
+                    <td>Conduce al catálogo para hacer el primer pedido.</td>
+                    <td><strong>PRINCIPAL.html</strong></td>
+                    <td>
+                        <span class="tag-redirect">Redirige</span> 
+                        Lleva al usuario a la tienda principal.
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="section-container" id="mod-favoritos">
+        <div class="section-header">
+            <span class="section-title">8. Mis Favoritos</span>
+            <span class="section-meta">Archivo: FAVORITOS.html (4 elementos)</span>
+        </div>
+        <div class="section-desc">
+            <strong>Objetivo:</strong> Espacio donde el usuario consulta todos los productos guardados con corazón para recompra rápida o seguimiento de ofertas.
+        </div>
+        <table class="pdf-table">
+            <thead>
+                <tr>
+                    <th style="width: 22%;">Elemento / Botón</th>
+                    <th style="width: 18%;">Ubicación</th>
+                    <th style="width: 20%;">¿Qué hace?</th>
+                    <th style="width: 17%;">¿A dónde dirige?</th>
+                    <th style="width: 23%;">¿Qué sucede al presionarlo?</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>
+                        <span class="elem-name">Botón «Volver al Inicio»</span><br>
+                        <span class="elem-tag">Botón de navegación</span>
+                    </td>
+                    <td>Cabecera superior izquierda</td>
+                    <td>Regresa al catálogo general.</td>
+                    <td><strong>PRINCIPAL.html</strong></td>
+                    <td>
+                        <span class="tag-redirect">Redirige</span> 
+                        Vuelve a la pantalla principal.
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="elem-name">Icono de Corazón Rojo en Tarjeta</span><br>
+                        <span class="elem-tag">Icono interactivo de descarte</span>
+                    </td>
+                    <td>Esquina superior derecha de cada tarjeta en favoritos</td>
+                    <td>Retira el producto de la lista de favoritos.</td>
+                    <td><strong>Misma página</strong></td>
+                    <td>
+                        
+                        Quita el producto de la vista, actualiza la lista en memoria y muestra notificación de que se removió de favoritos.
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="elem-name">Botón «+ Agregar» en Tarjeta de Favorito</span><br>
+                        <span class="elem-tag">Botón de acción rápida</span>
+                    </td>
+                    <td>Pie de la tarjeta de producto</td>
+                    <td>Suma el artículo preferido directamente a la canasta de compras.</td>
+                    <td><strong>Misma página</strong></td>
+                    <td>
+                        <span class="tag-alert">Alerta</span> 
+                        Incrementa el contador del carrito, suma al total y muestra confirmación visual.
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="elem-name">Botón «Explorar Catálogo» (Estado Vacío)</span><br>
+                        <span class="elem-tag">Botón de acción rápida</span>
+                    </td>
+                    <td>Centro de la pantalla cuando no hay favoritos guardados</td>
+                    <td>Invita al cliente a buscar productos y marcarlos con corazón.</td>
+                    <td><strong>PRINCIPAL.html</strong></td>
+                    <td>
+                        <span class="tag-redirect">Redirige</span> 
+                        Abre el catálogo principal de la tienda.
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="section-container" id="mod-cuenta">
+        <div class="section-header">
+            <span class="section-title">9. Mi Cuenta y Perfil</span>
+            <span class="section-meta">Archivo: CUENTA.html (12 elementos)</span>
+        </div>
+        <div class="section-desc">
+            <strong>Objetivo:</strong> Gestión de datos personales del cliente, actualización de foto de perfil (avatar), direcciones de entrega, acceso a pedidos, quejas y cierre de sesión seguro.
+        </div>
+        <table class="pdf-table">
+            <thead>
+                <tr>
+                    <th style="width: 22%;">Elemento / Botón</th>
+                    <th style="width: 18%;">Ubicación</th>
+                    <th style="width: 20%;">¿Qué hace?</th>
+                    <th style="width: 17%;">¿A dónde dirige?</th>
+                    <th style="width: 23%;">¿Qué sucede al presionarlo?</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>
+                        <span class="elem-name">Botón «Volver al Inicio»</span><br>
+                        <span class="elem-tag">Botón de navegación</span>
+                    </td>
+                    <td>Cabecera superior izquierda</td>
+                    <td>Regresa al catálogo general de la tienda.</td>
+                    <td><strong>PRINCIPAL.html</strong></td>
+                    <td>
+                        <span class="tag-redirect">Redirige</span> 
+                        Vuelve a la pantalla de inicio de SúperFresko.
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="elem-name">Selector de Foto de Perfil (Avatar interactivo)</span><br>
+                        <span class="elem-tag">Carga de archivo de imagen</span>
+                    </td>
+                    <td>Sobre el círculo de foto de perfil</td>
+                    <td>Permite elegir una fotografía desde el dispositivo.</td>
+                    <td><strong>Explorador de archivos del sistema</strong></td>
+                    <td>
+                        
+                        Lee la imagen, la convierte a base64, actualiza el avatar visual al instante y la almacena en el perfil del usuario.
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="elem-name">Botón «Editar Mis Datos»</span><br>
+                        <span class="elem-tag">Botón modal</span>
+                    </td>
+                    <td>Cabecera del resumen de perfil</td>
+                    <td>Abre la ventana para editar nombre completo y teléfono.</td>
+                    <td><strong>Modal «Editar Datos Personales» (#modalEditarPerfil)</strong></td>
+                    <td>
+                        <span class="tag-modal">Modal</span> 
+                        Permite modificar el nombre y teléfono del cliente.
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="elem-name">Botón «Guardar Cambios» (Modal Datos Personales)</span><br>
+                        <span class="elem-tag">Botón de formulario</span>
+                    </td>
+                    <td>Pie del modal de datos personales</td>
+                    <td>Actualiza la información en MySQL y en la sesión activa.</td>
+                    <td><strong>Misma página</strong></td>
+                    <td>
+                        <span class="tag-modal">Modal</span> 
+                        Refresca el nombre en pantalla, guarda los cambios en la base de datos y cierra la ventana emergente.
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="elem-name">Opción «Direcciones de Entrega»</span><br>
+                        <span class="elem-tag">Opción de menú / Botón modal</span>
+                    </td>
+                    <td>Lista de opciones de cuenta</td>
+                    <td>Abre la vista de gestión de domicilio.</td>
+                    <td><strong>Modal «Mis Direcciones de Entrega» (#modalDirecciones)</strong></td>
+                    <td>
+                        <span class="tag-modal">Modal</span> 
+                        Muestra la dirección principal registrada y permite editarla mediante el botón «Editar esta Dirección».
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="elem-name">Opción «Membresía Club Ahorro+»</span><br>
+                        <span class="elem-tag">Enlace de navegación</span>
+                    </td>
+                    <td>Lista de opciones de cuenta</td>
+                    <td>Conduce al portal del Club de fidelidad.</td>
+                    <td><strong>CLUB.html</strong></td>
+                    <td>
+                        <span class="tag-redirect">Redirige</span> 
+                        Muestra el estatus de membresía, puntos acumulados y código de barras de socio.
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="elem-name">Opción «Mis Pedidos y Facturas»</span><br>
+                        <span class="elem-tag">Enlace de navegación</span>
+                    </td>
+                    <td>Lista de opciones de cuenta</td>
+                    <td>Conduce al historial de compras.</td>
+                    <td><strong>PEDIDOS.html</strong></td>
+                    <td>
+                        <span class="tag-redirect">Redirige</span> 
+                        Abre la lista de pedidos anteriores con sus tickets digitales y códigos QR.
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="elem-name">Opción «Lista de Favoritos»</span><br>
+                        <span class="elem-tag">Enlace de navegación</span>
+                    </td>
+                    <td>Lista de opciones de cuenta</td>
+                    <td>Conduce a los artículos guardados.</td>
+                    <td><strong>FAVORITOS.html</strong></td>
+                    <td>
+                        <span class="tag-redirect">Redirige</span> 
+                        Abre los productos marcados con corazón.
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="elem-name">Opción «Quejas y Soporte»</span><br>
+                        <span class="elem-tag">Enlace de navegación</span>
+                    </td>
+                    <td>Lista de opciones de cuenta</td>
+                    <td>Conduce al sistema de atención a clientes y reportes.</td>
+                    <td><strong>QUEJAS.html</strong></td>
+                    <td>
+                        <span class="tag-redirect">Redirige</span> 
+                        Abre la pantalla para levantar quejas o consultar reportes previos.
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="elem-name">Opción «Métodos de Pago Guardados»</span><br>
+                        <span class="elem-tag">Enlace de navegación</span>
+                    </td>
+                    <td>Lista de opciones de cuenta</td>
+                    <td>Conduce a la pantalla de pago y tarjetas.</td>
+                    <td><strong>CHECKOUT.html</strong></td>
+                    <td>
+                        <span class="tag-redirect">Redirige</span> 
+                        Permite consultar opciones de cobro disponibles.
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="elem-name">Botón «Cerrar Sesión»</span><br>
+                        <span class="elem-tag">Botón de advertencia</span>
+                    </td>
+                    <td>Pie del menú de opciones de cuenta</td>
+                    <td>Abre el diálogo para desconectar la cuenta.</td>
+                    <td><strong>Modal «Confirmar Cierre de Sesión» (#modalConfirmarCerrarSesionCuenta)</strong></td>
+                    <td>
+                        <span class="tag-modal">Modal</span> 
+                        Muestra advertencia para evitar cerrar la sesión por descuido.
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="elem-name">Botón «Sí, Cerrar Sesión» (Confirmación)</span><br>
+                        <span class="elem-tag">Botón de acción crítica</span>
+                    </td>
+                    <td>Dentro del modal de confirmación</td>
+                    <td>Borra la sesión activa del usuario.</td>
+                    <td><strong>index.html?logout=1</strong></td>
+                    <td>
+                        <span class="tag-redirect">Redirige</span> 
+                        Limpia las credenciales en memoria y redirige a la pantalla de acceso.
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="section-container" id="mod-club">
+        <div class="section-header">
+            <span class="section-title">10. Club SúperFresko Ahorro+</span>
+            <span class="section-meta">Archivo: CLUB.html (4 elementos)</span>
+        </div>
+        <div class="section-desc">
+            <strong>Objetivo:</strong> Programa de recompensas y fidelidad para socios: activación de prueba gratis de 30 días, generación de tarjeta digital con código de barras interactivo (JsBarcode) y beneficios exclusivos.
+        </div>
+        <table class="pdf-table">
+            <thead>
+                <tr>
+                    <th style="width: 22%;">Elemento / Botón</th>
+                    <th style="width: 18%;">Ubicación</th>
+                    <th style="width: 20%;">¿Qué hace?</th>
+                    <th style="width: 17%;">¿A dónde dirige?</th>
+                    <th style="width: 23%;">¿Qué sucede al presionarlo?</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>
+                        <span class="elem-name">Botón «Volver al Inicio»</span><br>
+                        <span class="elem-tag">Botón de navegación</span>
+                    </td>
+                    <td>Cabecera superior izquierda</td>
+                    <td>Regresa al catálogo general.</td>
+                    <td><strong>PRINCIPAL.html</strong></td>
+                    <td>
+                        <span class="tag-redirect">Redirige</span> 
+                        Vuelve a la tienda de compras.
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="elem-name">Botón «Activar prueba gratis por 30 días»</span><br>
+                        <span class="elem-tag">Llamada a la acción principal</span>
+                    </td>
+                    <td>Centro de la tarjeta de membresía cuando está inactiva</td>
+                    <td>Activa la membresía del Club para el usuario actual.</td>
+                    <td><strong>Misma página</strong></td>
+                    <td>
+                        
+                        Emite un número de socio exclusivo, genera el código de barras digital en pantalla y activa descuentos automáticos del 10% en compras.
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="elem-name">Botón «Comprar con Beneficios Club»</span><br>
+                        <span class="elem-tag">Botón de navegación</span>
+                    </td>
+                    <td>Aparece cuando el usuario ya es socio activo</td>
+                    <td>Lleva al cliente al catálogo con sus descuentos activos.</td>
+                    <td><strong>PRINCIPAL.html</strong></td>
+                    <td>
+                        <span class="tag-redirect">Redirige</span> 
+                        Permite comprar aprovechando los precios especiales y envíos bonificados.
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="elem-name">Botón «Iniciar sesión o crear cuenta»</span><br>
+                        <span class="elem-tag">Botón de acceso</span>
+                    </td>
+                    <td>Aparece si un usuario no autenticado entra a la página</td>
+                    <td>Conduce al formulario de acceso para identificarse.</td>
+                    <td><strong>index.html</strong></td>
+                    <td>
+                        <span class="tag-redirect">Redirige</span> 
+                        Abre la pantalla de ingreso para registrarse y activar los beneficios.
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="section-container" id="mod-quejas">
+        <div class="section-header">
+            <span class="section-title">11. Atención a Clientes y Quejas</span>
+            <span class="section-meta">Archivo: QUEJAS.html (12 elementos)</span>
+        </div>
+        <div class="section-desc">
+            <strong>Objetivo:</strong> Portal de servicio al cliente: registro de reportes clasificados (retrasos, producto dañado, faltantes, cobro indebido), adjunto de fotografías como evidencia, asistente de voz interactivo y seguimiento con folios únicos.
+        </div>
+        <table class="pdf-table">
+            <thead>
+                <tr>
+                    <th style="width: 22%;">Elemento / Botón</th>
+                    <th style="width: 18%;">Ubicación</th>
+                    <th style="width: 20%;">¿Qué hace?</th>
+                    <th style="width: 17%;">¿A dónde dirige?</th>
+                    <th style="width: 23%;">¿Qué sucede al presionarlo?</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>
+                        <span class="elem-name">Botón «Volver a Mi Cuenta»</span><br>
+                        <span class="elem-tag">Botón de retorno</span>
+                    </td>
+                    <td>Cabecera superior izquierda</td>
+                    <td>Regresa al panel de perfil del usuario.</td>
+                    <td><strong>CUENTA.html</strong></td>
+                    <td>
+                        <span class="tag-redirect">Redirige</span> 
+                        Vuelve a la vista de cuenta del cliente.
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="elem-name">Botón de Accesibilidad (Símbolo de figura humana)</span><br>
+                        <span class="elem-tag">Botón de asistencia</span>
+                    </td>
+                    <td>Cabecera superior derecha</td>
+                    <td>Abre el panel de ajustes de accesibilidad y contraste.</td>
+                    <td><strong>Modal de accesibilidad universal</strong></td>
+                    <td>
+                        <span class="tag-modal">Modal</span> 
+                        Permite ajustar tamaño de texto, alto contraste y lectura por voz en la página.
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="elem-name">Pestaña «Nuevo Reporte»</span><br>
+                        <span class="elem-tag">Pestaña selectora</span>
+                    </td>
+                    <td>Barra superior de pestañas (#tabBtnNuevo)</td>
+                    <td>Muestra el formulario para redactar un problema o sugerencia.</td>
+                    <td><strong>Misma página (Formulario activo)</strong></td>
+                    <td>
+                        
+                        Habilita los campos para registrar un nuevo reporte de servicio.
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="elem-name">Pestaña «Mis Reportes (N)»</span><br>
+                        <span class="elem-tag">Pestaña selectora con contador</span>
+                    </td>
+                    <td>Barra superior de pestañas (#tabBtnHistorial)</td>
+                    <td>Muestra la lista de reportes registrados previamente.</td>
+                    <td><strong>Misma página (Historial activo)</strong></td>
+                    <td>
+                        
+                        Muestra los folios generados, estatus de resolución («Recibida», «En Revisión», «Resuelta») y notas del personal.
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="elem-name">Botón «Escuchar» (Asistente de voz)</span><br>
+                        <span class="elem-tag">Botón de accesibilidad por voz</span>
+                    </td>
+                    <td>Caja informativa de ayuda al usuario</td>
+                    <td>Reproduce en voz alta las instrucciones para levantar un reporte.</td>
+                    <td><strong>Audio en el navegador</strong></td>
+                    <td>
+                        
+                        Utiliza síntesis de voz en español para guiar a usuarios con dificultades de lectura.
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="elem-name">Menú desplegable «Tipo de Problema o Motivo»</span><br>
+                        <span class="elem-tag">Selector de opciones (Select)</span>
+                    </td>
+                    <td>Primer campo del formulario de reporte</td>
+                    <td>Permite seleccionar la causa de la queja.</td>
+                    <td><strong>Misma página</strong></td>
+                    <td>
+                        
+                        Clasifica el reporte entre: Retraso en entrega, Producto dañado, Faltante, Cobro indebido, Atención del repartidor u Otro.
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="elem-name">Menú desplegable «Pedido Asociado»</span><br>
+                        <span class="elem-tag">Selector de opciones (Select)</span>
+                    </td>
+                    <td>Segundo campo del formulario</td>
+                    <td>Vincula la queja a una compra previa del cliente.</td>
+                    <td><strong>Misma página</strong></td>
+                    <td>
+                        
+                        Permite relacionar el reclamo con un número de folio de orden específica o dejarlo como &#x27;Problema general&#x27;.
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="elem-name">Carga de Evidencia Fotográfica (Input file)</span><br>
+                        <span class="elem-tag">Selector de archivo</span>
+                    </td>
+                    <td>Tercer campo del formulario</td>
+                    <td>Permite adjuntar una foto de evidencia del producto o ticket.</td>
+                    <td><strong>Explorador de archivos del dispositivo</strong></td>
+                    <td>
+                        
+                        Carga la imagen y genera una vista previa miniatura en el formulario.
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="elem-name">Botón «Enviar Reporte a Soporte»</span><br>
+                        <span class="elem-tag">Botón de acción principal</span>
+                    </td>
+                    <td>Pie del formulario de nuevo reporte</td>
+                    <td>Valida los datos y registra la queja en el sistema.</td>
+                    <td><strong>Tarjeta de confirmación (Misma página)</strong></td>
+                    <td>
+                        
+                        Genera un folio único irrepetible (ej. QJ-XYZ123), guarda el reporte en la base de datos y despliega el comprobante verde de éxito.
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="elem-name">Botón «Ver Mis Reportes» (Post-envío)</span><br>
+                        <span class="elem-tag">Botón de navegación interna</span>
+                    </td>
+                    <td>Tarjeta de confirmación tras registrar una queja</td>
+                    <td>Cambia a la pestaña de historial de quejas.</td>
+                    <td><strong>Pestaña «Mis Reportes»</strong></td>
+                    <td>
+                        
+                        Muestra el nuevo reporte recién creado al principio de la lista de seguimiento.
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="elem-name">Botón «Registrar Otro Problema»</span><br>
+                        <span class="elem-tag">Botón de reinicio</span>
+                    </td>
+                    <td>Tarjeta de confirmación tras registrar una queja</td>
+                    <td>Limpia el formulario para registrar un caso adicional.</td>
+                    <td><strong>Pestaña «Nuevo Reporte»</strong></td>
+                    <td>
+                        
+                        Vacía los campos y deja la pantalla lista para capturar otra queja.
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="elem-name">Botón «Cancelar y Volver»</span><br>
+                        <span class="elem-tag">Botón de descarte</span>
+                    </td>
+                    <td>Pie del formulario</td>
+                    <td>Cancela la captura y regresa a la cuenta.</td>
+                    <td><strong>CUENTA.html</strong></td>
+                    <td>
+                        <span class="tag-redirect">Redirige</span> <span class="tag-danger">Crítico</span> 
+                        Abandona el formulario sin registrar nada.
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="section-container" id="mod-repartidor">
+        <div class="section-header">
+            <span class="section-title">12. Portal de Repartidor</span>
+            <span class="section-meta">Archivo: REPARTIDOR.html (2 elementos)</span>
+        </div>
+        <div class="section-desc">
+            <strong>Objetivo:</strong> Módulo operativo para el personal de reparto en motocicleta: captura de geolocalización GPS en tiempo real y transmisión de coordenadas a Firebase Realtime Database.
+        </div>
+        <table class="pdf-table">
+            <thead>
+                <tr>
+                    <th style="width: 22%;">Elemento / Botón</th>
+                    <th style="width: 18%;">Ubicación</th>
+                    <th style="width: 20%;">¿Qué hace?</th>
+                    <th style="width: 17%;">¿A dónde dirige?</th>
+                    <th style="width: 23%;">¿Qué sucede al presionarlo?</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>
+                        <span class="elem-name">Botón «Volver al Inicio»</span><br>
+                        <span class="elem-tag">Botón de retorno</span>
+                    </td>
+                    <td>Cabecera superior izquierda</td>
+                    <td>Regresa a la tienda principal.</td>
+                    <td><strong>PRINCIPAL.html</strong></td>
+                    <td>
+                        <span class="tag-redirect">Redirige</span> 
+                        Regresa al catálogo del supermercado.
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="elem-name">Botón «Iniciar Envío GPS»</span><br>
+                        <span class="elem-tag">Botón de transmisión GPS</span>
+                    </td>
+                    <td>Centro de la pantalla del repartidor</td>
+                    <td>Solicita permisos de ubicación al navegador e inicia el rastreo GPS en tiempo real.</td>
+                    <td><strong>Misma pantalla</strong></td>
+                    <td>
+                        
+                        Activa `navigator.geolocation.watchPosition` para enviar continuamente latitud y longitud a Firebase, permitiendo a los clientes rastrear el pedido en vivo.
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="section-container" id="mod-admin-login">
+        <div class="section-header">
+            <span class="section-title">13. Acceso al Panel Administrativo</span>
+            <span class="section-meta">Archivo: ADMIN_LOGIN.html (3 elementos)</span>
+        </div>
+        <div class="section-desc">
+            <strong>Objetivo:</strong> Puerta de entrada de seguridad para supervisores, encargados de inventario y administradores de la tienda.
+        </div>
+        <table class="pdf-table">
+            <thead>
+                <tr>
+                    <th style="width: 22%;">Elemento / Botón</th>
+                    <th style="width: 18%;">Ubicación</th>
+                    <th style="width: 20%;">¿Qué hace?</th>
+                    <th style="width: 17%;">¿A dónde dirige?</th>
+                    <th style="width: 23%;">¿Qué sucede al presionarlo?</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>
+                        <span class="elem-name">Botón «Ingresar al Panel»</span><br>
+                        <span class="elem-tag">Botón de autenticación administrativa</span>
+                    </td>
+                    <td>Pie del formulario de acceso administrativo</td>
+                    <td>Valida las credenciales de administrador en MySQL o almacenamiento local.</td>
+                    <td><strong>ADMIN_DASHBOARD.html</strong></td>
+                    <td>
+                        <span class="tag-redirect">Redirige</span> 
+                        Verifica que el usuario posea rol de administrador. Si es válido, inicia sesión administrativa y redirige al panel de control central.
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="elem-name">Botón «Acceso Rápido Administrador (Demo)»</span><br>
+                        <span class="elem-tag">Botón de pruebas / demostración</span>
+                    </td>
+                    <td>Debajo del botón principal de acceso</td>
+                    <td>Inicia sesión administrativa de inmediato con una cuenta de demostración precargada.</td>
+                    <td><strong>ADMIN_DASHBOARD.html</strong></td>
+                    <td>
+                        <span class="tag-redirect">Redirige</span> 
+                        Asigna credenciales demo de Administrador General en sesión y da acceso directo al panel completo de gestión.
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="elem-name">Enlace «← Volver al Portal de Clientes»</span><br>
+                        <span class="elem-tag">Enlace de navegación</span>
+                    </td>
+                    <td>Pie de la tarjeta de inicio de sesión administrativo</td>
+                    <td>Regresa a la vista pública para clientes.</td>
+                    <td><strong>index.html</strong></td>
+                    <td>
+                        <span class="tag-redirect">Redirige</span> 
+                        Abandona el portal administrativo y carga la pantalla principal de clientes.
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="section-container" id="mod-admin-nav">
+        <div class="section-header">
+            <span class="section-title">14. Menú Global de Navegación Administrativa</span>
+            <span class="section-meta">Archivo: Cabecera persistente en todas las vistas ADMIN_*.html (9 elementos)</span>
+        </div>
+        <div class="section-desc">
+            <strong>Objetivo:</strong> Barra superior estandarizada presente en todas las vistas del panel de control de administración.
+        </div>
+        <table class="pdf-table">
+            <thead>
+                <tr>
+                    <th style="width: 22%;">Elemento / Botón</th>
+                    <th style="width: 18%;">Ubicación</th>
+                    <th style="width: 20%;">¿Qué hace?</th>
+                    <th style="width: 17%;">¿A dónde dirige?</th>
+                    <th style="width: 23%;">¿Qué sucede al presionarlo?</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>
+                        <span class="elem-name">Logotipo «SúperFresko Admin»</span><br>
+                        <span class="elem-tag">Enlace institucional</span>
+                    </td>
+                    <td>Esquina superior izquierda de la barra administrativa</td>
+                    <td>Conduce a la pantalla principal del panel.</td>
+                    <td><strong>ADMIN_DASHBOARD.html</strong></td>
+                    <td>
+                        <span class="tag-redirect">Redirige</span> <span class="tag-alert">Alerta</span> 
+                        Carga el cuadro de mando administrativo con métricas y alertas.
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="elem-name">Enlace «Dashboard»</span><br>
+                        <span class="elem-tag">Pestaña de navegación</span>
+                    </td>
+                    <td>Barra superior de navegación</td>
+                    <td>Abre el resumen general de la tienda.</td>
+                    <td><strong>ADMIN_DASHBOARD.html</strong></td>
+                    <td>
+                        <span class="tag-redirect">Redirige</span> 
+                        Muestra indicadores de ventas, pedidos pendientes y accesos directos.
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="elem-name">Enlace «Inventario»</span><br>
+                        <span class="elem-tag">Pestaña de navegación</span>
+                    </td>
+                    <td>Barra superior de navegación</td>
+                    <td>Abre la gestión de artículos del catálogo.</td>
+                    <td><strong>ADMIN_INVENTARIO.html</strong></td>
+                    <td>
+                        <span class="tag-redirect">Redirige</span> 
+                        Carga la tabla de productos, control de stock, precios y edición.
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="elem-name">Enlace «Pedidos»</span><br>
+                        <span class="elem-tag">Pestaña de navegación</span>
+                    </td>
+                    <td>Barra superior de navegación</td>
+                    <td>Abre el control de órdenes de clientes.</td>
+                    <td><strong>ADMIN_PEDIDOS.html</strong></td>
+                    <td>
+                        <span class="tag-redirect">Redirige</span> 
+                        Carga la lista de pedidos con botones para avanzar estatus operativo.
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="elem-name">Enlace «Proveedores»</span><br>
+                        <span class="elem-tag">Pestaña de navegación</span>
+                    </td>
+                    <td>Barra superior de navegación</td>
+                    <td>Abre el módulo de abastecimiento y compras a mayoristas.</td>
+                    <td><strong>ADMIN_PROVEEDORES.html</strong></td>
+                    <td>
+                        <span class="tag-redirect">Redirige</span> 
+                        Permite registrar distribuidores y emitir órdenes de resurtido.
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="elem-name">Enlace «Ventas y Reportes»</span><br>
+                        <span class="elem-tag">Pestaña de navegación</span>
+                    </td>
+                    <td>Barra superior de navegación</td>
+                    <td>Abre las estadísticas financieras y cortes de caja.</td>
+                    <td><strong>ADMIN_VENTAS_REPORTES.html</strong></td>
+                    <td>
+                        <span class="tag-redirect">Redirige</span> 
+                        Muestra gráficas de rendimiento, productos más vendidos e impresión de reportes.
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="elem-name">Enlace «Quejas y Soporte»</span><br>
+                        <span class="elem-tag">Pestaña de navegación</span>
+                    </td>
+                    <td>Barra superior de navegación</td>
+                    <td>Abre la bandeja de atención a quejas de clientes.</td>
+                    <td><strong>ADMIN_QUEJAS.html</strong></td>
+                    <td>
+                        <span class="tag-redirect">Redirige</span> 
+                        Permite atender problemas reportados por compradores y resolverlos.
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="elem-name">Enlace «Ver Tienda»</span><br>
+                        <span class="elem-tag">Enlace de inspección</span>
+                    </td>
+                    <td>Barra superior de navegación</td>
+                    <td>Abre la vista pública del supermercado tal como la ve un cliente.</td>
+                    <td><strong>PRINCIPAL.html</strong></td>
+                    <td>
+                        <span class="tag-redirect">Redirige</span> 
+                        Permite supervisar cómo luce el catálogo en vivo para los compradores.
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="elem-name">Botón «Cerrar Sesión» (Admin)</span><br>
+                        <span class="elem-tag">Botón de salida segura</span>
+                    </td>
+                    <td>Extremo superior derecho de la barra administrativa</td>
+                    <td>Finaliza la sesión del administrador.</td>
+                    <td><strong>ADMIN_LOGIN.html</strong></td>
+                    <td>
+                        <span class="tag-redirect">Redirige</span> <span class="tag-danger">Crítico</span> 
+                        Elimina el token administrativo de localStorage y redirige al login administrativo.
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="section-container" id="mod-admin-dashboard">
+        <div class="section-header">
+            <span class="section-title">15. Panel Principal Administrativo</span>
+            <span class="section-meta">Archivo: ADMIN_DASHBOARD.html (4 elementos)</span>
+        </div>
+        <div class="section-desc">
+            <strong>Objetivo:</strong> Centro de control con métricas en tiempo real: ventas del día, pedidos pendientes por despachar, productos en catálogo y accesos directos de operación.
+        </div>
+        <table class="pdf-table">
+            <thead>
+                <tr>
+                    <th style="width: 22%;">Elemento / Botón</th>
+                    <th style="width: 18%;">Ubicación</th>
+                    <th style="width: 20%;">¿Qué hace?</th>
+                    <th style="width: 17%;">¿A dónde dirige?</th>
+                    <th style="width: 23%;">¿Qué sucede al presionarlo?</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>
+                        <span class="elem-name">Botón «+ Registrar Producto»</span><br>
+                        <span class="elem-tag">Botón de acción rápida</span>
+                    </td>
+                    <td>Cabecera del panel administrativo</td>
+                    <td>Conduce de forma directa al formulario de alta de nuevo artículo.</td>
+                    <td><strong>ADMIN_INVENTARIO.html (con modal abierto automáticamente)</strong></td>
+                    <td>
+                        <span class="tag-modal">Modal</span> <span class="tag-redirect">Redirige</span> 
+                        Abre la vista de inventario con la ventana de captura lista para rellenar.
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="elem-name">Enlace «Ir a Pedidos»</span><br>
+                        <span class="elem-tag">Acceso directo de tarjeta</span>
+                    </td>
+                    <td>Tarjeta métrica de Pedidos Pendientes</td>
+                    <td>Lleva a la pantalla de preparación de pedidos.</td>
+                    <td><strong>ADMIN_PEDIDOS.html</strong></td>
+                    <td>
+                        <span class="tag-redirect">Redirige</span> 
+                        Carga la cola de órdenes para empaque y despacho.
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="elem-name">Enlace «Ver Todo» (Inventario)</span><br>
+                        <span class="elem-tag">Acceso directo de tarjeta</span>
+                    </td>
+                    <td>Tarjeta métrica de Catálogo de Productos</td>
+                    <td>Lleva a la lista completa de artículos.</td>
+                    <td><strong>ADMIN_INVENTARIO.html</strong></td>
+                    <td>
+                        <span class="tag-redirect">Redirige</span> 
+                        Muestra la tabla de todos los productos del supermercado.
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="elem-name">Enlace «Atender» (Alertas)</span><br>
+                        <span class="elem-tag">Acceso directo de tarjeta</span>
+                    </td>
+                    <td>Tarjeta de avisos de stock bajo o quejas recibidas</td>
+                    <td>Conduce al área que requiere atención inmediata.</td>
+                    <td><strong>ADMIN_PEDIDOS.html o ADMIN_QUEJAS.html</strong></td>
+                    <td>
+                        <span class="tag-redirect">Redirige</span> <span class="tag-alert">Alerta</span> 
+                        Permite resolver alertas críticas de operación.
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="section-container" id="mod-admin-inventario">
+        <div class="section-header">
+            <span class="section-title">16. Administración de Inventario</span>
+            <span class="section-meta">Archivo: ADMIN_INVENTARIO.html (12 elementos)</span>
+        </div>
+        <div class="section-desc">
+            <strong>Objetivo:</strong> Control integral del catálogo: alta de productos con unidad de medida y proveedor asignado, edición de precios y descuentos, ajuste rápido de stock (+5, -1, Agotar), búsqueda en vivo, filtros y eliminación de productos.
+        </div>
+        <table class="pdf-table">
+            <thead>
+                <tr>
+                    <th style="width: 22%;">Elemento / Botón</th>
+                    <th style="width: 18%;">Ubicación</th>
+                    <th style="width: 20%;">¿Qué hace?</th>
+                    <th style="width: 17%;">¿A dónde dirige?</th>
+                    <th style="width: 23%;">¿Qué sucede al presionarlo?</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>
+                        <span class="elem-name">Botón «+ Registrar Nuevo Producto»</span><br>
+                        <span class="elem-tag">Botón de acción principal</span>
+                    </td>
+                    <td>Cabecera de la sección de inventario</td>
+                    <td>Abre el formulario para ingresar un nuevo artículo al catálogo.</td>
+                    <td><strong>Modal «Registrar Producto» (#modalProducto)</strong></td>
+                    <td>
+                        <span class="tag-modal">Modal</span> 
+                        Despliega campos para SKU, nombre, categoría, unidad de venta (pieza, kg, gramo, litro), proveedor, precio, descuento, stock e imagen.
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="elem-name">Botón «Vaciar Catálogo»</span><br>
+                        <span class="elem-tag">Botón de acción crítica</span>
+                    </td>
+                    <td>Cabecera de la sección de inventario</td>
+                    <td>Borra todos los productos del catálogo de la base de datos previa confirmación.</td>
+                    <td><strong>Misma página</strong></td>
+                    <td>
+                        <span class="tag-alert">Alerta</span> <span class="tag-danger">Crítico</span> 
+                        Muestra cuadro de confirmación nativo del navegador; si se acepta, elimina los artículos y deja el catálogo en ceros.
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="elem-name">Buscador de Productos (Input de texto)</span><br>
+                        <span class="elem-tag">Filtro en tiempo real</span>
+                    </td>
+                    <td>Barra de herramientas sobre la tabla de inventario</td>
+                    <td>Filtra la tabla de productos por nombre o SKU mientras se teclea.</td>
+                    <td><strong>Misma página</strong></td>
+                    <td>
+                        
+                        Oculta filas que no coincidan para localizar rápidamente cualquier artículo.
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="elem-name">Selector «Filtrar por Categoría» (Select)</span><br>
+                        <span class="elem-tag">Filtro desplegable</span>
+                    </td>
+                    <td>Barra de herramientas de la tabla</td>
+                    <td>Muestra únicamente productos del departamento seleccionado.</td>
+                    <td><strong>Misma página</strong></td>
+                    <td>
+                        
+                        Filtra la tabla entre Frutas, Lácteos, Panadería, Carnes, Abarrotes o Todas.
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="elem-name">Selector «Filtrar por Estado de Stock» (Select)</span><br>
+                        <span class="elem-tag">Filtro desplegable</span>
+                    </td>
+                    <td>Barra de herramientas de la tabla</td>
+                    <td>Filtra por existencia: En existencia, Stock bajo o Agotados.</td>
+                    <td><strong>Misma página</strong></td>
+                    <td>
+                        
+                        Facilita ubicar qué productos requieren compra urgente a proveedores.
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="elem-name">Botón «Agotar» (Fila de producto)</span><br>
+                        <span class="elem-tag">Botón de ajuste rápido de stock</span>
+                    </td>
+                    <td>Columna de acciones en cada fila de la tabla</td>
+                    <td>Coloca las existencias del producto en 0 unidades de inmediato.</td>
+                    <td><strong>Misma página</strong></td>
+                    <td>
+                        
+                        Actualiza el inventario en MySQL; los clientes verán el artículo con la etiqueta &#x27;Agotado&#x27;.
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="elem-name">Botón «+5» (Sumar 5 unidades)</span><br>
+                        <span class="elem-tag">Botón de ajuste rápido de stock</span>
+                    </td>
+                    <td>Columna de acciones en cada fila de la tabla</td>
+                    <td>Suma 5 unidades al inventario actual del producto.</td>
+                    <td><strong>Misma página</strong></td>
+                    <td>
+                        
+                        Incrementa el stock en la base de datos y refresca la tabla al instante.
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="elem-name">Botón «-1» (Restar 1 unidad)</span><br>
+                        <span class="elem-tag">Botón de ajuste rápido de stock</span>
+                    </td>
+                    <td>Columna de acciones en cada fila de la tabla</td>
+                    <td>Resta una unidad del inventario del producto.</td>
+                    <td><strong>Misma página</strong></td>
+                    <td>
+                        
+                        Disminuye el stock sin bajar de 0 y actualiza la base de datos.
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="elem-name">Botón «Editar» (Fila de producto)</span><br>
+                        <span class="elem-tag">Botón modal</span>
+                    </td>
+                    <td>Columna de acciones en cada fila de la tabla</td>
+                    <td>Abre el formulario precargado con los datos del producto seleccionado.</td>
+                    <td><strong>Modal «Editar Producto» (#modalProducto)</strong></td>
+                    <td>
+                        <span class="tag-modal">Modal</span> 
+                        Permite modificar nombre, precio, descuento, unidad, proveedor asignado, stock y fotografía.
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="elem-name">Botón «Eliminar» (Fila de producto)</span><br>
+                        <span class="elem-tag">Botón de acción crítica</span>
+                    </td>
+                    <td>Columna de acciones en cada fila de la tabla</td>
+                    <td>Elimina el producto definitivamente del sistema.</td>
+                    <td><strong>Misma página</strong></td>
+                    <td>
+                        <span class="tag-alert">Alerta</span> <span class="tag-danger">Crítico</span> 
+                        Muestra cuadro de confirmación; si se confirma, borra el registro en MySQL y desaparece la fila.
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="elem-name">Botón «Guardar Producto» (Dentro del modal)</span><br>
+                        <span class="elem-tag">Botón de formulario</span>
+                    </td>
+                    <td>Pie del formulario modal de producto</td>
+                    <td>Guarda la creación o los cambios editados en la base de datos.</td>
+                    <td><strong>Misma página (cierra el modal)</strong></td>
+                    <td>
+                        <span class="tag-modal">Modal</span> 
+                        Actualiza o inserta el producto en MySQL, cierra la modal y recarga la tabla de inventario con los datos frescos.
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="elem-name">Botón «Cancelar» / Botón «X» (Modal Producto)</span><br>
+                        <span class="elem-tag">Botón de descarte</span>
+                    </td>
+                    <td>Esquina superior o pie del modal</td>
+                    <td>Descarta la captura o edición del producto.</td>
+                    <td><strong>Misma página</strong></td>
+                    <td>
+                        <span class="tag-modal">Modal</span> <span class="tag-danger">Crítico</span> 
+                        Cierra la ventana emergente sin aplicar cambios en el catálogo.
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="section-container" id="mod-admin-pedidos">
+        <div class="section-header">
+            <span class="section-title">17. Administración de Pedidos</span>
+            <span class="section-meta">Archivo: ADMIN_PEDIDOS.html (8 elementos)</span>
+        </div>
+        <div class="section-desc">
+            <strong>Objetivo:</strong> Gestión de las órdenes de compra de los clientes con avance del flujo operativo: preparación en tienda, despacho en motocicleta, confirmación de entrega, visualización de comprobantes y cancelación.
+        </div>
+        <table class="pdf-table">
+            <thead>
+                <tr>
+                    <th style="width: 22%;">Elemento / Botón</th>
+                    <th style="width: 18%;">Ubicación</th>
+                    <th style="width: 20%;">¿Qué hace?</th>
+                    <th style="width: 17%;">¿A dónde dirige?</th>
+                    <th style="width: 23%;">¿Qué sucede al presionarlo?</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>
+                        <span class="elem-name">Botón «Actualizar Lista»</span><br>
+                        <span class="elem-tag">Botón de recarga</span>
+                    </td>
+                    <td>Cabecera de la sección de pedidos</td>
+                    <td>Vuelve a consultar la base de datos para traer órdenes nuevas.</td>
+                    <td><strong>Misma página</strong></td>
+                    <td>
+                        
+                        Refresca el tablero con cualquier pedido recién emitido por los clientes.
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="elem-name">Botones de Filtro por Estado («Todos», «Pendientes», «En Preparación», etc.)</span><br>
+                        <span class="elem-tag">Pestañas selectoras</span>
+                    </td>
+                    <td>Barra superior de filtros de estado</td>
+                    <td>Filtran la tabla de pedidos según la etapa de atención.</td>
+                    <td><strong>Misma página</strong></td>
+                    <td>
+                        
+                        Muestran únicamente los pedidos que coincidan con la etapa seleccionada.
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="elem-name">Botón «Iniciar Empaque»</span><br>
+                        <span class="elem-tag">Botón de avance de flujo</span>
+                    </td>
+                    <td>En pedidos con estado &#x27;Pendiente&#x27;</td>
+                    <td>Cambia el estado del pedido a &#x27;En preparación&#x27;.</td>
+                    <td><strong>Misma página</strong></td>
+                    <td>
+                        
+                        Actualiza el estatus en la base de datos; el cliente ve en su pantalla que su pedido se está surtiendo.
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="elem-name">Botón «Despachar en Moto»</span><br>
+                        <span class="elem-tag">Botón de avance de flujo</span>
+                    </td>
+                    <td>En pedidos con estado &#x27;En preparación&#x27;</td>
+                    <td>Cambia el estado a &#x27;En reparto&#x27;.</td>
+                    <td><strong>Misma página</strong></td>
+                    <td>
+                        
+                        Asigna el pedido para entrega física en motocicleta y activa la visualización en camino.
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="elem-name">Botón «Marcar Entregado»</span><br>
+                        <span class="elem-tag">Botón de finalización</span>
+                    </td>
+                    <td>En pedidos con estado &#x27;En reparto&#x27;</td>
+                    <td>Finaliza el pedido como &#x27;Entregado con éxito&#x27;.</td>
+                    <td><strong>Misma página</strong></td>
+                    <td>
+                        
+                        Registra la entrega exitosa en el sistema y archiva la orden como completada.
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="elem-name">Botón «Ver» (Fila de pedido)</span><br>
+                        <span class="elem-tag">Botón modal</span>
+                    </td>
+                    <td>Columna de acciones en cada fila</td>
+                    <td>Abre el detalle completo de la orden.</td>
+                    <td><strong>Modal «Detalle de Pedido» (#modalDetallePedido)</strong></td>
+                    <td>
+                        <span class="tag-modal">Modal</span> 
+                        Muestra lista de productos comprados, cantidades, método de pago, domicilio de entrega y teléfono del comprador.
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="elem-name">Botón «Cancelar Pedido»</span><br>
+                        <span class="elem-tag">Botón de acción crítica</span>
+                    </td>
+                    <td>Columna de acciones en cada fila</td>
+                    <td>Cancela la orden previa confirmación del supervisor.</td>
+                    <td><strong>Misma página</strong></td>
+                    <td>
+                        <span class="tag-alert">Alerta</span> <span class="tag-danger">Crítico</span> 
+                        Solicita confirmación; si se aprueba, marca el pedido como &#x27;Cancelado&#x27; y reincorpora el stock al catálogo.
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="elem-name">Botón «Cerrar» / «X» (Modal Detalle)</span><br>
+                        <span class="elem-tag">Botón de cierre</span>
+                    </td>
+                    <td>Pie o esquina superior del modal</td>
+                    <td>Cierra la ventana de detalle del pedido.</td>
+                    <td><strong>Misma página</strong></td>
+                    <td>
+                        
+                        Oculta el diálogo y regresa al tablero general de pedidos.
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="section-container" id="mod-admin-proveedores">
+        <div class="section-header">
+            <span class="section-title">18. Proveedores y Órdenes de Suministro</span>
+            <span class="section-meta">Archivo: ADMIN_PROVEEDORES.html (12 elementos)</span>
+        </div>
+        <div class="section-desc">
+            <strong>Objetivo:</strong> Gestión de mayoristas y distribuidores: registro de proveedores comerciales, emisión de órdenes de compra con cálculo de costo, recepción de mercancía y auto-incremento de stock.
+        </div>
+        <table class="pdf-table">
+            <thead>
+                <tr>
+                    <th style="width: 22%;">Elemento / Botón</th>
+                    <th style="width: 18%;">Ubicación</th>
+                    <th style="width: 20%;">¿Qué hace?</th>
+                    <th style="width: 17%;">¿A dónde dirige?</th>
+                    <th style="width: 23%;">¿Qué sucede al presionarlo?</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>
+                        <span class="elem-name">Botón «+ Registrar Proveedor»</span><br>
+                        <span class="elem-tag">Botón de acción principal</span>
+                    </td>
+                    <td>Cabecera de la sección de proveedores</td>
+                    <td>Abre el formulario para dar de alta un nuevo distribuidor.</td>
+                    <td><strong>Modal «Registrar Proveedor» (#modalProveedor)</strong></td>
+                    <td>
+                        <span class="tag-modal">Modal</span> 
+                        Despliega campos para nombre comercial, persona de contacto, teléfono, correo, categoría y términos de pago (contado, crédito 8 días, etc.).
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="elem-name">Botón «Guardar Proveedor» (Modal)</span><br>
+                        <span class="elem-tag">Botón de formulario</span>
+                    </td>
+                    <td>Pie del modal de registro de proveedor</td>
+                    <td>Almacena los datos del proveedor en MySQL o almacenamiento local.</td>
+                    <td><strong>Misma página (cierra el modal)</strong></td>
+                    <td>
+                        <span class="tag-modal">Modal</span> 
+                        Inserta al proveedor en la base de datos, actualiza la lista y permite asignarlo a productos de inventario.
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="elem-name">Botón «+ Orden de Suministro»</span><br>
+                        <span class="elem-tag">Botón de acción principal</span>
+                    </td>
+                    <td>Cabecera de la sección de proveedores</td>
+                    <td>Abre el asistente para crear una orden de compra de resurtido.</td>
+                    <td><strong>Modal «Nueva Orden de Suministro» (#modalOrdenSuministro)</strong></td>
+                    <td>
+                        <span class="tag-modal">Modal</span> 
+                        Permite seleccionar al proveedor, agregar múltiples artículos del catálogo, indicar cuántas piezas surtir y estimar costos.
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="elem-name">Botón «+ Agregar producto» (Dentro de la Orden)</span><br>
+                        <span class="elem-tag">Botón dinámico de formulario</span>
+                    </td>
+                    <td>Dentro de la ventana modal de orden de suministro</td>
+                    <td>Agrega una nueva fila para seleccionar otro producto a la orden.</td>
+                    <td><strong>Misma modal</strong></td>
+                    <td>
+                        <span class="tag-modal">Modal</span> 
+                        Añade un selector de artículo y campo de cantidad para pedir múltiples productos en la misma orden.
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="elem-name">Botón «Guardar solicitud» / «Emitir orden»</span><br>
+                        <span class="elem-tag">Botón de acción principal</span>
+                    </td>
+                    <td>Pie del modal de orden de suministro</td>
+                    <td>Guarda la orden de compra con estatus &#x27;Pendiente&#x27;.</td>
+                    <td><strong>Misma página (cierra el modal)</strong></td>
+                    <td>
+                        <span class="tag-modal">Modal</span> 
+                        Registra la solicitud en el historial de pedidos a proveedores con folio y monto total.
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="elem-name">Botón «Surtir» (Fila de proveedor)</span><br>
+                        <span class="elem-tag">Botón de acción rápida</span>
+                    </td>
+                    <td>Columna de acciones en la tabla de proveedores</td>
+                    <td>Abre una orden de compra con ese proveedor ya seleccionado.</td>
+                    <td><strong>Modal de Orden de Suministro</strong></td>
+                    <td>
+                        <span class="tag-modal">Modal</span> 
+                        Agiliza el pedido seleccionando automáticamente al proveedor pulsado.
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="elem-name">Botón «Editar» (Fila de proveedor)</span><br>
+                        <span class="elem-tag">Botón modal</span>
+                    </td>
+                    <td>Columna de acciones en la tabla de proveedores</td>
+                    <td>Abre los datos del proveedor para corregir teléfono o correo.</td>
+                    <td><strong>Modal «Editar Proveedor»</strong></td>
+                    <td>
+                        <span class="tag-modal">Modal</span> 
+                        Permite actualizar la información de contacto del distribuidor.
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="elem-name">Botón «Eliminar» (Fila de proveedor)</span><br>
+                        <span class="elem-tag">Botón de acción crítica</span>
+                    </td>
+                    <td>Columna de acciones en la tabla de proveedores</td>
+                    <td>Elimina al proveedor previa confirmación.</td>
+                    <td><strong>Misma página</strong></td>
+                    <td>
+                        <span class="tag-alert">Alerta</span> 
+                        Pide confirmación; si se acepta, lo da de baja de la base de datos.
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="elem-name">Enlace de Teléfono del Proveedor</span><br>
+                        <span class="elem-tag">Enlace de llamada telefónica</span>
+                    </td>
+                    <td>Columna de teléfono en la tabla</td>
+                    <td>Inicia una llamada telefónica directa (protocolo tel:).</td>
+                    <td><strong>Marcador telefónico del dispositivo</strong></td>
+                    <td>
+                        
+                        Permite llamar de inmediato al distribuidor desde un smartphone o computadora conectada.
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="elem-name">Botón «Preparar correo» (Historial de órdenes)</span><br>
+                        <span class="elem-tag">Enlace mailto:</span>
+                    </td>
+                    <td>Columna de acciones en el historial de órdenes a proveedor</td>
+                    <td>Abre el cliente de correo predeterminado con los datos de la orden.</td>
+                    <td><strong>Cliente de correo (Outlook, Thunderbird, etc.)</strong></td>
+                    <td>
+                        
+                        Rellena el asunto, destinatario y cuerpo del mensaje con la lista de productos y cantidades solicitadas.
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="elem-name">Botón «Recibida» (Historial de órdenes)</span><br>
+                        <span class="elem-tag">Botón de confirmación operativa</span>
+                    </td>
+                    <td>Columna de acciones en el historial de órdenes a proveedor</td>
+                    <td>Marca la orden de suministro como entregada por el mayorista.</td>
+                    <td><strong>Misma página</strong></td>
+                    <td>
+                        
+                        Cambia el estado de la orden a &#x27;Recibida&#x27; y automáticamente incrementa las piezas en el inventario del supermercado.
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="elem-name">Botón «Cancelar» (Historial de órdenes)</span><br>
+                        <span class="elem-tag">Botón de descarte</span>
+                    </td>
+                    <td>Columna de acciones en el historial de órdenes a proveedor</td>
+                    <td>Anula la orden de compra.</td>
+                    <td><strong>Misma página</strong></td>
+                    <td>
+                        <span class="tag-danger">Crítico</span> 
+                        Marca la solicitud como &#x27;Cancelada&#x27; en el historial.
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="section-container" id="mod-admin-quejas">
+        <div class="section-header">
+            <span class="section-title">19. Administración de Quejas y Soporte</span>
+            <span class="section-meta">Archivo: ADMIN_QUEJAS.html (9 elementos)</span>
+        </div>
+        <div class="section-desc">
+            <strong>Objetivo:</strong> Mesa de ayuda y resolución de reclamos: supervisión de quejas de clientes, filtrado por motivo y estado, asignación de respuesta resolutiva y eliminación.
+        </div>
+        <table class="pdf-table">
+            <thead>
+                <tr>
+                    <th style="width: 22%;">Elemento / Botón</th>
+                    <th style="width: 18%;">Ubicación</th>
+                    <th style="width: 20%;">¿Qué hace?</th>
+                    <th style="width: 17%;">¿A dónde dirige?</th>
+                    <th style="width: 23%;">¿Qué sucede al presionarlo?</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>
+                        <span class="elem-name">Botón «Actualizar»</span><br>
+                        <span class="elem-tag">Botón de recarga</span>
+                    </td>
+                    <td>Cabecera de la sección de quejas</td>
+                    <td>Recarga la bandeja de quejas y reportes desde la base de datos.</td>
+                    <td><strong>Misma página</strong></td>
+                    <td>
+                        
+                        Muestra cualquier nueva queja enviada por los clientes.
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="elem-name">Selector «Filtrar por Estado» (Select)</span><br>
+                        <span class="elem-tag">Filtro desplegable</span>
+                    </td>
+                    <td>Barra de herramientas superior</td>
+                    <td>Filtra reportes por su avance: Recibida, En Revisión, Resuelta o Cerrada.</td>
+                    <td><strong>Misma página</strong></td>
+                    <td>
+                        
+                        Muestra únicamente las quejas en el estado elegido.
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="elem-name">Selector «Filtrar por Motivo» (Select)</span><br>
+                        <span class="elem-tag">Filtro desplegable</span>
+                    </td>
+                    <td>Barra de herramientas superior</td>
+                    <td>Filtra por tipo de incidencia (retraso, producto dañado, faltante, cobro).</td>
+                    <td><strong>Misma página</strong></td>
+                    <td>
+                        
+                        Agrupa quejas de la misma naturaleza para atención rápida.
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="elem-name">Botón «Atender» (Fila de queja)</span><br>
+                        <span class="elem-tag">Botón modal</span>
+                    </td>
+                    <td>Columna de acciones en cada fila de la tabla</td>
+                    <td>Abre la ventana para revisar y responder el caso del cliente.</td>
+                    <td><strong>Modal «Atender Queja / Reporte» (#modalDetalleQueja)</strong></td>
+                    <td>
+                        <span class="tag-modal">Modal</span> 
+                        Muestra nombre del cliente, teléfono, folio, descripción del problema, evidencia adjunta y campo para escribir la solución.
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="elem-name">Selector «Nuevo Estado» (Dentro del modal)</span><br>
+                        <span class="elem-tag">Selector de estatus (Select)</span>
+                    </td>
+                    <td>Dentro de la ventana de atención de queja</td>
+                    <td>Cambia la etapa del caso (ej. En Revisión, Resuelta o Cerrada).</td>
+                    <td><strong>Misma modal</strong></td>
+                    <td>
+                        <span class="tag-modal">Modal</span> 
+                        Permite registrar el progreso de la investigación.
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="elem-name">Campo de texto «Resolución o Respuesta al Cliente»</span><br>
+                        <span class="elem-tag">Área de texto (Textarea)</span>
+                    </td>
+                    <td>Dentro de la ventana de atención de queja</td>
+                    <td>Permite capturar la explicación o solución ofrecida al cliente.</td>
+                    <td><strong>Misma modal</strong></td>
+                    <td>
+                        <span class="tag-modal">Modal</span> 
+                        Se guardará para que el cliente la consulte en su vista de QUEJAS.html.
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="elem-name">Botón «Guardar y Notificar»</span><br>
+                        <span class="elem-tag">Botón de acción principal</span>
+                    </td>
+                    <td>Pie del modal de atención de queja</td>
+                    <td>Registra la resolución en el sistema.</td>
+                    <td><strong>Misma página (cierra el modal)</strong></td>
+                    <td>
+                        <span class="tag-modal">Modal</span> 
+                        Actualiza el estatus del reporte, guarda la nota resolutiva, cierra la ventana y refresca la tabla.
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="elem-name">Botón «Eliminar» (Fila de queja)</span><br>
+                        <span class="elem-tag">Botón de acción crítica</span>
+                    </td>
+                    <td>Columna de acciones en la tabla de quejas</td>
+                    <td>Elimina el registro de la queja tras confirmación.</td>
+                    <td><strong>Misma página</strong></td>
+                    <td>
+                        <span class="tag-alert">Alerta</span> <span class="tag-danger">Crítico</span> 
+                        Pide confirmación previa y borra el reporte del sistema.
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="elem-name">Botón «Cerrar» / «X» (Modal Queja)</span><br>
+                        <span class="elem-tag">Botón de descarte</span>
+                    </td>
+                    <td>Pie o esquina superior del modal</td>
+                    <td>Cierra la ventana sin guardar cambios en la resolución.</td>
+                    <td><strong>Misma página</strong></td>
+                    <td>
+                        <span class="tag-modal">Modal</span> 
+                        Oculta el modal de atención de queja.
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="section-container" id="mod-admin-reportes">
+        <div class="section-header">
+            <span class="section-title">20. Reportes de Ventas y Finanzas</span>
+            <span class="section-meta">Archivo: ADMIN_VENTAS_REPORTES.html (1 elementos)</span>
+        </div>
+        <div class="section-desc">
+            <strong>Objetivo:</strong> Estadísticas ejecutivas del supermercado: ingresos brutos, volumen de transacciones, ticket promedio, listado de productos más vendidos y corte de caja imprimible.
+        </div>
+        <table class="pdf-table">
+            <thead>
+                <tr>
+                    <th style="width: 22%;">Elemento / Botón</th>
+                    <th style="width: 18%;">Ubicación</th>
+                    <th style="width: 20%;">¿Qué hace?</th>
+                    <th style="width: 17%;">¿A dónde dirige?</th>
+                    <th style="width: 23%;">¿Qué sucede al presionarlo?</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>
+                        <span class="elem-name">Botón «Imprimir Corte»</span><br>
+                        <span class="elem-tag">Botón de impresión</span>
+                    </td>
+                    <td>Cabecera de la sección de reportes</td>
+                    <td>Abre el cuadro de diálogo de impresión para generar el corte de caja.</td>
+                    <td><strong>Diálogo del sistema (Impresora / PDF)</strong></td>
+                    <td>
+                        
+                        Aplica estilos CSS de impresión limpios que ocultan menús y formatean totales, tablas y productos más vendidos en un comprobante financiero.
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="section-container" id="mod-a11y">
+        <div class="section-header">
+            <span class="section-title">21. Barra Flotante de Accesibilidad Universal</span>
+            <span class="section-meta">Archivo: js/accessibility.js (Inyectado en todas las páginas) (11 elementos)</span>
+        </div>
+        <div class="section-desc">
+            <strong>Objetivo:</strong> Herramienta global de adaptabilidad para personas con discapacidades visuales, motoras o cognitivas bajo estándar internacional WCAG 2.1 AA/AAA.
+        </div>
+        <table class="pdf-table">
+            <thead>
+                <tr>
+                    <th style="width: 22%;">Elemento / Botón</th>
+                    <th style="width: 18%;">Ubicación</th>
+                    <th style="width: 20%;">¿Qué hace?</th>
+                    <th style="width: 17%;">¿A dónde dirige?</th>
+                    <th style="width: 23%;">¿Qué sucede al presionarlo?</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>
+                        <span class="elem-name">Botón Flotante «Accesibilidad» (Icono de figura humana)</span><br>
+                        <span class="elem-tag">Botón flotante global (Alt + A)</span>
+                    </td>
+                    <td>Esquina de la pantalla o cabecera en todas las vistas</td>
+                    <td>Despliega el panel de adaptabilidad y opciones accesibles.</td>
+                    <td><strong>Modal «Adaptabilidad y Accesibilidad» (#a11yModal)</strong></td>
+                    <td>
+                        <span class="tag-modal">Modal</span> 
+                        Abre una ventana con controles de tamaño de letra, alto contraste, lectura en voz alta, reducción de movimiento y botones ampliados.
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="elem-name">Botón «Leer en voz alta»</span><br>
+                        <span class="elem-tag">Botón de síntesis de voz (TTS)</span>
+                    </td>
+                    <td>Primera sección del panel de accesibilidad</td>
+                    <td>Lee el contenido principal de la página actual mediante voz sintética.</td>
+                    <td><strong>Audio del navegador</strong></td>
+                    <td>
+                        
+                        Inicia la lectura del texto de la pantalla para personas con debilidad visual o dificultades de lectura.
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="elem-name">Botón «Pausar» (Lectura por voz)</span><br>
+                        <span class="elem-tag">Botón de control de voz</span>
+                    </td>
+                    <td>Aparece junto al botón de leer cuando hay voz activa</td>
+                    <td>Detiene la reproducción de voz del sintetizador.</td>
+                    <td><strong>Audio del navegador</strong></td>
+                    <td>
+                        
+                        Silencia de inmediato la lectura hablada.
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="elem-name">Botones de Tamaño de Texto («A Normal», «A+ Grande», «A++ Máximo»)</span><br>
+                        <span class="elem-tag">Control segmentado de tipografía</span>
+                    </td>
+                    <td>Sección «Visión y Legibilidad»</td>
+                    <td>Modifican la escala de las fuentes de toda la aplicación.</td>
+                    <td><strong>Misma página</strong></td>
+                    <td>
+                        
+                        Aumentan proporcionalmente todos los textos de la página al instante y guardan la preferencia para visitas posteriores.
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="elem-name">Interruptor «Modo Alto Contraste» (Switch)</span><br>
+                        <span class="elem-tag">Conmutador de contraste visual</span>
+                    </td>
+                    <td>Sección «Visión y Legibilidad»</td>
+                    <td>Activa un tema de contraste extremo para baja visión.</td>
+                    <td><strong>Misma página</strong></td>
+                    <td>
+                        
+                        Convierte fondos a negro profundo y resalta textos y bordes en amarillo y blanco brillante (cumple WCAG AAA).
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="elem-name">Interruptor «Resaltar Enlaces y Botones» (Switch)</span><br>
+                        <span class="elem-tag">Conmutador de demarcación visual</span>
+                    </td>
+                    <td>Sección «Visión y Legibilidad»</td>
+                    <td>Añade bordes gruesos y subrayados a todos los elementos clicables.</td>
+                    <td><strong>Misma página</strong></td>
+                    <td>
+                        
+                        Facilita ubicar qué elementos de la página son botones o enlaces interactivos.
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="elem-name">Interruptor «Fuente de Lectura Fácil» (Switch)</span><br>
+                        <span class="elem-tag">Conmutador de legibilidad cognitiva</span>
+                    </td>
+                    <td>Sección «Cognitivo, TDAH y Dislexia»</td>
+                    <td>Activa una tipografía con espaciado amplio entre caracteres y líneas.</td>
+                    <td><strong>Misma página</strong></td>
+                    <td>
+                        
+                        Reduce la fatiga visual y previene la confusión de letras en personas con dislexia o dificultades de concentración.
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="elem-name">Interruptor «Pausar Animaciones» (Switch)</span><br>
+                        <span class="elem-tag">Conmutador vestibular / motriz</span>
+                    </td>
+                    <td>Sección «Cognitivo, TDAH y Dislexia»</td>
+                    <td>Deshabilita todas las transiciones y animaciones de la interfaz.</td>
+                    <td><strong>Misma página</strong></td>
+                    <td>
+                        <span class="tag-danger">Crítico</span> 
+                        Elimina efectos de movimiento bruscos para personas propensas a mareos, epilepsia fotosensible o distracciones.
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="elem-name">Interruptor «Botones e Inputs Ampliados» (Switch)</span><br>
+                        <span class="elem-tag">Conmutador de área táctil motriz</span>
+                    </td>
+                    <td>Sección «Movilidad y Motricidad»</td>
+                    <td>Aumenta el área de toque de todos los botones a más de 52 píxeles.</td>
+                    <td><strong>Misma página</strong></td>
+                    <td>
+                        
+                        Permite pulsar botones fácilmente a personas con temblores motores, parkinson o problemas de motricidad fina.
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="elem-name">Botón «Restablecer Predeterminados»</span><br>
+                        <span class="elem-tag">Botón de reinicio de preferencias</span>
+                    </td>
+                    <td>Pie del panel de accesibilidad</td>
+                    <td>Restaura la configuración visual original del sistema.</td>
+                    <td><strong>Misma página</strong></td>
+                    <td>
+                        
+                        Desactiva alto contraste, fuentes ampliadas y reanuda animaciones estándar.
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="elem-name">Botón «Listo» / Botón «X» de Cierre</span><br>
+                        <span class="elem-tag">Botón de confirmación y cierre</span>
+                    </td>
+                    <td>Pie o esquina superior del panel</td>
+                    <td>Guarda las preferencias en localStorage y cierra la ventana.</td>
+                    <td><strong>Misma página</strong></td>
+                    <td>
+                        <span class="tag-modal">Modal</span> 
+                        Oculta el modal y mantiene activos los ajustes seleccionados en todas las vistas del supermercado.
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+</body>
+</html>

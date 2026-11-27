@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Guía de Estilo y Sistema de Diseño — SúperFresko</title>
+<style>
+  @page {
+    size: A4;
+    margin: 18mm 16mm 18mm 16mm;
+    @bottom-right {
+      content: "Página " counter(page);
+      font-size: 8pt;
+      color: #5D6640;
+    }
+  }
+  
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+  
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    color: #1E2305;
+    background-color: #FFFFFF;
+    line-height: 1.45;
+    font-size: 9.5pt;
+    margin: 0;
+    padding: 0;
+  }
+  
+  /* Portada */
+  .cover {
+    page-break-after: always;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 88vh;
+    text-align: center;
+    padding: 40px 24px;
+    border: 3px solid #434C0F;
+    border-radius: 16px;
+    background: linear-gradient(180deg, #F9FAF5 0%, #FFFFFF 100%);
+  }
+  
+  .cover-badge {
+    background-color: #434C0F;
+    color: #FFFFFF;
+    padding: 6px 18px;
+    font-size: 10pt;
+    font-weight: 700;
+    border-radius: 20px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+  
+  .cover-title {
+    font-size: 26pt;
+    font-weight: 900;
+    color: #434C0F;
+    margin: 0 0 8px 0;
+    line-height: 1.15;
+  }
+  
+  .cover-subtitle {
+    font-size: 14pt;
+    font-weight: 600;
+    color: #5D6640;
+    margin: 0 0 25px 0;
+  }
+  
+  .cover-pills {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+  }
+  
+  .color-pill {
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 8.5pt;
+    font-weight: 700;
+    color: #FFFFFF;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  
+  .pill-verde-oscuro { background-color: #434C0F; }
+  .pill-verde-lima { background-color: #CAD369; color: #1E2305; }
+  .pill-naranja { background-color: #F49227; }
+  .pill-amarillo { background-color: #F8D90F; color: #1E2305; }
+  
+  .cover-meta {
+    margin-top: 25px;
+    font-size: 9.5pt;
+    color: #5D6640;
+    line-height: 1.7;
+    max-width: 650px;
+  }
+  
+  .cover-meta strong {
+    color: #1E2305;
+  }
+
+  /* Encabezados */
+  h1 {
+    font-size: 15pt;
+    font-weight: 800;
+    color: #434C0F;
+    border-bottom: 2px solid #CAD369;
+    padding-bottom: 5px;
+    margin-top: 20pt;
+    margin-bottom: 10pt;
+    page-break-after: avoid;
+  }
+  
+  h2 {
+    font-size: 11.5pt;
+    font-weight: 800;
+    color: #434C0F;
+    margin-top: 14pt;
+    margin-bottom: 6pt;
+    page-break-after: avoid;
+  }
+  
+  h3 {
+    font-size: 10pt;
+    font-weight: 700;
+    color: #30370A;
+    margin-top: 10pt;
+    margin-bottom: 4pt;
+    page-break-after: avoid;
+  }
+  
+  p, li {
+    font-size: 9pt;
+    line-height: 1.48;
+    color: #2D3319;
+    margin-bottom: 6px;
+  }
+  
+  ul, ol {
+    margin-top: 4px;
+    margin-bottom: 10px;
+    padding-left: 18px;
+  }
+  
+  /* Tablas */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 10px 0 16px 0;
+    font-size: 8.5pt;
+    page-break-inside: avoid;
+  }
+  
+  th {
+    background-color: #434C0F;
+    color: #FFFFFF;
+    font-weight: 700;
+    text-align: left;
+    padding: 7px 9px;
+    border: 1px solid #30370A;
+  }
+  
+  td {
+    padding: 6px 9px;
+    border: 1px solid #D1D5DB;
+    vertical-align: top;
+    line-height: 1.35;
+  }
+  
+  tr:nth-child(even) td {
+    background-color: #F9FAF5;
+  }
+  
+  /* Cajas Callout y Bloques de Código */
+  .callout {
+    background-color: #F8F9F2;
+    border: 1px solid #CAD369;
+    border-left: 5px solid #434C0F;
+    padding: 10px 12px;
+    border-radius: 6px;
+    margin: 10px 0;
+    page-break-inside: avoid;
+  }
+  
+  .callout-title {
+    font-weight: 700;
+    color: #434C0F;
+    margin-bottom: 3px;
+  }
+  
+  .code-block {
+    background-color: #F3F4F6;
+    border-left: 4px solid #434C0F;
+    padding: 8px 12px;
+    font-family: "Consolas", monospace;
+    font-size: 8pt;
+    color: #1F2937;
+    margin: 8px 0;
+    border-radius: 0 4px 4px 0;
+    page-break-inside: avoid;
+  }
+  
+  .swatch {
+    display: inline-block;
+    width: 13px;
+    height: 13px;
+    border-radius: 3px;
+    vertical-align: middle;
+    margin-right: 5px;
+    border: 1px solid rgba(0,0,0,0.15);
+  }
+  
+  .badge {
+    display: inline-block;
+    padding: 2px 6px;
+    font-size: 7.5pt;
+    font-weight: 700;
+    border-radius: 4px;
+  }
+  .badge-green { background-color: #DEF7EC; color: #03543F; }
+  .badge-red { background-color: #FDE8E8; color: #9B1C1C; }
+  .badge-yellow { background-color: #FEF08A; color: #713F12; }
+  .badge-blue { background-color: #E1EFFE; color: #1E429F; }
+  
+  /* PLACEHOLDERS DE IMAGEN DISEÑADOS PARA EL USUARIO */
+  .image-placeholder {
+    border: 2px dashed #434C0F;
+    background-color: #F9FAF5;
+    border-radius: 8px;
+    padding: 22px 16px;
+    text-align: center;
+    margin: 12px 0 16px 0;
+    page-break-inside: avoid;
+  }
+  
+  .image-placeholder-icon {
+    font-size: 20pt;
+    margin-bottom: 6px;
+    color: #434C0F;
+  }
+  
+  .image-placeholder-title {
+    font-size: 9.5pt;
+    font-weight: 700;
+    color: #434C0F;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+  }
+  
+  .image-placeholder-desc {
+    font-size: 8pt;
+    color: #5D6640;
+    margin-top: 4px;
+  }
+
+  .grid-placeholders {
+    display: flex;
+    gap: 12px;
+    margin: 10px 0;
+    flex-wrap: wrap;
+  }
+
+  .grid-placeholders .image-placeholder {
+    flex: 1;
+    min-width: 220px;
+    margin: 0;
+    padding: 16px 10px;
+  }
+  
+  .page-break {
+    page-break-after: always;
+  }
+</style>
+</head>
+<body>
+
+<!-- PORTADA -->
+<div class="cover">
+  <div class="cover-badge">Análisis y Diseño de Software — Documento de Entrega</div>
+  <div class="cover-title">SÚPERFRESKO</div>
+  <div class="cover-subtitle">Guía de Estilo Web y Sistema de Diseño de Interfaces</div>
+  
+  <div class="cover-pills">
+    <div class="color-pill pill-verde-oscuro">#434C0F Verde Olivo</div>
+    <div class="color-pill pill-verde-lima">#CAD369 Verde Claro</div>
+    <div class="color-pill pill-naranja">#F49227 Naranja Acento</div>
+    <div class="color-pill pill-amarillo">#F8D90F Amarillo Destacado</div>
+  </div>
+  
+  <div class="cover-meta">
+    <p><strong>Sistema:</strong> Plataforma E-Commerce y Administración de Supermercado (Mi Mercadito / SúperFresko)</p>
+    <p><strong>Versión del Sistema:</strong> 2.0 (Glassmorfismo, Responsive Design y Arquitectura por Componentes)</p>
+    <p><strong>Estándares Técnicos:</strong> ISO 9241-11, Heurísticas de Usabilidad de Jakob Nielsen, WCAG 2.1 Nivel AA</p>
+    <p><strong>Propósito:</strong> Normalización visual, consistencia interactiva y lineamientos de implementación UI/UX</p>
+    <p><strong>Fecha:</strong> Noviembre 2026</p>
+  </div>
+</div>
+
+<!-- 1. INTRODUCCIÓN -->
+<h1>1. Introducción</h1>
+<p>La presente <strong>Guía de Estilo Web</strong> tiene como propósito establecer las directrices técnicas, estéticas y funcionales para el diseño y construcción del sistema de supermercado <strong>SúperFresko</strong> (Mi Mercadito). Este documento estandariza los elementos visuales, tipográficos, interactivos y de distribución espacial para garantizar que las 17 vistas del sistema ofrezcan una experiencia homogénea, accesible y predecible tanto en computadoras como en dispositivos móviles.</p>
+
+<div class="callout">
+  <div class="callout-title">Objetivo del Documento</div>
+  Proporcionar al equipo de desarrollo, diseñadores y evaluadores de software un marco normativo único que reduzca la deuda técnica visual, acelere la codificación modular y asegure que cada interfaz cumpla con altos estándares de usabilidad, eficiencia y satisfacción del cliente.
+</div>
+
+<!-- 2. IDENTIDAD VISUAL -->
+<h1>2. Identidad Visual</h1>
+<p>Define la personalidad, esencia y lenguaje gráfico general de la plataforma de autoservicio.</p>
+<ul>
+  <li><strong>Nombre del sistema:</strong> SúperFresko (Comercialmente adaptado a <em>Mi Mercadito</em>).</li>
+  <li><strong>Concepto del diseño:</strong> Combina la frescura de los alimentos recién cosechados con la modernidad, agilidad y conveniencia de las compras digitales contemporáneas.</li>
+  <li><strong>Estilo gráfico utilizado:</strong> <strong>Glassmorfismo Moderno y Minimalismo Funcional</strong>. Se emplean superficies translúcidas con desenfoque de cristal (<code>backdrop-filter: blur(12px)</code>), bordes finos de alto refinamiento, sombras difusas y una jerarquía espacial basada en tarjetas limpias sin sobrecarga visual.</li>
+</ul>
+
+<h2>2.1. Logotipo y sus Variantes</h2>
+<p>A continuación se reservan los espacios para insertar las versiones oficiales del logotipo del sistema:</p>
+
+<div class="grid-placeholders">
+  <div class="image-placeholder">
+    <div class="image-placeholder-icon">🖼️</div>
+    <div class="image-placeholder-title">[ Espacio para Logotipo Principal ]</div>
+    <div class="image-placeholder-desc">Versión horizontal a color sobre fondo claro (para cabecera web).<br><em>(Pega aquí tu imagen de logotipo)</em></div>
+  </div>
+  <div class="image-placeholder">
+    <div class="image-placeholder-icon">🏷️</div>
+    <div class="image-placeholder-title">[ Espacio para Isotipo / Símbolo ]</div>
+    <div class="image-placeholder-desc">Icono compacto cuadrado (para app móvil, favicon y avatares).<br><em>(Pega aquí tu imagen de símbolo)</em></div>
+  </div>
+</div>
+
+<div class="image-placeholder">
+  <div class="image-placeholder-icon">🎨</div>
+  <div class="image-placeholder-title">[ Espacio para Variante Monocromática / Alto Contraste ]</div>
+  <div class="image-placeholder-desc">Versión en escala de grises o silueta en negativo blanco/negro para tickets impresos y modo accesible.<br><em>(Pega aquí tu imagen de logotipo monocromático)</em></div>
+</div>
+
+<div class="page-break"></div>
+
+<!-- 3. PALETA DE COLORES -->
+<h1>3. Paleta de Colores</h1>
+<p>Establece los valores cromáticos oficiales y su función específica en la interfaz de usuario:</p>
+
+<h2>3.1. Colores de Marca y Superficies</h2>
+<table>
+  <thead>
+    <tr>
+      <th style="width: 18%;">Uso / Rol</th>
+      <th style="width: 20%;">Nombre del Color</th>
+      <th style="width: 15%;">HEX</th>
+      <th style="width: 47%;">Función y Aplicación en Interfaz</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Principal</strong></td>
+      <td><span class="swatch" style="background:#434C0F;"></span>Verde olivo</td>
+      <td><code>#434C0F</code></td>
+      <td>Identidad primaria, cabeceras institucionales, botones de acción primaria y textos de alto contraste.</td>
+    </tr>
+    <tr>
+      <td><strong>Secundario</strong></td>
+      <td><span class="swatch" style="background:#CAD369;"></span>Verde claro / Lima</td>
+      <td><code>#CAD369</code></td>
+      <td>Acentos decorativos de frescura, fondos de tarjetas destacadas, halos de foco e indicadores activos.</td>
+    </tr>
+    <tr>
+      <td><strong>Acento</strong></td>
+      <td><span class="swatch" style="background:#F49227;"></span>Naranja</td>
+      <td><code>#F49227</code></td>
+      <td>Llamadas a la acción secundarias, sellos de descuento, stock bajo y confirmación de pedidos.</td>
+    </tr>
+    <tr>
+      <td><strong>Destacado</strong></td>
+      <td><span class="swatch" style="background:#F8D90F;"></span>Amarillo</td>
+      <td><code>#F8D90F</code></td>
+      <td>Beneficios del Club Ahorro+, insignias VIP, estrellas de calificación y avisos promocionales.</td>
+    </tr>
+    <tr>
+      <td><strong>Color de Fondo</strong></td>
+      <td><span class="swatch" style="background:#F9FAF5;"></span>Blanco marfil / Cristal</td>
+      <td><code>#F9FAF5</code></td>
+      <td>Fondo base descansado; tarjetas con cristal esmerilado translúcido <code>rgba(255,255,255,0.88)</code>.</td>
+    </tr>
+    <tr>
+      <td><strong>Color de Texto</strong></td>
+      <td><span class="swatch" style="background:#1E2305;"></span>Verde noche oscuro</td>
+      <td><code>#1E2305</code></td>
+      <td>Tipografía de cuerpo y títulos para garantizar un ratio de contraste 13.2:1 (supera WCAG AA).</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>3.2. Colores para Estados del Sistema</h2>
+<table>
+  <thead>
+    <tr>
+      <th style="width: 20%;">Estado</th>
+      <th style="width: 18%;">Color y Muestra</th>
+      <th style="width: 16%;">HEX</th>
+      <th style="width: 46%;">Función y Mensaje Visual</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Éxito (Success)</strong></td>
+      <td><span class="swatch" style="background:#20B84B;"></span>Verde esmeralda</td>
+      <td><code>#20B84B</code></td>
+      <td>Confirmación de producto agregado, pedido aprobado y cambios guardados con éxito.</td>
+    </tr>
+    <tr>
+      <td><strong>Error (Danger)</strong></td>
+      <td><span class="swatch" style="background:#E53E3E;"></span>Rojo carmesí</td>
+      <td><code>#E53E3E</code></td>
+      <td>Validación fallida en formularios, producto agotado o error de autenticación.</td>
+    </tr>
+    <tr>
+      <td><strong>Advertencia (Warning)</strong></td>
+      <td><span class="swatch" style="background:#F59E0B;"></span>Ámbar cálido</td>
+      <td><code>#F59E0B</code></td>
+      <td>Avisos de stock limitado (últimas piezas), sesión por expirar o confirmación crítica.</td>
+    </tr>
+    <tr>
+      <td><strong>Información (Info)</strong></td>
+      <td><span class="swatch" style="background:#3B82F6;"></span>Azul cobalto</td>
+      <td><code>#3B82F6</code></td>
+      <td>Consejos de entrega, horarios de sucursal y notificaciones de seguimiento en camino.</td>
+    </tr>
+  </tbody>
+</table>
+
+<!-- 4. TIPOGRAFÍA -->
+<h1>4. Tipografía</h1>
+<p>Define las fuentes oficiales, jerarquía modular, pesos y espaciados para asegurar lectura rápida sin fricción visual.</p>
+<ul>
+  <li><strong>Familia tipográfica principal:</strong> Pila de fuentes de sistema (<code>-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif</code>). Ventaja: 0 ms de bloqueo visual (FOIT/FOUT).</li>
+  <li><strong>Familia tipográfica secundaria (técnica):</strong> <code>"Consolas", "Courier New", monospace</code> para números de guía, folios de queja y tickets imprimibles.</li>
+</ul>
+
+<table>
+  <thead>
+    <tr>
+      <th style="width: 25%;">Nivel / Elemento</th>
+      <th style="width: 18%;">Tamaño</th>
+      <th style="width: 18%;">Peso (Font Weight)</th>
+      <th style="width: 15%;">Interlineado</th>
+      <th style="width: 24%;">Aplicación en Pantalla</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>H1 (Títulos Principales)</strong></td>
+      <td><code>1.75rem</code> (28px)</td>
+      <td>800 (ExtraBold)</td>
+      <td>1.20</td>
+      <td>Encabezados de pantalla, bienvenida y login split.</td>
+    </tr>
+    <tr>
+      <td><strong>H2 (Subtítulos / Secciones)</strong></td>
+      <td><code>1.25rem</code> (20px)</td>
+      <td>800 (ExtraBold)</td>
+      <td>1.30</td>
+      <td>Títulos de pasillo, modales y resumen de orden.</td>
+    </tr>
+    <tr>
+      <td><strong>H3 (Títulos de Tarjeta)</strong></td>
+      <td><code>0.95rem</code> (15px)</td>
+      <td>700 (Bold)</td>
+      <td>1.35</td>
+      <td>Nombre comercial de los productos en catálogo.</td>
+    </tr>
+    <tr>
+      <td><strong>Texto General (Body)</strong></td>
+      <td><code>0.88rem</code> (14px)</td>
+      <td>400 (Regular) / 500 (Med)</td>
+      <td>1.45</td>
+      <td>Descripciones, instrucciones, inputs y tablas.</td>
+    </tr>
+    <tr>
+      <td><strong>Captions / Etiquetas</strong></td>
+      <td><code>0.75rem</code> (12px)</td>
+      <td>600 (SemiBold)</td>
+      <td>1.20</td>
+      <td>Categorías mayúsculas, SKU y garantía.</td>
+    </tr>
+    <tr>
+      <td><strong>Precios Destacados</strong></td>
+      <td><code>1.15rem - 1.55rem</code></td>
+      <td>900 (Black)</td>
+      <td>1.10</td>
+      <td>Precio de venta resaltado en tarjetas y checkout.</td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="page-break"></div>
+
+<!-- 5. COMPONENTES DE INTERFAZ (UI) -->
+<h1>5. Componentes de Interfaz (UI)</h1>
+<p>Establece cómo se ven y comportan los elementos modulares que se reutilizan en todas las pantallas del sistema:</p>
+
+<ul>
+  <li><strong>Botón Principal:</strong> Gradiente verde institucional (<code>#434C0F</code> a <code>#30370A</code>), bordes de 12px, texto blanco en peso 700 y elevación al hover.</li>
+  <li><strong>Botón Secundario:</strong> Fondo naranja <code>#F49227</code> con texto blanco, para acciones de oferta y checkout.</li>
+  <li><strong>Campos de Texto y Formularios:</strong> Fondo blanco con borde esmerilado de 1.5px, icono representativo integrado a la izquierda, padding ergonómico y halo de foco en Verde Lima.</li>
+  <li><strong>Tarjetas de Productos:</strong> Estructura vertical con insignia de descuento, botón circular de favoritos, imagen 1:1, nombre a 2 líneas, garantía de frescura y botón de acción rápida al 100% de ancho.</li>
+  <li><strong>Menús de Navegación:</strong> Cabecera superior persistente en escritorio y barra inferior fija de 5 pestañas (<code>.bottom-nav-bar</code>) en móviles.</li>
+  <li><strong>Ventanas Emergentes (Modales):</strong> Tarjeta de cristal elevado con desenfoque de fondo, botón de cierre superior derecho y confirmaciones claras.</li>
+  <li><strong>Alertas y Notificaciones:</strong> Píldoras flotantes (*Toasts*) con código de color por estado (éxito, error, advertencia) y animación de entrada suave.</li>
+</ul>
+
+<h2>5.1. Espacios para Muestras de Componentes e Iconos</h2>
+<p>Espacios reservados para pegar las capturas de tus componentes e iconos implementados:</p>
+
+<div class="grid-placeholders">
+  <div class="image-placeholder">
+    <div class="image-placeholder-icon">🔘</div>
+    <div class="image-placeholder-title">[ Espacio para Muestras de Botones ]</div>
+    <div class="image-placeholder-desc">Captura de botones: Primario Verde, Secundario Naranja, Hover y Deshabilitado.<br><em>(Pega aquí tu imagen de botones)</em></div>
+  </div>
+  <div class="image-placeholder">
+    <div class="image-placeholder-icon">📝</div>
+    <div class="image-placeholder-title">[ Espacio para Campos y Formularios ]</div>
+    <div class="image-placeholder-desc">Captura de inputs con icono, estado normal, estado de foco y estado con error.<br><em>(Pega aquí tu imagen de formularios)</em></div>
+  </div>
+</div>
+
+<div class="grid-placeholders">
+  <div class="image-placeholder">
+    <div class="image-placeholder-icon">🛍️</div>
+    <div class="image-placeholder-title">[ Espacio para Tarjeta de Producto ]</div>
+    <div class="image-placeholder-desc">Captura de la tarjeta vertical completa con foto, precio, estrellas y botón.<br><em>(Pega aquí tu imagen de tarjeta)</em></div>
+  </div>
+  <div class="image-placeholder">
+    <div class="image-placeholder-icon">🧭</div>
+    <div class="image-placeholder-title">[ Espacio para Barra y Menús ]</div>
+    <div class="image-placeholder-desc">Captura de la cabecera con buscador y la barra inferior móvil de 5 iconos.<br><em>(Pega aquí tu imagen de navegación)</em></div>
+  </div>
+</div>
+
+<div class="image-placeholder">
+  <div class="image-placeholder-icon">✨</div>
+  <div class="image-placeholder-title">[ Espacio para Librería de Iconos del Sistema ]</div>
+  <div class="image-placeholder-desc">Muestra gráfica de los iconos vectoriales SVG utilizados: Inicio, Secciones, Favoritos, Canasta, Cuenta, Pasillos de Frutas, Carnes, Lácteos, Panadería, Abarrotes, etc.<br><em>(Pega aquí tu imagen o collage de iconos)</em></div>
+</div>
+
+<!-- 6. DISTRIBUCIÓN Y ESTRUCTURA -->
+<h1>6. Distribución y Estructura</h1>
+<p>Regula la alineación espacial, densidad visual y márgenes mediante un sistema de rejilla estricto:</p>
+<ul>
+  <li><strong>Márgenes y espaciados (Sistema modular de 4px / 8px):</strong> Los espacios internos y externos se calculan como múltiplos de 4 (<code>4px</code>, <code>8px</code>, <code>12px</code>, <code>16px</code>, <code>24px</code>, <code>32px</code>).</li>
+  <li><strong>Ancho máximo del contenido:</strong> <code>max-width: 1200px</code> con centrado horizontal automático (<code>margin: 0 auto</code>) para evitar líneas de lectura excesivamente largas en monitores panorámicos.</li>
+  <li><strong>Alineación y distribución de columnas:</strong>
+    <ul>
+      <li>Móviles (&le; 600px): Cuadrícula de 2 columnas de producto (<code>grid-template-columns: repeat(2, 1fr)</code>) con gap de 10px.</li>
+      <li>Tablets (601px a 1024px): Cuadrícula de 3 columnas de producto y checkout balanceado en 2 paneles.</li>
+      <li>Escritorio (&ge; 1025px): Cuadrícula de 4 a 5 columnas de producto y diseño split-screen en pantalla de login.</li>
+    </ul>
+  </li>
+  <li><strong>Contenedores y Glassmorfismo:</strong> Los paneles principales emplean <code>backdrop-filter: blur(12px)</code>, borde esmerilado de <code>1px solid rgba(67, 76, 15, 0.12)</code> y radio de curvatura de 16px a 20px.</li>
+</ul>
+
+<div class="page-break"></div>
+
+<!-- 7. IMÁGENES E ICONOGRAFÍA -->
+<h1>7. Imágenes e Iconografía</h1>
+<p>Define las reglas de presentación gráfica para mantener un aspecto profesional, homogéneo y sin distorsión:</p>
+<ul>
+  <li><strong>Estilo de fotografías de productos:</strong> Fondo blanco puro (<code>#FFFFFF</code>) o neutro transparente, iluminación difusa sin sombras duras y vista frontal o en perspectiva 3/4.</li>
+  <li><strong>Tamaño y proporción:</strong> Relación de aspecto cuadrada fija <strong>1:1</strong> (mínimo 400 &times; 400 px, servidas con <code>object-fit: contain</code> para evitar recortes).</li>
+  <li><strong>Bordes y redondeados:</strong> Esquinas de imagen con curvatura suave de <code>8px</code> a <code>12px</code> integradas dentro del marco de la tarjeta.</li>
+  <li><strong>Tratamiento de resiliencia:</strong> Todas las etiquetas <code>&lt;img&gt;</code> incluyen controlador <code>onerror</code> que sustituye automáticamente imágenes faltantes por un gráfico neutro institucional con paleta de marca.</li>
+  <li><strong>Estilo de iconos:</strong> Vectoriales lineales contemporáneos (<em>Outline SVG</em>), caja base <code>viewBox="0 0 24 24"</code>, grosor de trazo uniforme de 2px a 2.5px, terminaciones redondeadas y color dinámico heredado mediante <code>stroke="currentColor"</code>.</li>
+</ul>
+
+<div class="image-placeholder">
+  <div class="image-placeholder-icon">📸</div>
+  <div class="image-placeholder-title">[ Espacio para Muestras de Fotografías de Producto y Tratamiento de Fondo ]</div>
+  <div class="image-placeholder-desc">Ejemplo de fotografía en proporción 1:1 sobre fondo limpio con su insignia de garantía de frescura.<br><em>(Pega aquí tu imagen de muestra de catálogo)</em></div>
+</div>
+
+<!-- 8. DISEÑO RESPONSIVO -->
+<h1>8. Diseño Responsivo</h1>
+<p>El sistema se adapta fluidamente a 4 tipos de dispositivos mediante puntos de quiebre (breakpoints) estratégicos:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th style="width: 22%;">Dispositivo</th>
+      <th style="width: 18%;">Breakpoint (Ancho)</th>
+      <th style="width: 30%;">Distribución de Contenido</th>
+      <th style="width: 30%;">Comportamiento de Navegación</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Celular (Móvil)</strong></td>
+      <td><code>&le; 600px</code></td>
+      <td>Catálogo a 2 columnas compactas; checkout vertical apilado; padding lateral de 10px.</td>
+      <td>Barra de navegación inferior fija de 5 pestañas; cabecera compacta con buscador.</td>
+    </tr>
+    <tr>
+      <td><strong>Tablet</strong></td>
+      <td><code>601px - 1024px</code></td>
+      <td>Catálogo a 3 columnas; carrito y checkout en 2 columnas; modales en hoja central.</td>
+      <td>Cabecera híbrida con barra de búsqueda extendida y accesos directos visibles.</td>
+    </tr>
+    <tr>
+      <td><strong>Laptop</strong></td>
+      <td><code>1025px - 1280px</code></td>
+      <td>Catálogo a 4 columnas; checkout en columnas fijas (artículos izquierda, desglose derecha).</td>
+      <td>Menú de navegación superior completo con categorías desplegables.</td>
+    </tr>
+    <tr>
+      <td><strong>Escritorio (Desktop)</strong></td>
+      <td><code>&ge; 1281px</code></td>
+      <td>Catálogo de 4 a 5 columnas; login split-screen institucional; contenedor centrado a 1200px.</td>
+      <td>Menú lateral extendido en panel administrativo y barra superior con buscador predictivo.</td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="image-placeholder">
+  <div class="image-placeholder-icon">📱</div>
+  <div class="image-placeholder-title">[ Espacio para Comparativa Responsiva (Móvil vs Escritorio) ]</div>
+  <div class="image-placeholder-desc">Captura comparativa de la pantalla de catálogo en formato teléfono móvil y en pantalla de computadora.<br><em>(Pega aquí tu imagen de vistas responsivas)</em></div>
+</div>
+
+<div class="page-break"></div>
+
+<!-- 9. ACCESIBILIDAD Y USABILIDAD -->
+<h1>9. Accesibilidad y Usabilidad</h1>
+<p>Reglas orientadas a garantizar que cualquier persona, sin importar su condición técnica o física, pueda operar el sistema (alineado a <strong>WCAG 2.1 Nivel AA</strong> e <strong>ISO 9241-11</strong>):</p>
+
+<ul>
+  <li><strong>Contraste adecuado:</strong> Ratio de 13.2:1 para texto primario sobre fondo claro y 9.8:1 para texto blanco sobre verde olivo (supera ampliamente el mínimo de 4.5:1 exigido por WCAG).</li>
+  <li><strong>Textos legibles:</strong> Tipografías sans-serif sin remates ni florituras, con tamaño mínimo de 12px en etiquetas secundarias y 14px en texto base.</li>
+  <li><strong>Áreas táctiles ergonómicas (Touch Targets):</strong> Botones, selectores de cantidad (+/-) e iconos de favoritos poseen un área interactiva mínima de <strong>44 &times; 44 px</strong> para evitar pulsaciones erróneas.</li>
+  <li><strong>Etiquetas en formularios:</strong> Cada campo posee una etiqueta textual descriptiva vinculada y un texto de marcador (*placeholder*) que ejemplifica el dato solicitado.</li>
+  <li><strong>Navegación mediante teclado y foco visible:</strong> Se garantiza que la tecla Tab navegue secuencialmente por todos los controles, mostrando un halo visible en Verde Lima (<code>#CAD369</code>).</li>
+  <li><strong>Textos alternativos (alt):</strong> Todas las imágenes del catálogo incluyen descripciones concisas para lectores de pantalla.</li>
+  <li><strong>Independencia del color:</strong> Los estados del sistema no se comunican exclusivamente con color; siempre van acompañados de iconos reconocibles (palomitas, cruces, triángulos de advertencia) y leyendas textuales.</li>
+  <li><strong>Módulo de Accesibilidad Integrado:</strong> Panel flotante que permite alternar Modo Alto Contraste, Modo Monocromático y Aumento de Fuente (+20%, +40%).</li>
+</ul>
+
+<!-- 10. ESTADOS E INTERACCIONES -->
+<h1>10. Estados e Interacciones</h1>
+<p>Describe cómo responden visualmente los componentes interactivos ante las diferentes acciones del usuario:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th style="width: 18%;">Estado</th>
+      <th style="width: 25%;">Momento de Activación</th>
+      <th style="width: 27%;">Respuesta Visual en SúperFresko</th>
+      <th style="width: 30%;">Propiedad CSS Aplicada</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Normal / Default</strong></td>
+      <td>Elemento en reposo antes de cualquier interacción.</td>
+      <td>Fondo nítido, sombra baja y bordes esmerilados suaves.</td>
+      <td><code>box-shadow: 0 2px 6px rgba(67,76,15,0.06);</code></td>
+    </tr>
+    <tr>
+      <td><strong>Hover</strong></td>
+      <td>El cursor del ratón se posiciona sobre el elemento.</td>
+      <td>Elevación sutil hacia arriba y sombra verde más intensa.</td>
+      <td><code>transform: translateY(-2px); box-shadow: 0 8px 24px rgba(...);</code></td>
+    </tr>
+    <tr>
+      <td><strong>Focus</strong></td>
+      <td>El campo o botón es seleccionado por teclado o toque.</td>
+      <td>Borde resaltado en verde olivo con halo difuso verde lima.</td>
+      <td><code>outline: none; box-shadow: 0 0 0 3px rgba(202,211,105,0.45);</code></td>
+    </tr>
+    <tr>
+      <td><strong>Active</strong></td>
+      <td>El botón está siendo presionado en ese milisegundo.</td>
+      <td>Efecto de compresión táctil y reducción ligera de escala.</td>
+      <td><code>transform: scale(0.98);</code></td>
+    </tr>
+    <tr>
+      <td><strong>Disabled</strong></td>
+      <td>La acción no está permitida (ej. producto agotado).</td>
+      <td>Tono grisáceo atenuado, sin sombra y cursor de bloqueo.</td>
+      <td><code>background: #E2E8F0; color: #94A3B8; cursor: not-allowed;</code></td>
+    </tr>
+    <tr>
+      <td><strong>Loading</strong></td>
+      <td>El sistema procesa una solicitud (API / BD).</td>
+      <td>Spinner rotatorio de cristal o pulso esqueleto translúcido.</td>
+      <td><code>animation: spin 0.8s linear infinite;</code></td>
+    </tr>
+    <tr>
+      <td><strong>Error</strong></td>
+      <td>Dato inválido o fallo en la operación.</td>
+      <td>Borde rojo carmesí, icono de alerta y mensaje explicativo.</td>
+      <td><code>border-color: #E53E3E; background: #FFF5F5;</code></td>
+    </tr>
+    <tr>
+      <td><strong>Success</strong></td>
+      <td>Operación completada con éxito.</td>
+      <td>Borde verde esmeralda, palomita de verificación y animación.</td>
+      <td><code>border-color: #20B84B; background: #F0FDF4;</code></td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="page-break"></div>
+
+<!-- 11. PRINCIPIOS Y REGLAS DE DISEÑO (JAKOB NIELSEN) -->
+<h1>11. Principios y Reglas de Diseño (Jakob Nielsen & ISO 9241-11)</h1>
+<p>La arquitectura del sistema sigue los principios clásicos de ingeniería de usabilidad formulados por <strong>Jakob Nielsen (1993/1994)</strong> y el estándar <strong>ISO 9241-11</strong>:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th style="width: 25%;">Heurística / Principio</th>
+      <th style="width: 35%;">Definición Teórica</th>
+      <th style="width: 40%;">Aplicación Concreta en SúperFresko</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>1. Visibilidad del estado del sistema</strong></td>
+      <td>Mantener al usuario informado en todo momento de lo que ocurre mediante retroalimentación en tiempo razonable.</td>
+      <td>Contador numérico reactivo en el carrito de compras, barra de progreso en pedidos (Pendiente &rarr; En camino &rarr; Entregado) y notificación emergente tras pulsar <em>"¡Listo!"</em>.</td>
+    </tr>
+    <tr>
+      <td><strong>2. Consistencia y estándares</strong></td>
+      <td>Seguir las convenciones del comercio electrónico para que los usuarios no duden del significado de las palabras o acciones.</td>
+      <td>Metáfora de canasta de mercado, pasillos temáticos de abarrotes, iconos universales (lupa, corazón, casa) y orden idéntico de cabecera en las 17 pantallas.</td>
+    </tr>
+    <tr>
+      <td><strong>3. Prevención de errores</strong></td>
+      <td>Diseñar interfaces que impidan al usuario cometer fallos antes de que ocurran.</td>
+      <td>Control estricto de existencias (bloquea la adición si stock es 0), selectores numéricos con tope mínimo (1) y diálogos de confirmación antes de vaciar el catálogo o cancelar una orden.</td>
+    </tr>
+    <tr>
+      <td><strong>4. Reconocimiento antes que recuerdo</strong></td>
+      <td>Hacer visibles los objetos, acciones y opciones para reducir la carga de memoria de trabajo del usuario.</td>
+      <td>Búsqueda global instantánea con sugerencias predictivas, lista de favoritos accesible en 1 clic y visualización de productos recientemente consultados.</td>
+    </tr>
+    <tr>
+      <td><strong>5. Diseño estético y minimalista</strong></td>
+      <td>Eliminar elementos irrelevantes o que compitan por la atención con la información vital.</td>
+      <td>Tarjetas de producto limpias con jerarquía precisa (foto, nombre, precio grande, botón), fondos marfil descansados y eliminación de banners intrusivos.</td>
+    </tr>
+    <tr>
+      <td><strong>6. Flexibilidad y eficiencia de uso</strong></td>
+      <td>Acelerar la interacción tanto para usuarios nuevos como para clientes frecuentes.</td>
+      <td>Acceso directo al carrito desde la barra flotante, reordenamiento con 1 toque en historial de pedidos y filtros rápidos por departamento en chips horizontales.</td>
+    </tr>
+  </tbody>
+</table>
+
+<!-- 12. APLICACIÓN REAL EN EL SISTEMA -->
+<h1>12. Aplicación Real en el Sistema (Evidencias de Pantallas)</h1>
+<p>Espacios designados para que pegues las capturas reales de tu sistema que demuestran la aplicación rigurosa de esta guía de estilo en el código final:</p>
+
+<div class="grid-placeholders">
+  <div class="image-placeholder">
+    <div class="image-placeholder-icon">💻</div>
+    <div class="image-placeholder-title">[ Espacio para Captura: Catálogo Principal (PRINCIPAL.html) ]</div>
+    <div class="image-placeholder-desc">Vista de la tienda con carrusel, rejilla de productos, insignias de garantía y buscador.<br><em>(Pega aquí la captura de tu pantalla principal)</em></div>
+  </div>
+  <div class="image-placeholder">
+    <div class="image-placeholder-icon">🛒</div>
+    <div class="image-placeholder-title">[ Espacio para Captura: Carrito y Checkout (CARRITO.html / CHECKOUT.html) ]</div>
+    <div class="image-placeholder-desc">Vista de la lista de compras, controles de cantidad (+/-) y desglose de pago.<br><em>(Pega aquí la captura del carrito o checkout)</em></div>
+  </div>
+</div>
+
+<div class="grid-placeholders">
+  <div class="image-placeholder">
+    <div class="image-placeholder-icon">📊</div>
+    <div class="image-placeholder-title">[ Espacio para Captura: Panel Administrativo (ADMIN_DASHBOARD.html) ]</div>
+    <div class="image-placeholder-desc">Vista de administración con tarjetas KPI, tablas de inventario y acciones de gestión.<br><em>(Pega aquí la captura del panel administrativo)</em></div>
+  </div>
+  <div class="image-placeholder">
+    <div class="image-placeholder-icon">🛵</div>
+    <div class="image-placeholder-title">[ Espacio para Captura: Vista Móvil / Repartidor (REPARTIDOR.html / Móvil) ]</div>
+    <div class="image-placeholder-desc">Demostración del diseño adaptado a pantalla vertical con barra inferior fija.<br><em>(Pega aquí la captura en vista móvil)</em></div>
+  </div>
+</div>
+
+</body>
+</html>

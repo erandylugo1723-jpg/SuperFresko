@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#434C0F">
+    <title>SúperFresko Móvil - Supermercado en Línea</title>
+    <link rel="stylesheet" href="css/principal.css?v=25">
+    <link rel="stylesheet" href="css/secciones.css?v=4">    <link rel="stylesheet" href="css/accessibility.css?v=18">
+</head>
+<body>
+
+    <div class="app-viewport">
+        <!-- ================= 0. CINTILLO PROMOCIONAL SUPERIOR (GRANDES CADENAS) ================= -->
+        <div class="top-chain-ticker" id="topChainTicker" onclick="abrirModal('modalClubSuscripcion')" title="Ver beneficios y promociones">
+            <span class="ticker-icon-pulse"></span>
+            <div class="ticker-content">
+                <span class="ticker-pill-tag" id="topChainTickerTag">Envío Gratis</span>
+                <span id="topChainTickerText">Envío gratis desde $499; Club ofrece el beneficio desde $299.</span>
+            </div>
+        </div>
+
+        <!-- ================= 1. ENCABEZADO MÓVIL PEGAJOSO ================= -->
+        <header class="mobile-header">
+            <div class="mobile-top-row">
+                <a href="PRINCIPAL.html" class="mobile-brand">
+                    <svg viewBox="0 0 24 24">
+                        <circle cx="9" cy="21" r="1.5"></circle>
+                        <circle cx="19" cy="21" r="1.5"></circle>
+                        <path d="M2.5 2.5h3l2.4 12a2 2 0 0 0 2 1.6h9.6a2 2 0 0 0 2-1.6l1.8-8.5H6.2"></path>
+                    </svg>
+                    <span>SúperFresko</span>
+                </a>
+
+                <!-- Selector de Entrega (Abre Modal de Ubicación) -->
+                <button type="button" class="mobile-location-btn" id="btnLocationSheet" title="Cambiar dirección o método de entrega">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                        <circle cx="12" cy="10" r="3"></circle>
+                    </svg>
+                    <span id="topLocationText">Toluca, 50170 </span>
+                </button>
+
+                <!-- Avatar del Usuario (Abre Menú Inferior) -->
+                <button type="button" class="mobile-user-avatar-btn" id="btnUserMenu" title="Mi Cuenta">
+                    <span id="userInitial">J</span>
+                </button>
+            </div>
+
+            <!-- Selector Rápido de Modalidad (Domicilio vs Pickup) -->
+            <div class="header-delivery-toggle-row">
+                <button type="button" class="delivery-toggle-btn active" data-mode="domicilio" onclick="cambiarModoEntregaRapido('domicilio')">
+                    <svg viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13"></rect><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle></svg>
+                    <span>A Domicilio (~35 min)</span>
+                </button>
+                <button type="button" class="delivery-toggle-btn" data-mode="sucursal" onclick="cambiarModoEntregaRapido('sucursal')">
+                    <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg>
+                    <span>Pickup Sucursal (Listo 20m)</span>
+                </button>
+            </div>
+
+            <!-- Buscador Táctil Inteligente -->
+            <div class="mobile-search-row">
+                <div class="mobile-search-box">
+                    <svg class="search-icon" viewBox="0 0 24 24">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                    <input 
+                        type="search" 
+                        class="mobile-search-input" 
+                        id="searchInput" 
+                        placeholder="Buscar frutas, leche, pan, ofertas..." 
+                        autocomplete="off"
+                    >
+                </div>
+            </div>
+        </header>
+
+        <!-- ================= 2. CARRUSEL HORIZONTAL DE CATEGORÍAS ================= -->
+        <nav class="categories-scroller" id="categoriesScroller">
+            <button type="button" class="category-chip active" data-category="todos">
+                <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+                Todos
+            </button>
+            <button type="button" class="category-chip destacado" data-category="ofertas">
+                <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                Ofertas -30%
+            </button>
+            <button type="button" class="category-chip" data-category="frutas">
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"></circle><path d="M12 4v4m0 8v4m-8-8h4m8 0h4"></path></svg>
+                Frutas y Verduras
+            </button>
+            <button type="button" class="category-chip" data-category="lacteos">
+                <svg viewBox="0 0 24 24"><rect x="7" y="4" width="10" height="16" rx="2"></rect><path d="M10 8h4M10 12h4"></path></svg>
+                Lácteos y Huevos
+            </button>
+            <button type="button" class="category-chip" data-category="panaderia">
+                <svg viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path><path d="M3 6h18"></path></svg>
+                Panadería
+            </button>
+            <button type="button" class="category-chip" data-category="carnes">
+                <svg viewBox="0 0 24 24"><path d="M12 2a9 9 0 0 1 9 9c0 4.97-4.03 9-9 9a9 9 0 0 1-9-9c0-4.97 4.03-9 9-9z"></path></svg>
+                Carnes y Pollo
+            </button>
+            <button type="button" class="category-chip" data-category="abarrotes">
+                <svg viewBox="0 0 24 24"><path d="M4 5h16l-1 16H5L4 5z"></path><path d="M8 5a4 4 0 0 1 8 0"></path></svg>
+                Abarrotes
+            </button>
+        </nav>
+
+        <!-- ================= 3. CONTENIDO PRINCIPAL ================= -->
+        <main class="app-content">
+
+            <!-- BARRA DE PROGRESO DE ENVÍO GRATIS (GRANDES CADENAS) -->
+            <div class="free-shipping-meter" id="freeShippingMeter">
+                <div class="meter-header">
+                    <span class="meter-status-text">Te faltan <strong>$163.50</strong> para <strong>Envío GRATIS</strong></span>
+                    <span id="shippingGoal" style="font-size: 0.75rem; font-weight: 800;">Meta: $499</span>
+                </div>
+                <div class="meter-bar-track">
+                    <div class="meter-bar-fill" style="width: 45%;"></div>
+                </div>
+                <div class="meter-subtext">
+                    <svg viewBox="0 0 24 24" style="width: 13px; height: 13px; stroke: currentColor; fill: none; stroke-width: 2.2;"><rect x="1" y="3" width="15" height="13"></rect><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle></svg>
+                    <span>Agrega más productos frescos para no pagar gastos de envío.</span>
+                </div>
+            </div>
+
+            <!-- Banner Promocional Móvil (Abre Modal de Membresía) -->
+            <section class="mobile-hero-card">
+                <div class="mobile-hero-badge">
+                    <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                    <span id="clubHeroBadge">Club Ahorro+ • Beneficios exclusivos para socios</span>
+                </div>
+                <h1 class="mobile-hero-title" id="clubHeroTitle">Activa tus beneficios Club</h1>
+                <p class="mobile-hero-subtitle" id="clubHeroSubtitle">Envío gratis desde $299 y promociones exclusivas con membresía activa.</p>
+
+                <div class="mobile-perks-row">
+                    <div class="mobile-perk-pill">Sin costo envío</div>
+                    <div class="mobile-perk-pill">Puntos dobles</div>
+                    <div class="mobile-perk-pill">Martes Frescura 15%</div>
+                </div>
+
+                <button type="button" class="mobile-hero-cta" id="clubHeroCta" onclick="abrirModal('modalClubSuscripcion')">
+                        <span>Activar prueba gratis</span>
+                    <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                </button>
+            </section>
+
+            <!-- Feedback de búsqueda -->
+            <div class="search-results-feedback" id="searchFeedbackRow" style="display: none;">
+                <span id="searchFeedbackText">Resultados de búsqueda</span>
+                <button type="button" class="btn-clear-search" onclick="limpiarBusqueda()">Limpiar filtro</button>
+            </div>
+
+            <!-- Título de Sección -->
+            <div class="section-title-row">
+                <h2>
+                    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><path d="m10 15 5-3-5-3v6z"></path></svg>
+                    Surtido Fresco & Despensa
+                </h2>
+                <a href="SECCIONES.html" class="ver-todo-link">Ver pasillos</a>
+            </div>
+
+            <!-- Cuadrícula de Productos de Gran Cadena (12 productos ricos) -->
+            <div class="mobile-products-grid" id="productsGrid">
+
+                <!-- Producto 1: Manzana Gala -->
+                <article class="mobile-product-card" data-id="prod-1" data-cat="frutas">
+                    <span class="mobile-discount-tag">-20%</span>
+                    <button type="button" class="fav-badge-btn" data-id="prod-1" title="Guardar en favoritos" aria-label="Guardar en favoritos">
+                        <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                    </button>
+                    <div class="mobile-img-box">
+                    <!-- ESPACIO PARA FOTO: img/productos/prod-1.jpg -->
+                    <img src="img/productos/prod-1.jpg" alt="Manzana Gala Seleccionada" class="product-real-img" onerror="this.hidden = true;">
+                    <div class="product-svg-fallback">
+                        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"></circle><path d="M12 4v4m0 8v4m-8-8h4m8 0h4"></path></svg>
+                    </div></div>
+                    <span class="mobile-product-category">Frutas</span>
+                    <h3 class="mobile-product-name">Manzana Gala Seleccionada (1 kg)</h3>
+                    <div class="product-rating-row">
+                        <span class="product-stars"></span>
+                        <span>4.9 (142)</span>
+                    </div>
+                    <div class="product-guarantee-tag">
+                        <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                        100% Frescura
+                    </div>
+                    <div class="mobile-price-row">
+                        <span class="mobile-current-price">$38.50 / kg</span>
+                        <span class="mobile-old-price">$48.00 / kg</span>
+                    </div>
+                    <button type="button" class="btn-mobile-add" data-id="prod-1" data-name="Manzana Gala" data-price="38.50">
+                        <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                        <span>Agregar</span>
+                    </button>
+                </article>
+
+                <!-- Producto 2: Leche Entera -->
+                <article class="mobile-product-card" data-id="prod-2" data-cat="lacteos">
+                    <span class="mobile-discount-tag">-15%</span>
+                    <button type="button" class="fav-badge-btn" data-id="prod-2" title="Guardar en favoritos" aria-label="Guardar en favoritos">
+                        <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                    </button>
+                    <div class="mobile-img-box">
+                    <!-- ESPACIO PARA FOTO: img/productos/prod-2.jpg -->
+                    <img src="img/productos/prod-2.jpg" alt="Leche Entera Ultrapasteurizada" class="product-real-img" onerror="this.hidden = true;">
+                    <div class="product-svg-fallback">
+                        <svg viewBox="0 0 24 24"><rect x="7" y="4" width="10" height="16" rx="2"></rect><path d="M10 8h4M10 12h4"></path></svg>
+                    </div></div>
+                    <span class="mobile-product-category">Lácteos</span>
+                    <h3 class="mobile-product-name">Leche Entera Ultrapasteurizada 1L</h3>
+                    <div class="product-rating-row">
+                        <span class="product-stars"></span>
+                        <span>4.9 (230)</span>
+                    </div>
+                    <div class="product-guarantee-tag">
+                        <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                        Pura de Vaca
+                    </div>
+                    <div class="mobile-price-row">
+                        <span class="mobile-current-price">$26.00 / L</span>
+                        <span class="mobile-old-price">$30.50 / L</span>
+                    </div>
+                    <button type="button" class="btn-mobile-add" data-id="prod-2" data-name="Leche Entera" data-price="26.00">
+                        <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                        <span>Agregar</span>
+                    </button>
+                </article>
+
+                <!-- Producto 3: Pan Integral -->
+                <article class="mobile-product-card" data-id="prod-3" data-cat="panaderia">
+                    <button type="button" class="fav-badge-btn" data-id="prod-3" title="Guardar en favoritos" aria-label="Guardar en favoritos">
+                        <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                    </button>
+                    <div class="mobile-img-box">
+                    <!-- ESPACIO PARA FOTO: img/productos/prod-3.jpg -->
+                    <img src="img/productos/prod-3.jpg" alt="Pan Integral Artesanal" class="product-real-img" onerror="this.hidden = true;">
+                    <div class="product-svg-fallback">
+                        <svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+                    </div></div>
+                    <span class="mobile-product-category">Panadería</span>
+                    <h3 class="mobile-product-name">Pan Integral Artesanal 680g</h3>
+                    <div class="product-rating-row">
+                        <span class="product-stars"></span>
+                        <span>4.8 (88)</span>
+                    </div>
+                    <div class="product-guarantee-tag">
+                        <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                        Horneado Hoy
+                    </div>
+                    <div class="mobile-price-row">
+                        <span class="mobile-current-price">$45.00 / paquete</span>
+                    </div>
+                    <button type="button" class="btn-mobile-add" data-id="prod-3" data-name="Pan Integral" data-price="45.00">
+                        <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                        <span>Agregar</span>
+                    </button>
+                </article>
+
+                <!-- Producto 4: Café Soluble -->
+                <article class="mobile-product-card" data-id="prod-4" data-cat="carnes">
+                    <span class="mobile-discount-tag">-30%</span>
+                    <button type="button" class="fav-badge-btn" data-id="prod-4" title="Guardar en favoritos" aria-label="Guardar en favoritos">
+                        <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                    </button>
+                    <div class="mobile-img-box">
+                    <!-- ESPACIO PARA FOTO: img/productos/prod-4.jpg -->
+                    <img src="img/productos/prod-4.jpg" alt="Café Soluble Gourmet" class="product-real-img" onerror="this.hidden = true;">
+                    <div class="product-svg-fallback">
+                        <svg viewBox="0 0 24 24"><path d="M12 2a9 9 0 0 1 9 9c0 4.97-4.03 9-9 9a9 9 0 0 1-9-9c0-4.97 4.03-9 9-9z"></path><path d="M12 7v5l3 3"></path></svg>
+                    </div></div>
+                    <span class="mobile-product-category">Abarrotes</span>
+                    <h3 class="mobile-product-name">Café Soluble Gourmet Clásico 200g</h3>
+                    <div class="product-rating-row">
+                        <span class="product-stars"></span>
+                        <span>4.9 (310)</span>
+                    </div>
+                    <div class="product-guarantee-tag">
+                        <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                        Grano Selecto
+                    </div>
+                    <div class="mobile-price-row">
+                        <span class="mobile-current-price">$89.00 / paquete</span>
+                        <span class="mobile-old-price">$127.00 / paquete</span>
+                    </div>
+                    <button type="button" class="btn-mobile-add" data-id="prod-4" data-name="Café Gourmet" data-price="89.00">
+                        <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                        <span>Agregar</span>
+                    </button>
+                </article>
+
+                <!-- Producto 5: Aguacate Hass -->
+                <article class="mobile-product-card" data-id="prod-5" data-cat="frutas">
+                    <span class="mobile-discount-tag">-20%</span>
+                    <button type="button" class="fav-badge-btn" data-id="prod-5" title="Guardar en favoritos" aria-label="Guardar en favoritos">
+                        <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                    </button>
+                    <div class="mobile-img-box">
+                    <!-- ESPACIO PARA FOTO: img/productos/prod-5.jpg -->
+                    <img src="img/productos/prod-5.jpg" alt="Aguacate Hass Extra" class="product-real-img" onerror="this.hidden = true;">
+                    <div class="product-svg-fallback">
+                        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"></circle><circle cx="12" cy="12" r="3"></circle></svg>
+                    </div></div>
+                    <span class="mobile-product-category">Frutas</span>
+                    <h3 class="mobile-product-name">Aguacate Hass Extra (1 kg)</h3>
+                    <div class="product-rating-row">
+                        <span class="product-stars"></span>
+                        <span>4.9 (195)</span>
+                    </div>
+                    <div class="product-guarantee-tag">
+                        <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                        Punto de Maduración
+                    </div>
+                    <div class="mobile-price-row">
+                        <span class="mobile-current-price">$58.00 / kg</span>
+                        <span class="mobile-old-price">$72.00 / kg</span>
+                    </div>
+                    <button type="button" class="btn-mobile-add" data-id="prod-5" data-name="Aguacate Hass" data-price="58.00">
+                        <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                        <span>Agregar</span>
+                    </button>
+                </article>
+
+                <!-- Producto 6: Pechuga de Pollo -->
+                <article class="mobile-product-card" data-id="prod-6" data-cat="carnes">
+                    <span class="mobile-discount-tag">-22%</span>
+                    <button type="button" class="fav-badge-btn" data-id="prod-6" title="Guardar en favoritos" aria-label="Guardar en favoritos">
+                        <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                    </button>
+                    <div class="mobile-img-box">
+                    <!-- ESPACIO PARA FOTO: img/productos/prod-6.jpg -->
+                    <img src="img/productos/prod-6.jpg" alt="Pechuga de Pollo Fresca" class="product-real-img" onerror="this.hidden = true;">
+                    <div class="product-svg-fallback">
+                        <svg viewBox="0 0 24 24"><path d="M12 2a9 9 0 0 1 9 9c0 4.97-4.03 9-9 9a9 9 0 0 1-9-9c0-4.97 4.03-9 9-9z"></path></svg>
+                    </div></div>
+                    <span class="mobile-product-category">Carnes</span>
+                    <h3 class="mobile-product-name">Pechuga de Pollo sin Hueso (800g)</h3>
+                    <div class="product-rating-row">
+                        <span class="product-stars"></span>
+                        <span>4.9 (160)</span>
+                    </div>
+                    <div class="product-guarantee-tag">
+                        <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                        Inspección TIF
+                    </div>
+                    <div class="mobile-price-row">
+                        <span class="mobile-current-price">$89.00 / paquete</span>
+                        <span class="mobile-old-price">$115.00 / paquete</span>
+                    </div>
+                    <button type="button" class="btn-mobile-add" data-id="prod-6" data-name="Pechuga de Pollo" data-price="89.00">
+                        <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                        <span>Agregar</span>
+                    </button>
+                </article>
+
+                <!-- Producto 7: Huevo Blanco -->
+                <article class="mobile-product-card" data-id="prod-7" data-cat="lacteos">
+                    <span class="mobile-discount-tag">-12%</span>
+                    <button type="button" class="fav-badge-btn" data-id="prod-7" title="Guardar en favoritos" aria-label="Guardar en favoritos">
+                        <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                    </button>
+                    <div class="mobile-img-box">
+                    <!-- ESPACIO PARA FOTO: img/productos/prod-7.jpg -->
+                    <img src="img/productos/prod-7.jpg" alt="Huevo Blanco de Rancho" class="product-real-img" onerror="this.hidden = true;">
+                    <div class="product-svg-fallback">
+                        <svg viewBox="0 0 24 24"><rect x="7" y="4" width="10" height="16" rx="2"></rect><circle cx="12" cy="12" r="2"></circle></svg>
+                    </div></div>
+                    <span class="mobile-product-category">Lácteos</span>
+                    <h3 class="mobile-product-name">Huevo Blanco de Rancho (12 pzas)</h3>
+                    <div class="product-rating-row">
+                        <span class="product-stars"></span>
+                        <span>4.8 (112)</span>
+                    </div>
+                    <div class="product-guarantee-tag">
+                        <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                        Fresco del Día
+                    </div>
+                    <div class="mobile-price-row">
+                        <span class="mobile-current-price">$42.00 / paquete</span>
+                        <span class="mobile-old-price">$48.00 / paquete</span>
+                    </div>
+                    <button type="button" class="btn-mobile-add" data-id="prod-7" data-name="Huevo Blanco" data-price="42.00">
+                        <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                        <span>Agregar</span>
+                    </button>
+                </article>
+
+                <!-- Producto 8: Plátano Tabasco -->
+                <article class="mobile-product-card" data-id="prod-8" data-cat="frutas">
+                    <span class="mobile-discount-tag">-15%</span>
+                    <button type="button" class="fav-badge-btn" data-id="prod-8" title="Guardar en favoritos" aria-label="Guardar en favoritos">
+                        <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                    </button>
+                    <div class="mobile-img-box">
+                    <!-- ESPACIO PARA FOTO: img/productos/prod-8.jpg -->
+                    <img src="img/productos/prod-8.jpg" alt="Plátano Tabasco" class="product-real-img" onerror="this.hidden = true;">
+                    <div class="product-svg-fallback">
+                        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"></circle><path d="M8 12a4 4 0 0 0 8 0"></path></svg>
+                    </div></div>
+                    <span class="mobile-product-category">Frutas</span>
+                    <h3 class="mobile-product-name">Plátano Tabasco Dulce (1 kg)</h3>
+                    <div class="product-rating-row">
+                        <span class="product-stars"></span>
+                        <span>4.8 (94)</span>
+                    </div>
+                    <div class="product-guarantee-tag">
+                        <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                        Calidad Exportación
+                    </div>
+                    <div class="mobile-price-row">
+                        <span class="mobile-current-price">$22.00 / kg</span>
+                        <span class="mobile-old-price">$26.00 / kg</span>
+                    </div>
+                    <button type="button" class="btn-mobile-add" data-id="prod-8" data-name="Plátano Tabasco" data-price="22.00">
+                        <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                        <span>Agregar</span>
+                    </button>
+                </article>
+
+                <!-- Producto 9: Queso Oaxaca -->
+                <article class="mobile-product-card" data-id="prod-9" data-cat="lacteos">
+                    <span class="mobile-discount-tag">-16%</span>
+                    <button type="button" class="fav-badge-btn" data-id="prod-9" title="Guardar en favoritos" aria-label="Guardar en favoritos">
+                        <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                    </button>
+                    <div class="mobile-img-box">
+                    <!-- ESPACIO PARA FOTO: img/productos/prod-9.jpg -->
+                    <img src="img/productos/prod-9.jpg" alt="Queso Oaxaca Tradicional" class="product-real-img" onerror="this.hidden = true;">
+                    <div class="product-svg-fallback">
+                        <svg viewBox="0 0 24 24"><rect x="7" y="4" width="10" height="16" rx="2"></rect><line x1="7" y1="10" x2="17" y2="10"></line></svg>
+                    </div></div>
+                    <span class="mobile-product-category">Lácteos</span>
+                    <h3 class="mobile-product-name">Queso Oaxaca Tradicional (400g)</h3>
+                    <div class="product-rating-row">
+                        <span class="product-stars"></span>
+                        <span>4.9 (175)</span>
+                    </div>
+                    <div class="product-guarantee-tag">
+                        <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                        Hebra Suave
+                    </div>
+                    <div class="mobile-price-row">
+                        <span class="mobile-current-price">$65.00 / paquete</span>
+                        <span class="mobile-old-price">$78.00 / paquete</span>
+                    </div>
+                    <button type="button" class="btn-mobile-add" data-id="prod-9" data-name="Queso Oaxaca" data-price="65.00">
+                        <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                        <span>Agregar</span>
+                    </button>
+                </article>
+
+                <!-- Producto 10: Cuernitos Mantequilla -->
+                <article class="mobile-product-card" data-id="prod-10" data-cat="panaderia">
+                    <span class="mobile-discount-tag">-14%</span>
+                    <button type="button" class="fav-badge-btn" data-id="prod-10" title="Guardar en favoritos" aria-label="Guardar en favoritos">
+                        <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                    </button>
+                    <div class="mobile-img-box">
+                    <!-- ESPACIO PARA FOTO: img/productos/prod-10.jpg -->
+                    <img src="img/productos/prod-10.jpg" alt="Cuernitos de Mantequilla" class="product-real-img" onerror="this.hidden = true;">
+                    <div class="product-svg-fallback">
+                        <svg viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path><path d="M3 6h18"></path></svg>
+                    </div></div>
+                    <span class="mobile-product-category">Panadería</span>
+                    <h3 class="mobile-product-name">Cuernitos de Mantequilla (4 pzas)</h3>
+                    <div class="product-rating-row">
+                        <span class="product-stars"></span>
+                        <span>4.9 (85)</span>
+                    </div>
+                    <div class="product-guarantee-tag">
+                        <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                        Mantequilla Pura
+                    </div>
+                    <div class="mobile-price-row">
+                        <span class="mobile-current-price">$36.00 / paquete</span>
+                        <span class="mobile-old-price">$42.00 / paquete</span>
+                    </div>
+                    <button type="button" class="btn-mobile-add" data-id="prod-10" data-name="Cuernitos" data-price="36.00">
+                        <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                        <span>Agregar</span>
+                    </button>
+                </article>
+
+                <!-- Producto 11: Carne Molida de Res -->
+                <article class="mobile-product-card" data-id="prod-11" data-cat="carnes">
+                    <span class="mobile-discount-tag">-16%</span>
+                    <button type="button" class="fav-badge-btn" data-id="prod-11" title="Guardar en favoritos" aria-label="Guardar en favoritos">
+                        <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                    </button>
+                    <div class="mobile-img-box">
+                    <!-- ESPACIO PARA FOTO: img/productos/prod-11.jpg -->
+                    <img src="img/productos/prod-11.jpg" alt="Carne Molida de Res" class="product-real-img" onerror="this.hidden = true;">
+                    <div class="product-svg-fallback">
+                        <svg viewBox="0 0 24 24"><path d="M12 2a9 9 0 0 1 9 9c0 4.97-4.03 9-9 9a9 9 0 0 1-9-9c0-4.97 4.03-9 9-9z"></path></svg>
+                    </div></div>
+                    <span class="mobile-product-category">Carnes</span>
+                    <h3 class="mobile-product-name">Carne Molida de Res 90/10 (1 kg)</h3>
+                    <div class="product-rating-row">
+                        <span class="product-stars"></span>
+                        <span>4.8 (72)</span>
+                    </div>
+                    <div class="product-guarantee-tag">
+                        <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                        90% Magra TIF
+                    </div>
+                    <div class="mobile-price-row">
+                        <span class="mobile-current-price">$138.00 / kg</span>
+                        <span class="mobile-old-price">$165.00 / kg</span>
+                    </div>
+                    <button type="button" class="btn-mobile-add" data-id="prod-11" data-name="Carne Molida" data-price="138.00">
+                        <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                        <span>Agregar</span>
+                    </button>
+                </article>
+
+                <!-- Producto 12: Yogurt Griego -->
+                <article class="mobile-product-card" data-id="prod-12" data-cat="lacteos">
+                    <button type="button" class="fav-badge-btn" data-id="prod-12" title="Guardar en favoritos" aria-label="Guardar en favoritos">
+                        <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                    </button>
+                    <div class="mobile-img-box">
+                    <!-- ESPACIO PARA FOTO: img/productos/prod-12.jpg -->
+                    <img src="img/productos/prod-12.jpg" alt="Yogurt Griego Natural" class="product-real-img" onerror="this.hidden = true;">
+                    <div class="product-svg-fallback">
+                        <svg viewBox="0 0 24 24"><rect x="7" y="4" width="10" height="16" rx="2"></rect><circle cx="12" cy="12" r="3"></circle></svg>
+                    </div></div>
+                    <span class="mobile-product-category">Lácteos</span>
+                    <h3 class="mobile-product-name">Yogurt Griego Natural 900g</h3>
+                    <div class="product-rating-row">
+                        <span class="product-stars"></span>
+                        <span>4.8 (64)</span>
+                    </div>
+                    <div class="product-guarantee-tag">
+                        <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                        0% Azúcar
+                    </div>
+                    <div class="mobile-price-row">
+                        <span class="mobile-current-price">$49.00 / paquete</span>
+                    </div>
+                    <button type="button" class="btn-mobile-add" data-id="prod-12" data-name="Yogurt Griego" data-price="49.00">
+                        <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                        <span>Agregar</span>
+                    </button>
+                </article>
+
+            </div>
+        </main>
+
+        <!-- ================= 4. BARRA DE NAVEGACIÓN INFERIOR ================= -->
+        <nav class="bottom-nav-bar">
+            <a href="PRINCIPAL.html" class="bottom-nav-item active">
+                <svg viewBox="0 0 24 24"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+                <span>Inicio</span>
+            </a>
+
+            <a href="SECCIONES.html" class="bottom-nav-item">
+                <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+                <span>Secciones</span>
+            </a>
+
+            <a href="FAVORITOS.html" class="bottom-nav-item">
+                <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                <span>Favoritos</span>
+            </a>
+
+            <a href="CARRITO.html" class="bottom-nav-item" id="btnBottomCart">
+                <svg viewBox="0 0 24 24"><circle cx="9" cy="21" r="1.5"></circle><circle cx="19" cy="21" r="1.5"></circle><path d="M2.5 2.5h3l2.4 12a2 2 0 0 0 2 1.6h9.6a2 2 0 0 0 2-1.6l1.8-8.5H6.2"></path></svg>
+                <span class="bottom-cart-badge" id="bottomCartBadge">0</span>
+                <span id="bottomCartText">$0.00</span>
+            </a>
+
+            <button type="button" class="bottom-nav-item" id="btnBottomUser">
+                <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                <span>Mi Cuenta</span>
+            </button>
+        </nav>
+
+        <!-- ================= 5. HOJA DESPLEGABLE MÓVIL (MENÚ DE USUARIO) ================= -->
+        <div class="sheet-backdrop" id="sheetBackdrop"></div>
+
+        <div class="bottom-sheet" id="userBottomSheet">
+            <div class="sheet-handle"></div>
+
+            <div class="sheet-user-card">
+                <div class="sheet-avatar" id="sheetAvatar">J</div>
+                <div>
+                    <div class="sheet-user-name" id="sheetUserName">Juan Pérez González</div>
+                    <div class="sheet-user-email" id="sheetUserEmail">cliente@superfresko.com</div>
+                </div>
+            </div>
+
+            <div class="sheet-options">
+                <a href="CUENTA.html" class="sheet-btn">
+                    <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                    <span>Ver Mi Perfil Completo</span>
+                </a>
+                <a href="PEDIDOS.html" class="sheet-btn">
+                    <svg viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path><path d="M3 6h18"></path><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+                    <span>Mis Compras y Facturas</span>
+                </a>
+                <a href="CLUB.html" class="sheet-btn">
+                    <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                    <span>Puntos Club Ahorro+: <strong id="sheetPuntos">Solo socios</strong></span>
+                </a>
+                <a href="CHECKOUT.html" class="sheet-btn">
+                    <svg viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect><line x1="1" y1="10" x2="23" y2="10"></line></svg>
+                    <span>Métodos de Pago</span>
+                </a>
+                <button type="button" class="sheet-btn logout" id="btnLogoutMobile">
+                    <svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+                    <span>Cerrar Sesión</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- ================= PANTALLA EMERGENTE 1: CAMBIAR UBICACIÓN DE ENTREGA ================= -->
+        <div class="modal-backdrop" id="modalUbicacion">
+            <div class="modal-popup-sheet">
+                <button type="button" class="modal-close-corner" onclick="cerrarModal('modalUbicacion')" aria-label="Cerrar modal de ubicación">
+                    <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                </button>
+                <div class="modal-handle"></div>
+                <div class="modal-header-icon success">
+                    <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                </div>
+                <h2 class="modal-title">¿Cómo quieres recibir tu pedido?</h2>
+                <p class="modal-subtitle">Selecciona tu método preferido para entregarte tus productos frescos.</p>
+
+                <div class="delivery-radio-option selected" id="optUbicacionDom" onclick="cambiarModoEntregaRapido('domicilio'); cerrarModal('modalUbicacion');">
+                    <div class="option-icon">
+                        <svg viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13"></rect><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle></svg>
+                    </div>
+                    <div class="option-info">
+                        <div class="option-title">Entrega a Domicilio</div>
+                        <div class="option-subtitle">Toluca Centro, C.P. 50170 • Llega en ~35 min</div>
+                    </div>
+                    <div style="color: var(--verde-principal); font-weight: 800;"></div>
+                </div>
+
+                <div class="delivery-radio-option" id="optUbicacionSuc" onclick="cambiarModoEntregaRapido('sucursal'); cerrarModal('modalUbicacion');">
+                    <div class="option-icon">
+                        <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg>
+                    </div>
+                    <div class="option-info">
+                        <div class="option-title">Recoger en Tienda (Pickup)</div>
+                        <div class="option-subtitle">Sucursal Zinacantepec • Gratis y listo en 20 min</div>
+                    </div>
+                </div>
+
+                <div class="modal-actions" style="margin-top: 1rem;">
+                    <button type="button" class="btn-modal-primary" onclick="cerrarModal('modalUbicacion')">
+                        Confirmar
+                    </button>
+                    <button type="button" class="btn-modal-outline" onclick="cerrarModal('modalUbicacion'); abrirModal('modalBienvenidaDireccion');">
+                        <svg viewBox="0 0 24 24" style="width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 2.2;"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
+                        <span>Editar mi Dirección</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= PANTALLA EMERGENTE 2: DETALLE RÁPIDO DE PRODUCTO ================= -->
+        <div class="modal-backdrop" id="modalDetalleProducto">
+            <div class="modal-popup-sheet">
+                <button type="button" class="modal-close-corner" onclick="cerrarModal('modalDetalleProducto')" aria-label="Cerrar detalle de producto">
+                    <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                </button>
+                <div class="modal-handle"></div>
+                <div class="modal-header-icon success">
+                    <svg viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path><path d="M3 6h18"></path></svg>
+                </div>
+                <div style="text-align: center; font-size: 0.72rem; font-weight: 800; color: var(--texto-secundario); text-transform: uppercase;" id="detalleProdCategoria">Frutas</div>
+                <h2 class="modal-title" id="detalleProdNombre" style="margin-top: 2px;">Producto Seleccionado</h2>
+                <div style="text-align: center; font-size: 1.55rem; font-weight: 900; color: var(--verde-principal); margin: 0.4rem 0 0.8rem 0;" id="detalleProdPrecio">$0.00</div>
+
+                <!-- Selector de Cantidad en Modal -->
+                <div style="display: flex; align-items: center; justify-content: center; gap: 14px; margin-bottom: 1rem;">
+                    <span style="font-size: 0.82rem; font-weight: 700; color: var(--texto-secundario);">Cantidad:</span>
+                    <div style="display: flex; align-items: center; background: #eef6f1; border: 1.5px solid var(--verde-borde); border-radius: 12px; padding: 2px;">
+                        <button type="button" aria-label="Disminuir cantidad" style="width: 32px; height: 32px; border: none; background: transparent; font-size: 1.2rem; font-weight: 800; color: var(--verde-principal); cursor: pointer;" onclick="cambiarCantidadDetallePrincipal(-1)">−</button>
+                        <span id="modalDetalleQty" style="font-size: 1rem; font-weight: 800; min-width: 30px; text-align: center;">1</span>
+                        <button type="button" aria-label="Aumentar cantidad" style="width: 32px; height: 32px; border: none; background: transparent; font-size: 1.2rem; font-weight: 800; color: var(--verde-principal); cursor: pointer;" onclick="cambiarCantidadDetallePrincipal(1)">+</button>
+                    </div>
+                </div>
+
+                <div class="modal-info-box">
+                    <div class="modal-info-row">
+                        <span class="modal-info-label">Garantía:</span>
+                        <span class="modal-info-value" style="color: var(--verde-principal);">100% Frescura Garantizada</span>
+                    </div>
+                    <div class="modal-info-row">
+                        <span class="modal-info-label">Disponibilidad:</span>
+                        <span class="modal-info-value" id="detalleProdDisponibilidad">Consultando...</span>
+                    </div>
+                    <div class="modal-info-row">
+                        <span class="modal-info-label">Entrega:</span>
+                        <span class="modal-info-value">Express hoy en ~35 min</span>
+                    </div>
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" class="btn-modal-primary" id="btnModalDetalleAdd">
+                        <svg viewBox="0 0 24 24" style="width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 2.4;"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                        <span>Agregar a mi Canasta</span>
+                    </button>
+                    <button type="button" class="btn-modal-outline" onclick="cerrarModal('modalDetalleProducto')">
+                        Cerrar
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= PANTALLA EMERGENTE 3: SUSCRIPCIÓN CLUB AHORRO+ ================= -->
+        <div class="modal-backdrop" id="modalClubSuscripcion">
+            <div class="modal-popup-sheet">
+                <button type="button" class="modal-close-corner" onclick="cerrarModal('modalClubSuscripcion')" aria-label="Cerrar modal de club">
+                    <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                </button>
+                <div class="modal-handle"></div>
+                <div class="modal-header-icon accent">
+                    <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                </div>
+                <h2 class="modal-title">¡Únete a Súper Club+!</h2>
+                <p class="modal-subtitle">Obtén 30 días de prueba gratis y activa los beneficios Club en tu cuenta.</p>
+
+                <div class="modal-info-box">
+                    <div class="modal-info-row">
+                        <span class="modal-info-label">Periodo de Prueba:</span>
+                        <span class="modal-info-value" style="color: var(--verde-principal);">30 Días Gratis</span>
+                    </div>
+                    <div class="modal-info-row">
+                        <span class="modal-info-label">Costo mensual posterior:</span>
+                        <span class="modal-info-value">$49.00 MXN (renovación manual)</span>
+                    </div>
+                    <div class="modal-info-row">
+                        <span class="modal-info-label">Cancelación:</span>
+                        <span class="modal-info-value">Sin cobros automáticos en esta demostración</span>
+                    </div>
+                </div>
+
+                <div class="modal-actions">
+                    <a href="CLUB.html" class="btn-modal-accent">
+                        <span>Activar Prueba de 30 Días</span>
+                    </a>
+                    <button type="button" class="btn-modal-outline" onclick="cerrarModal('modalClubSuscripcion')">
+                        Quizá más tarde
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= PANTALLA EMERGENTE 4: CONFIRMACIÓN CERRAR SESIÓN ================= -->
+        <div class="modal-backdrop" id="modalCerrarSesion">
+            <div class="modal-popup-sheet">
+                <button type="button" class="modal-close-corner" onclick="cerrarModal('modalCerrarSesion')" aria-label="Cerrar modal de confirmación">
+                    <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                </button>
+                <div class="modal-handle"></div>
+                <div class="modal-header-icon danger">
+                    <svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+                </div>
+                <h2 class="modal-title">¿Cerrar Sesión?</h2>
+                <p class="modal-subtitle">Deberás ingresar nuevamente tu correo y contraseña para volver a tu cuenta.</p>
+
+                <div class="modal-actions">
+                    <button type="button" class="btn-modal-danger" onclick="confirmarCerrarSesion()">
+                        <span>Sí, Cerrar Sesión</span>
+                    </button>
+                    <button type="button" class="btn-modal-outline" onclick="cerrarModal('modalCerrarSesion')">
+                        Cancelar
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= PANTALLA EMERGENTE 5: DATOS DE ENTREGA ================= -->
+        <div class="modal-backdrop" id="modalBienvenidaDireccion">
+            <div class="modal-popup-sheet">
+                <button type="button" class="modal-close-corner" onclick="cerrarModal('modalBienvenidaDireccion')" aria-label="Cerrar modal de dirección">
+                    <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                </button>
+                <div class="modal-handle"></div>
+                <div class="modal-header-icon success">
+                    <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                </div>
+                <h2 class="modal-title">Configura tu Entrega</h2>
+                <p class="modal-subtitle">Ingresa tu dirección para enviarte tus pedidos frescos y calcular tus tiempos de entrega exactos.</p>
+
+                <form id="formDatosEntrega" onsubmit="guardarDatosEntrega(event)">
+                    <div class="modal-form-group">
+                        <label class="modal-label" for="inputDireccionCalle">Calle y Número Exterior / Interior</label>
+                        <input type="text" id="inputDireccionCalle" class="modal-input" placeholder="Ej. Av. Paseo Tollocan 402 Int. 3B" value="Av. Paseo Tollocan 402" required>
+                    </div>
+
+                    <div class="modal-row-2">
+                        <div class="modal-form-group">
+                            <label class="modal-label" for="inputDireccionColonia">Colonia o Fracc.</label>
+                            <input type="text" id="inputDireccionColonia" class="modal-input" placeholder="Ej. Universidad" value="Universidad" required>
+                        </div>
+                        <div class="modal-form-group">
+                            <label class="modal-label" for="inputDireccionCP">Código Postal</label>
+                            <input type="text" id="inputDireccionCP" class="modal-input" placeholder="Ej. 50170" maxlength="5" value="50170" required>
+                        </div>
+                    </div>
+
+                    <div class="modal-row-2">
+                        <div class="modal-form-group">
+                            <label class="modal-label" for="inputDireccionCiudad">Ciudad / Municipio</label>
+                            <input type="text" id="inputDireccionCiudad" class="modal-input" value="Toluca" required>
+                        </div>
+                        <div class="modal-form-group">
+                            <label class="modal-label" for="inputDireccionTelefono">Teléfono Celular</label>
+                            <input type="tel" id="inputDireccionTelefono" class="modal-input" placeholder="722 123 4567" value="722 555 0192" required>
+                        </div>
+                    </div>
+
+                    <div class="modal-form-group">
+                        <label class="modal-label" for="inputDireccionReferencias">Referencias de Entrega (Opcional)</label>
+                        <input type="text" id="inputDireccionReferencias" class="modal-input" placeholder="Ej. Portón blanco, junto a farmacia" value="Portón blanco frente a glorieta">
+                    </div>
+
+                    <div class="modal-actions" style="margin-top: 1.1rem;">
+                        <button type="submit" class="btn-modal-primary">
+                            <svg viewBox="0 0 24 24" style="width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 2.2;"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                            <span>Guardar Dirección</span>
+                        </button>
+                        <button type="button" class="btn-modal-outline" onclick="cerrarModal('modalBienvenidaDireccion')">
+                            Cancelar
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="js/api.js?v=15"></script>
+    <script>
+        SF_API.redirectOnUnauthorized = false;
+    </script>
+    <script src="js/principal.js?v=23"></script>
+    
+    <script src="js/accessibility.js?v=22"></script>
+</body>
+</html>

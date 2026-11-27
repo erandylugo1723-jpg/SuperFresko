@@ -1,0 +1,13 @@
+IMAGENES DE SECCIONES
+
+Coloca aquí las imágenes JPG para las tarjetas de departamentos:
+
+frutas.jpg
+lacteos.jpg
+carnes.jpg
+panaderia.jpg
+abarrotes.jpg
+ofertas.jpg
+club-ahorro.jpg
+
+Las imágenes se recortan dentro de un espacio fijo para conservar el diseño.

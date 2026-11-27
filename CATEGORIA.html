@@ -1,0 +1,119 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#434C0F">
+    <title>Categoría - SúperFresko</title>
+    <link rel="stylesheet" href="css/principal.css?v=25">
+    <link rel="stylesheet" href="css/secciones.css?v=4">
+    <link rel="stylesheet" href="css/accessibility.css?v=18">
+</head>
+<body class="category-page">
+    <div class="app-viewport">
+        <header class="mobile-header">
+            <div class="mobile-sub-header">
+                <a class="back-btn" href="SECCIONES.html" aria-label="Volver a secciones" title="Volver a Secciones">
+                    <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                </a>
+                <span class="header-title-center" id="categoryHeaderTitle">Categoría</span>
+                <span class="header-action-placeholder" aria-hidden="true"></span>
+            </div>
+            <div class="mobile-search-row">
+                <div class="mobile-search-box">
+                    <svg class="search-icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                    <input class="mobile-search-input" type="search" id="searchInput" placeholder="Buscar productos..." aria-label="Buscar productos de esta categoría">
+                </div>
+            </div>
+        </header>
+
+        <main class="app-content">
+            <!-- Hero Banner de Categoría con Estilo Glassmorphism -->
+            <div class="category-hero-card" id="categoryHeroCard">
+                <div class="category-hero-icon" id="categoryHeroIcon">
+                    <svg viewBox="0 0 24 24"><path d="M12 20.94c1.5 0 2.75-.41 3.75-1.22 1-.82 1.6-1.92 1.79-3.32.2-1.4-.07-2.73-.81-4-.74-1.26-1.84-2.19-3.3-2.8-.73-.31-1.35-.47-1.85-.47-.5 0-1.12.16-1.85.47-1.46.61-2.56 1.54-3.3 2.8-.74 1.27-1.01 2.6-.81 4 .19 1.4.79 2.5 1.79 3.32 1 .81 2.25 1.22 3.75 1.22z"></path><path d="M12 9V3c1.5 0 3 1.5 3 3"></path></svg>
+                </div>
+                <div class="category-hero-info">
+                    <span class="category-hero-tag">Pasillo Oficial</span>
+                    <h1 class="category-hero-title" id="categoryPageTitle">Productos</h1>
+                    <p class="category-hero-desc" id="categoryDescription">Alimentos frescos garantizados, directo del campo a tu hogar.</p>
+                </div>
+                <div class="category-hero-badge" id="categoryProductCount">0 productos</div>
+            </div>
+
+            <div class="search-results-feedback" id="searchFeedbackRow" style="display: none;">
+                <span id="searchFeedbackText"></span>
+                <button type="button" class="btn-clear-search" onclick="limpiarBusqueda()">Limpiar</button>
+            </div>
+            <div class="mobile-products-grid" id="categoryProductsGrid"></div>
+            <div class="empty-state-box" id="categoryEmptyState" style="display: none;">
+                <h3 id="categoryEmptyTitle">Sin productos en esta búsqueda</h3>
+                <p id="categoryEmptyMessage">Intenta con otro término o limpia el buscador.</p>
+                <a class="btn-modal-primary" href="SECCIONES.html">Ver todas las secciones</a>
+            </div>
+        </main>
+
+        <nav class="bottom-nav-bar">
+            <a href="PRINCIPAL.html" class="bottom-nav-item">
+                <svg viewBox="0 0 24 24"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+                <span>Inicio</span>
+            </a>
+            <a href="SECCIONES.html" class="bottom-nav-item active">
+                <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+                <span>Secciones</span>
+            </a>
+            <a href="FAVORITOS.html" class="bottom-nav-item">
+                <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                <span>Favoritos</span>
+            </a>
+            <a href="CARRITO.html" class="bottom-nav-item" id="btnBottomCart">
+                <svg viewBox="0 0 24 24"><circle cx="9" cy="21" r="1.5"></circle><circle cx="19" cy="21" r="1.5"></circle><path d="M2.5 2.5h3l2.4 12a2 2 0 0 0 2 1.6h9.6a2 2 0 0 0 2-1.6l1.8-8.5H6.2"></path></svg>
+                <span class="bottom-cart-badge" id="bottomCartBadge" style="display:none;">0</span>
+                <span id="bottomCartText">Carrito</span>
+            </a>
+            <a href="CUENTA.html" class="bottom-nav-item">
+                <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                <span>Cuenta</span>
+            </a>
+        </nav>
+
+        <div class="modal-backdrop" id="modalDetalleProducto">
+            <div class="modal-popup-sheet">
+                <button type="button" class="modal-close-corner" onclick="cerrarModal('modalDetalleProducto')" aria-label="Cerrar detalle de producto">
+                    <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                </button>
+                <div class="modal-handle"></div>
+                <div class="modal-header-icon success">
+                    <svg viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path><path d="M3 6h18"></path></svg>
+                </div>
+                <div id="detalleProdCategoria" style="text-align: center; font-size: 0.72rem; font-weight: 800; color: var(--texto-secundario); text-transform: uppercase;">Categoría</div>
+                <h2 class="modal-title" id="detalleProdNombre" style="margin-top: 2px;">Producto Seleccionado</h2>
+                <div id="detalleProdPrecio" style="text-align: center; font-size: 1.55rem; font-weight: 900; color: var(--verde-principal); margin: 0.4rem 0 0.8rem;">$0.00</div>
+                <div style="display: flex; align-items: center; justify-content: center; gap: 14px; margin-bottom: 1rem;">
+                    <span style="font-size: 0.82rem; font-weight: 700; color: var(--texto-secundario);">Cantidad:</span>
+                    <div style="display: flex; align-items: center; background: #eef6f1; border: 1.5px solid var(--verde-borde); border-radius: 12px; padding: 2px;">
+                        <button type="button" aria-label="Disminuir cantidad" style="width: 32px; height: 32px; border: none; background: transparent; font-size: 1.2rem; font-weight: 800; color: var(--verde-principal); cursor: pointer;" onclick="cambiarCantidadDetalle(-1)">−</button>
+                        <span id="modalDetalleQty" style="font-size: 1rem; font-weight: 800; min-width: 30px; text-align: center;">1</span>
+                        <button type="button" aria-label="Aumentar cantidad" style="width: 32px; height: 32px; border: none; background: transparent; font-size: 1.2rem; font-weight: 800; color: var(--verde-principal); cursor: pointer;" onclick="cambiarCantidadDetalle(1)">+</button>
+                    </div>
+                </div>
+                <div class="modal-info-box">
+                    <div class="modal-info-row"><span class="modal-info-label">Disponibilidad:</span><span class="modal-info-value" id="detalleProdDisponibilidad">Consultando...</span></div>
+                    <div class="modal-info-row"><span class="modal-info-label">Entrega:</span><span class="modal-info-value">Express hoy</span></div>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn-modal-primary" id="btnModalDetalleAdd">
+                        <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                        <span>Agregar a mi Canasta</span>
+                    </button>
+                    <button type="button" class="btn-modal-outline" onclick="cerrarModal('modalDetalleProducto')">Cerrar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="js/api.js?v=14"></script>
+    <script src="js/principal.js?v=23"></script>
+    <script src="js/categoria.js?v=27"></script>
+    <script src="js/accessibility.js?v=22"></script>
+</body>
+</html>

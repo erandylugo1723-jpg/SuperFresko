@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quejas y Soporte - SúperFresko Admin</title>
+    <link rel="stylesheet" href="css/admin.css?v=19">
+    <link rel="stylesheet" href="css/accessibility.css?v=18">
+</head>
+<body class="admin-page">
+
+    <!-- Skip-link para accesibilidad por teclado (WCAG 2.4.1) -->
+    <a href="#admin-main" class="skip-link">Saltar al contenido principal</a>
+
+    <!-- Barra de Navegación Superior Estándar -->
+    <header class="admin-navbar" role="banner">
+        <div class="admin-nav-container">
+            <a href="ADMIN_DASHBOARD.html" class="admin-logo" aria-label="SúperFresko Administración">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="21" r="1.5"></circle><circle cx="19" cy="21" r="1.5"></circle><path d="M2.5 2.5h3l2.4 12a2 2 0 0 0 2 1.6h9.6a2 2 0 0 0 2-1.6l1.8-8.5H6.2"></path></svg>
+                <span>SúperFresko Admin</span>
+            </a>
+
+            <nav class="admin-nav-links" role="navigation" aria-label="Secciones del panel de administración">
+                <a href="ADMIN_DASHBOARD.html" class="admin-nav-link">Dashboard</a>
+                <a href="ADMIN_INVENTARIO.html" class="admin-nav-link">Inventario</a>
+                <a href="ADMIN_PEDIDOS.html" class="admin-nav-link">Pedidos</a>
+                <a href="ADMIN_PROVEEDORES.html" class="admin-nav-link">Proveedores</a>
+                <a href="ADMIN_VENTAS_REPORTES.html" class="admin-nav-link">Ventas y Reportes</a>
+                <a href="ADMIN_QUEJAS.html" class="admin-nav-link active" aria-current="page">Quejas y Soporte</a>
+                <a href="PRINCIPAL.html" target="_blank" class="admin-nav-link" rel="noopener">Ver Tienda</a>
+            </nav>
+
+            <div class="admin-nav-user">
+                <span class="admin-user-tag" id="adminUserTag">Administrador</span>
+                <button type="button" class="btn-nav-logout" onclick="cerrarSesionAdmin()">Cerrar Sesión</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Contenido Principal Estándar -->
+    <main class="admin-main-container" id="admin-main" role="main" aria-label="Módulo de gestión de quejas y soporte al cliente">
+        
+        <div class="admin-header-row">
+            <div class="admin-page-title">
+                <h1>Atención a Clientes y Quejas</h1>
+                <p>Monitoreo, investigación y resolución de reportes e incidencias</p>
+            </div>
+            <div style="display:flex; gap:10px; align-items:center;">
+                <button type="button" class="btn-sencillo btn-blanco" onclick="renderTablaQuejas()">
+                    <svg viewBox="0 0 24 24" style="width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2.2;" aria-hidden="true"><polyline points="23 4 23 10 17 10"></polyline><polyline points="1 20 1 14 7 14"></polyline><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path></svg>
+                    <span>Actualizar</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Fila de Indicadores Clave (KPIs estándar de admin.css) -->
+        <section class="kpi-row" aria-label="Indicadores de quejas y soporte">
+            <div class="kpi-box">
+                <div class="kpi-title">Total de Reportes</div>
+                <div class="kpi-number" id="kpiTotal">0</div>
+                <div class="kpi-description">Registros históricos en plataforma</div>
+            </div>
+
+            <div class="kpi-box">
+                <div class="kpi-title">Pendientes de Revisión</div>
+                <div class="kpi-number" style="color: var(--naranja);" id="kpiPendientes">0</div>
+                <div class="kpi-description">Requieren atención o investigación</div>
+            </div>
+
+            <div class="kpi-box">
+                <div class="kpi-title">Resueltas con Éxito</div>
+                <div class="kpi-number" style="color: var(--verde-primario);" id="kpiResueltas">0</div>
+                <div class="kpi-description">Casos atendidos satisfactoriamente</div>
+            </div>
+        </section>
+
+        <!-- Barra de Búsqueda y Filtros Estándar (toolbar-simple) -->
+        <div class="toolbar-simple" role="search" aria-label="Filtros de búsqueda de quejas">
+            <input type="search" id="inputBuscarQueja" class="input-buscar" placeholder="Buscar por folio, cliente, pedido o motivo..." aria-label="Buscar quejas" oninput="renderTablaQuejas()">
+            
+            <select id="selectFiltroEstado" class="select-simple" onchange="renderTablaQuejas()" aria-label="Filtrar por estado">
+                <option value="">Todos los Estados</option>
+                <option value="recibida">Recibida (Nueva)</option>
+                <option value="en_revision">En Revisión</option>
+                <option value="resuelta">Resuelta</option>
+                <option value="cerrada">Cerrada</option>
+            </select>
+
+            <select id="selectFiltroTipo" class="select-simple" onchange="renderTablaQuejas()" aria-label="Filtrar por tipo de motivo">
+                <option value="">Todos los Motivos</option>
+                <option value="Retraso en entrega">Retraso en entrega</option>
+                <option value="Producto dañado">Producto dañado</option>
+                <option value="Producto incorrecto">Producto incorrecto</option>
+                <option value="Problema con el pago">Problema con el pago</option>
+                <option value="Actitud del repartidor">Inconveniente con repartidor</option>
+                <option value="Otro">Otro motivo</option>
+            </select>
+        </div>
+
+        <!-- Tabla Estándar de la Plataforma (card-simple + table-wrap + table-simple) -->
+        <div class="card-simple">
+            <div class="table-wrap">
+                <table class="table-simple" id="tablaQuejasAdmin" role="grid" aria-label="Listado de quejas de clientes">
+                    <thead>
+                        <tr>
+                            <th scope="col">Folio</th>
+                            <th scope="col">Fecha</th>
+                            <th scope="col">Cliente / Contacto</th>
+                            <th scope="col">Motivo</th>
+                            <th scope="col">Pedido</th>
+                            <th scope="col">Descripción</th>
+                            <th scope="col">Estado</th>
+                            <th scope="col" style="text-align: right;">Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tablaQuejasBody">
+                        <!-- Filas dinámicas -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Modal Detalle y Respuesta Estándar (modal-overlay + modal-box) -->
+    <div class="modal-overlay" id="modalDetalleQueja" role="dialog" aria-modal="true" aria-labelledby="modalQuejaTitulo">
+        <div class="modal-box" style="max-width: 620px;">
+            <div class="modal-header">
+                <span class="modal-title" id="modalQuejaTitulo">Detalle de Incidencia</span>
+                <button type="button" class="modal-close-btn" onclick="cerrarModalAdmin('modalDetalleQueja')" title="Cerrar ventana" aria-label="Cerrar">
+                    <svg viewBox="0 0 24 24" style="width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2.5;" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                </button>
+            </div>
+
+            <div class="modal-body">
+                <div class="form-grid-2" style="margin-bottom: 0.8rem;">
+                    <div class="form-field">
+                        <label>Número de Folio</label>
+                        <input type="text" id="mdFolio" readonly style="background:#F1F5F2; font-weight:800; color:var(--verde-primario);">
+                    </div>
+                    <div class="form-field">
+                        <label>Fecha y Hora de Registro</label>
+                        <input type="text" id="mdFecha" readonly style="background:#F1F5F2;">
+                    </div>
+                </div>
+
+                <div class="form-grid-2" style="margin-bottom: 0.8rem;">
+                    <div class="form-field">
+                        <label>Cliente</label>
+                        <input type="text" id="mdCliente" readonly style="background:#F1F5F2;">
+                    </div>
+                    <div class="form-field">
+                        <label>Correo Electrónico</label>
+                        <input type="text" id="mdEmail" readonly style="background:#F1F5F2;">
+                    </div>
+                </div>
+
+                <div class="form-grid-2" style="margin-bottom: 0.8rem;">
+                    <div class="form-field">
+                        <label>Motivo Reportado</label>
+                        <input type="text" id="mdTipo" readonly style="background:#F1F5F2; font-weight:700;">
+                    </div>
+                    <div class="form-field">
+                        <label>Pedido Relacionado</label>
+                        <input type="text" id="mdPedido" readonly style="background:#F1F5F2;">
+                    </div>
+                </div>
+
+                <div class="form-field" style="margin-bottom: 1rem;">
+                    <label>Descripción proporcionada por el cliente</label>
+                    <div id="mdDescripcion" style="background:#F8FAF9; border:1px solid #E2E8F0; border-left:4px solid var(--verde-primario); padding:0.8rem; border-radius:8px; font-size:0.9rem; line-height:1.5; color:#202820;"></div>
+                </div>
+
+                <hr style="border:none; border-top:1px solid #E2E8F0; margin:1rem 0;">
+
+                <div class="form-field" style="margin-bottom: 0.8rem;">
+                    <label for="mdRespuestaInput" style="font-weight:800; color:var(--verde-primario);">Respuesta Oficial al Cliente (Visible en la app del usuario)</label>
+                    <textarea id="mdRespuestaInput" rows="3" placeholder="Escribe aquí la solución dada al cliente (ej. Reembolso aplicado, cambio de producto realizado, disculpa por retraso...)" style="width:100%; border:1.5px solid #CBD5E1; border-radius:8px; padding:0.7rem; font-family:inherit; font-size:0.9rem;"></textarea>
+                </div>
+
+                <div class="form-field">
+                    <label for="mdNuevoEstado" style="font-weight:800;">Estado de la Incidencia</label>
+                    <select id="mdNuevoEstado" class="select-simple" style="width:100%;">
+                        <option value="recibida">Recibida (Nueva)</option>
+                        <option value="en_revision">En Revisión (Investigando)</option>
+                        <option value="resuelta">Resuelta (Solución enviada)</option>
+                        <option value="cerrada">Cerrada (Finalizada)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" class="btn-sencillo btn-verde" onclick="guardarResolucionQueja()">
+                    <svg viewBox="0 0 24 24" style="width:15px;height:15px;stroke:#FFFFFF;fill:none;stroke-width:2.5;" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                    <span>Guardar y Notificar</span>
+                </button>
+                <button type="button" class="btn-sencillo btn-blanco" onclick="cerrarModalAdmin('modalDetalleQueja')">
+                    Cerrar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts de la plataforma -->
+    <script src="js/admin.js?v=7"></script>
+    <script src="js/api.js?v=14"></script>
+    <script src="js/accessibility.js?v=22"></script>
+    <script>
+    // ============================================================
+    // ADMIN_QUEJAS.html — Lógica alineada con admin.js y admin.css
+    // ============================================================
+
+    const CLAVE_STORAGE_QUEJAS = "sf_quejas";
+    let quejaSeleccionadaId = null;
+    let listaQuejasActuales = [];
+
+    function obtenerQuejasLocalStorage() {
+        try {
+            return JSON.parse(localStorage.getItem(CLAVE_STORAGE_QUEJAS) || "[]");
+        } catch(e) { return []; }
+    }
+
+    function guardarQuejasLocalStorage(datos) {
+        try {
+            localStorage.setItem(CLAVE_STORAGE_QUEJAS, JSON.stringify(datos));
+        } catch(e) {}
+    }
+
+    // Renderizar KPIs estándar
+    function actualizarKPIs(lista) {
+        const total = lista.length;
+        const pendientes = lista.filter(q => q.estado === 'recibida' || q.estado === 'en_revision').length;
+        const resueltas = lista.filter(q => q.estado === 'resuelta').length;
+
+        const elTot = document.getElementById('kpiTotal');
+        const elPend = document.getElementById('kpiPendientes');
+        const elRes = document.getElementById('kpiResueltas');
+
+        if (elTot) elTot.textContent = total;
+        if (elPend) elPend.textContent = pendientes;
+        if (elRes) elRes.textContent = resueltas;
+    }
+
+    // Renderizar tabla estándar
+    async function renderTablaQuejas() {
+        let quejas = [];
+        try {
+            const quejasBd = await SF_API.obtenerQuejasAdmin();
+            if (quejasBd && quejasBd.length) {
+                quejas = quejasBd;
+                guardarQuejasLocalStorage(quejasBd);
+            } else {
+                quejas = obtenerQuejasLocalStorage();
+            }
+        } catch(e) {
+            quejas = obtenerQuejasLocalStorage();
+        }
+        listaQuejasActuales = quejas;
+        actualizarKPIs(quejas);
+
+        const busqueda = (document.getElementById('inputBuscarQueja').value || '').toLowerCase().trim();
+        const filtroEstado = document.getElementById('selectFiltroEstado').value;
+        const filtroTipo = document.getElementById('selectFiltroTipo').value;
+
+        const filtradas = quejas.filter(q => {
+            const coincideTexto = !busqueda || 
+                (q.id || '').toLowerCase().includes(busqueda) ||
+                (q.clienteNombre || '').toLowerCase().includes(busqueda) ||
+                (q.clienteEmail || '').toLowerCase().includes(busqueda) ||
+                (q.pedidoId || '').toLowerCase().includes(busqueda) ||
+                (q.descripcion || '').toLowerCase().includes(busqueda);
+
+            const coincideEstado = !filtroEstado || q.estado === filtroEstado;
+            const coincideTipo = !filtroTipo || q.tipo === filtroTipo;
+
+            return coincideTexto && coincideEstado && coincideTipo;
+        });
+
+        const tbody = document.getElementById('tablaQuejasBody');
+        if (!filtradas || filtradas.length === 0) {
+            tbody.innerHTML = `
+                <tr>
+                    <td colspan="8" style="text-align:center; padding: 2.5rem 1rem; color: #94A3B8;">
+                        <svg viewBox="0 0 24 24" style="width:40px;height:40px;stroke:#CBD5E1;fill:none;stroke-width:1.8;margin-bottom:0.5rem;" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+                        <div>No se encontraron incidencias con los filtros aplicados.</div>
+                    </td>
+                </tr>
+            `;
+            return;
+        }
+
+        const mapaBadges = {
+            'recibida': '<span class="badge-simple badge-azul">Recibida</span>',
+            'en_revision': '<span class="badge-simple badge-amarillo">En Revisión</span>',
+            'resuelta': '<span class="badge-simple badge-verde">Resuelta</span>',
+            'cerrada': '<span class="badge-simple badge-gris">Cerrada</span>'
+        };
+
+        tbody.innerHTML = filtradas.map(q => {
+            const badge = mapaBadges[q.estado] || `<span class="badge-simple badge-gris">${q.estado}</span>`;
+            const descCorta = (q.descripcion || '').length > 55 ? (q.descripcion.substring(0, 55) + '...') : q.descripcion;
+
+            return `
+                <tr>
+                    <td style="font-weight: 800; font-family: monospace; color: var(--verde-primario);">${q.id}</td>
+                    <td style="font-size: 0.82rem; color: var(--texto-secundario);">${q.fecha || ''}</td>
+                    <td>
+                        <div style="font-weight: 700; color: var(--texto-principal);">${q.clienteNombre || 'Cliente'}</div>
+                        <div style="font-size: 0.74rem; color: var(--texto-secundario);">${q.clienteEmail || ''}</div>
+                    </td>
+                    <td style="font-weight: 600;">${q.tipo || 'General'}</td>
+                    <td style="font-size: 0.82rem; font-family: monospace;">${q.pedidoId || '—'}</td>
+                    <td style="font-size: 0.82rem; color: var(--texto-secundario);" title="${q.descripcion || ''}">${descCorta}</td>
+                    <td>${badge}</td>
+                    <td style="text-align: right; white-space: nowrap;">
+                        <button type="button" class="btn-sencillo btn-verde" style="padding: 5px 12px; font-size: 0.78rem;" onclick="abrirDetalleQuejaModal('${q.id}')">
+                            Atender
+                        </button>
+                        <button type="button" class="btn-sencillo btn-sm" style="padding: 5px 8px; font-size: 0.78rem; background:#fee2e2; color:#b91c1c; border-color:#fca5a5; margin-left:4px;" onclick="eliminarQueja('${q.id}')">
+                            Eliminar
+                        </button>
+                    </td>
+                </tr>
+            `;
+        }).join('');
+    }
+
+    // Abrir modal de atención
+            async function eliminarQueja(id) {
+        if (!confirm(`¿Eliminar la queja #${id} de la base de datos MySQL?`)) return;
+        try {
+            if (window.SF_API && SF_API.eliminarQuejaMySQL) {
+                await SF_API.eliminarQuejaMySQL(id);
+            }
+            let arr = obtenerQuejasLocalStorage().filter(q => String(q.id) !== String(id) && String(q.folio) !== String(id));
+            guardarQuejasLocalStorage(arr);
+            mostrarToast(`Queja #${id} eliminada en MySQL`);
+            await renderTablaQuejas();
+        } catch (e) {
+            mostrarToast("Aviso al eliminar queja: " + e.message, true);
+        }
+    }
+
+    function abrirDetalleQuejaModal(id) {
+        const idStr = String(id).trim();
+        const q = listaQuejasActuales.find(item => String(item.id) === idStr || String(item.folio) === idStr)
+               || obtenerQuejasLocalStorage().find(item => String(item.id) === idStr || String(item.folio) === idStr);
+        if (!q) {
+            console.warn("No se encontró la queja con id:", id);
+            mostrarToast("No se pudo cargar la información de la queja seleccionada.", true);
+            return;
+        }
+
+        quejaSeleccionadaId = q.folio || q.id;
+
+        const titulo = document.getElementById('modalQuejaTitulo');
+        if (titulo) titulo.textContent = `Atender Incidencia #${q.folio || q.id}`;
+        
+        const setVal = (elmId, val) => {
+            const el = document.getElementById(elmId);
+            if (el) el.value = val !== undefined && val !== null ? val : '';
+        };
+
+        setVal('mdFolio', q.folio || q.id);
+        setVal('mdFecha', q.fechaHora ? new Date(q.fechaHora).toLocaleString('es-MX') : (q.fecha || '-'));
+        setVal('mdCliente', q.clienteNombre || 'Cliente');
+        setVal('mdEmail', q.clienteEmail || '-');
+        setVal('mdTipo', q.tipo || 'General');
+        setVal('mdPedido', q.pedidoId || q.pedidoAsociado || 'Sin pedido específico');
+        
+        const descEl = document.getElementById('mdDescripcion');
+        if (descEl) descEl.textContent = q.descripcion || '-';
+        
+        setVal('mdRespuestaInput', q.respuesta || '');
+        setVal('mdNuevoEstado', q.estado || 'recibida');
+
+        abrirModalAdmin('modalDetalleQueja');
+    }
+
+        // Guardar resolución y respuesta en base de datos MySQL (3FN)
+    async function guardarResolucionQueja() {
+        if (!quejaSeleccionadaId) return;
+
+        const nuevaRespuesta = document.getElementById('mdRespuestaInput').value.trim();
+        const nuevoEstado = document.getElementById('mdNuevoEstado').value;
+
+        // 1. Guardar en base de datos MySQL
+        try {
+            if (window.SF_API && SF_API.responderQuejaMySQL) {
+                await SF_API.responderQuejaMySQL(quejaSeleccionadaId, nuevoEstado, nuevaRespuesta);
+                mostrarToast("Resolución guardada en MySQL con éxito");
+            }
+        } catch (err) {
+            console.warn("Aviso al responder queja en MySQL:", err.message);
+        }
+
+        // 2. Actualizar en localStorage para redundancia
+        const quejas = obtenerQuejasLocalStorage();
+        const index = quejas.findIndex(item => String(item.id) === String(quejaSeleccionadaId) || String(item.folio) === String(quejaSeleccionadaId));
+        if (index !== -1) {
+            quejas[index].respuesta = nuevaRespuesta;
+            quejas[index].estado = nuevoEstado;
+            if (nuevaRespuesta) {
+                quejas[index].fechaRespuesta = new Date().toISOString();
+            }
+            guardarQuejasLocalStorage(quejas);
+        }
+
+        cerrarModalAdmin('modalDetalleQueja');
+        await renderTablaQuejas();
+
+        if (window.SuperFreskoA11y) {
+            window.SuperFreskoA11y.anunciar(`Incidencia ${quejaSeleccionadaId} actualizada con estado ${nuevoEstado}`);
+        }
+    }
+
+    // Inicializar
+    window.abrirDetalleQuejaModal = abrirDetalleQuejaModal;
+    window.guardarResolucionQueja = guardarResolucionQueja;
+    window.eliminarQueja = eliminarQueja;
+    window.renderTablaQuejas = renderTablaQuejas;
+
+    document.addEventListener('DOMContentLoaded', function() {
+        renderTablaQuejas();
+    });
+    window.addEventListener('storage', function(event) {
+        if (event.key === CLAVE_STORAGE_QUEJAS) renderTablaQuejas();
+    });
+    </script>
+</body>
+</html>
